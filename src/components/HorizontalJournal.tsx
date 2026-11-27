@@ -1,27 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ExhibitRoute } from '../App';
 import hand1Img from '../assets/hand1.png';
 import hand2Img from '../assets/hand2.png';
 import handsDiceImg from '../assets/hands-dice.png';
+import artEmbraceImg from '../assets/art-embrace.png';
 import upsolveLogoImg from '../assets/upsolve-logo.png';
 import janeStreetLogoSvg from '../assets/jane-street-logo.svg';
 import janeStreet1Img from '../assets/jane-street-1.png';
 import janeStreet2Img from '../assets/jane-street-2.png';
 import janeStreet3Img from '../assets/jane-street-3.png';
+import dostLogoImg from '../assets/dost-logo.png';
+import dost1Img from '../assets/dost-1.png';
+import dost2Img from '../assets/dost-2.png';
+import dost3Img from '../assets/dost-3.png';
+import makexLogoImg from '../assets/makex-logo.png';
+import makex1Img from '../assets/makex-1.png';
+import makex3Img from '../assets/makex-3.png';
+import swbLogoImg from '../assets/swb-logo.png';
+import swbArtworkImg from '../assets/swb-artwork.png';
+import swbWipImg from '../assets/swb-wip.png';
+import nailongImg from '../assets/nailong.png';
 import { JOURNAL_ENTRIES, PROFILE } from '../data/journalData';
 
 interface HorizontalJournalProps {
   initialProgress: number;
+  scrollHomeNonce: number;
   onProgressChange: (progress: number) => void;
-  onOpenJaneStreet: () => void;
+  onPastHeroChange: (pastHero: boolean) => void;
+  onOpenExhibit: (target: ExhibitRoute) => void;
   onOpenEntry: (slug: string) => void;
 }
 
-// Switch to top-down vertical scrolling when viewport becomes square or portrait
 const VERTICAL_ASPECT_THRESHOLD = 1.05;
 
 function checkIsVertical() {
   if (typeof window === 'undefined') return false;
-  return window.innerWidth / Math.max(1, window.innerHeight) < VERTICAL_ASPECT_THRESHOLD;
+  return (
+    window.innerWidth / Math.max(1, window.innerHeight) <
+    VERTICAL_ASPECT_THRESHOLD
+  );
 }
 
 const clamp = (val: number, min: number, max: number) =>
@@ -29,8 +46,10 @@ const clamp = (val: number, min: number, max: number) =>
 
 export function HorizontalJournal({
   initialProgress,
+  scrollHomeNonce,
   onProgressChange,
-  onOpenJaneStreet,
+  onPastHeroChange,
+  onOpenExhibit,
   onOpenEntry,
 }: HorizontalJournalProps) {
   const [isVertical, setIsVertical] = useState<boolean>(checkIsVertical);
@@ -40,12 +59,19 @@ export function HorizontalJournal({
   const trackRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
+  const stickmanRef = useRef<HTMLDivElement>(null);
+  const pastHeroStateRef = useRef<boolean | null>(null);
+  const prevXRef = useRef(0);
+  const runnerMovingRef = useRef(false);
+  const runnerFacingLeftRef = useRef(false);
+  const stopHoldFramesRef = useRef(0);
 
-  // Parallax layer refs (hero + standalone artworks only; exhibit items stay locked with their captions)
+  // Parallax layer refs (hero + standalone artworks only; exhibit items & captions stay locked)
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const heroBioRef = useRef<HTMLDivElement>(null);
   const heroHandRef = useRef<HTMLDivElement>(null);
   const diceRef = useRef<HTMLDivElement>(null);
+  const embraceRef = useRef<HTMLDivElement>(null);
   const hand2Ref = useRef<HTMLDivElement>(null);
 
   const targetXRef = useRef(0);
@@ -63,7 +89,6 @@ export function HorizontalJournal({
     moved: false,
   });
 
-  // Monitor viewport aspect ratio for horizontal <-> vertical switch
   useEffect(() => {
     const handleAspectResize = () => {
       const next = checkIsVertical();
@@ -73,19 +98,29 @@ export function HorizontalJournal({
     return () => window.removeEventListener('resize', handleAspectResize);
   }, []);
 
-  // Reset inline parallax transforms whenever layout orientation toggles
   const resetParallaxTransforms = () => {
     const els = [
       heroTitleRef.current,
       heroBioRef.current,
       heroHandRef.current,
       diceRef.current,
+      embraceRef.current,
       hand2Ref.current,
     ];
     for (const el of els) {
       if (el) el.style.transform = '';
     }
   };
+
+  // Smoothly scroll back to start when clicking the top-left ARCHIE JUNIO logo
+  useEffect(() => {
+    if (scrollHomeNonce === 0) return;
+    if (isVertical) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      targetXRef.current = 0;
+    }
+  }, [scrollHomeNonce, isVertical]);
 
   // =========================================================
   // LANDSCAPE MODE: Smooth Right-to-Left Horizontal Scroll + Parallax
@@ -122,7 +157,6 @@ export function HorizontalJournal({
 
     computeBounds(true);
 
-    // Helper: normalized offset [-1.4..1.4] relative to viewport center for each item
     const getRelOffset = (el: HTMLElement | null) => {
       if (!el || !trackRef.current) return 0;
       const rect = el.getBoundingClientRect();
@@ -140,7 +174,6 @@ export function HorizontalJournal({
         currentXRef.current = targetXRef.current;
       }
 
-      // Smoothly damp mouse pointer coordinates for subtle depth
       mouseCurrentRef.current.x +=
         (mouseTargetRef.current.x - mouseCurrentRef.current.x) * 0.08;
       mouseCurrentRef.current.y +=
@@ -158,13 +191,44 @@ export function HorizontalJournal({
       }
       onProgressChange(progress);
 
+      // Show persistent top-left ARCHIE JUNIO mini logo once scrolled past hero
+      const vw = window.innerWidth || 1;
+      const isPast = currentXRef.current > vw * 0.34;
+      if (pastHeroStateRef.current !== isPast) {
+        pastHeroStateRef.current = isPast;
+        onPastHeroChange(isPast);
+      }
+
+      // Desktop flat-surface Stickman runner (runs when scrolling, idles when stopped)
+      const velocity = currentXRef.current - prevXRef.current;
+      prevXRef.current = currentXRef.current;
+
+      if (stickmanRef.current) {
+        const travelWidth = Math.max(0, vw - 88);
+        const runnerX = 12 + progress * travelWidth;
+        if (Math.abs(velocity) > 0.45) {
+          stopHoldFramesRef.current = 0;
+          runnerFacingLeftRef.current = velocity < 0;
+          if (!runnerMovingRef.current) {
+            runnerMovingRef.current = true;
+            stickmanRef.current.dataset.state = 'run';
+          }
+        } else {
+          stopHoldFramesRef.current += 1;
+          if (runnerMovingRef.current && stopHoldFramesRef.current > 6) {
+            runnerMovingRef.current = false;
+            stickmanRef.current.dataset.state = 'idle';
+          }
+        }
+        const scaleX = runnerFacingLeftRef.current ? -1 : 1;
+        stickmanRef.current.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0) scaleX(${scaleX})`;
+      }
+
       if (!prefersReducedMotion) {
-        const vw = window.innerWidth || 1;
         const heroScrollRatio = clamp(currentXRef.current / vw, 0, 1.3);
         const mx = mouseCurrentRef.current.x;
         const my = mouseCurrentRef.current.y;
 
-        // Hero layered parallax (scroll drift + gentle cursor micro-depth)
         if (heroTitleRef.current) {
           const tx = heroScrollRatio * vw * 0.14 + mx * 7;
           const ty = my * 4;
@@ -181,7 +245,6 @@ export function HorizontalJournal({
           heroHandRef.current.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
         }
 
-        // Standalone artworks parallax (exhibit items & captions stay locked together)
         const applyHorizontalParallax = (
           el: HTMLElement | null,
           factorX: number,
@@ -194,8 +257,9 @@ export function HorizontalJournal({
           el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
         };
 
-        applyHorizontalParallax(diceRef.current, -0.065, 0);
-        applyHorizontalParallax(hand2Ref.current, -0.075, -0.35);
+        applyHorizontalParallax(diceRef.current, -0.06, 0);
+        applyHorizontalParallax(embraceRef.current, -0.055, 0);
+        applyHorizontalParallax(hand2Ref.current, -0.065, -0.25);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -221,8 +285,10 @@ export function HorizontalJournal({
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      mouseTargetRef.current.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      mouseTargetRef.current.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      mouseTargetRef.current.x =
+        (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      mouseTargetRef.current.y =
+        (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -296,7 +362,7 @@ export function HorizontalJournal({
       window.removeEventListener('resize', handleResize);
       resetParallaxTransforms();
     };
-  }, [isVertical, onProgressChange]);
+  }, [isVertical, onProgressChange, onPastHeroChange]);
 
   // =========================================================
   // PORTRAIT / MOBILE MODE: Top-Down Vertical Scroll + Parallax
@@ -312,7 +378,6 @@ export function HorizontalJournal({
       '(prefers-reduced-motion: reduce)',
     ).matches;
 
-    // Restore approximate vertical scroll position when switching or returning
     const maxY = Math.max(
       0,
       document.documentElement.scrollHeight - window.innerHeight,
@@ -336,9 +401,15 @@ export function HorizontalJournal({
       }
       onProgressChange(progress);
 
+      const vh = window.innerHeight || 1;
+      const isPast = scrollY > vh * 0.34;
+      if (pastHeroStateRef.current !== isPast) {
+        pastHeroStateRef.current = isPast;
+        onPastHeroChange(isPast);
+      }
+
       if (prefersReducedMotion) return;
 
-      const vh = window.innerHeight || 1;
       const heroRatio = clamp(scrollY / vh, 0, 1.2);
       if (heroTitleRef.current) {
         heroTitleRef.current.style.transform = `translate3d(0, ${(heroRatio * -24).toFixed(1)}px, 0)`;
@@ -358,6 +429,7 @@ export function HorizontalJournal({
       };
 
       applyVerticalOffset(diceRef.current, -20);
+      applyVerticalOffset(embraceRef.current, -18);
     };
 
     const handleScroll = () => {
@@ -376,7 +448,7 @@ export function HorizontalJournal({
       window.removeEventListener('resize', handleScroll);
       resetParallaxTransforms();
     };
-  }, [isVertical, onProgressChange]);
+  }, [isVertical, onProgressChange, onPastHeroChange]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isVertical || e.button !== 0) return;
@@ -438,6 +510,13 @@ export function HorizontalJournal({
     }
   };
 
+  const handleExhibitClick = (e: React.MouseEvent, target: ExhibitRoute) => {
+    guardDragClick(e);
+    if (!dragStateRef.current.moved) {
+      onOpenExhibit(target);
+    }
+  };
+
   const content = (
     <>
       {/* PANEL 1: FULL-VIEWPORT ADAPTIVE LANDING PAGE */}
@@ -492,14 +571,13 @@ export function HorizontalJournal({
 
       {/* PANEL 2: EXHIBITION GALLERY STRIP */}
       <div ref={galleryRef} className="gallery-strip">
-        {/* EXHIBIT 1: UPSOLVE -> external link https://www.upsolve.study/ */}
-        <a
+        {/* EXHIBIT 1: UPSOLVE -> #/upsolve page */}
+        <button
+          type="button"
           className="exhibit-upsolve"
-          href="https://www.upsolve.study/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={guardDragClick}
+          onClick={(e) => handleExhibitClick(e, 'upsolve')}
           data-node-id="4:40"
+          aria-label="Open UPsolve collective page"
         >
           <div className="exhibit-upsolve__artwork-wrap">
             <img
@@ -510,9 +588,9 @@ export function HorizontalJournal({
             />
             <span className="exhibit-upsolve__badge">
               <span className="exhibit-upsolve__badge-underline">
-                UPsolve — Build. Compete. Pitch. Solve.
+                UPsolve: Build. Compete. Pitch. Solve.
               </span>{' '}
-              ↗
+              →
             </span>
           </div>
 
@@ -520,25 +598,20 @@ export function HorizontalJournal({
             <p className="exhibit-caption__title" data-node-id="4:39">
               Founder of UPsolve
               <span className="exhibit-caption__ext" aria-hidden="true">
-                ↗
+                →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:65">
               The Collective That Competes &amp; Ships.
             </p>
           </div>
-        </a>
+        </button>
 
-        {/* EXHIBIT 2: JANE STREET -> internal Photo Journal page */}
+        {/* EXHIBIT 2: JANE STREET -> #/jane-street */}
         <button
           type="button"
           className="exhibit-janestreet"
-          onClick={(e) => {
-            guardDragClick(e);
-            if (!dragStateRef.current.moved) {
-              onOpenJaneStreet();
-            }
-          }}
+          onClick={(e) => handleExhibitClick(e, 'jane-street')}
           data-node-id="4:71"
           aria-label="Open Jane Street photo gallery"
         >
@@ -550,7 +623,7 @@ export function HorizontalJournal({
               draggable={false}
             />
 
-            <div className="exhibit-janestreet__peek" aria-hidden="true">
+            <div className="exhibit-peek exhibit-peek--center" aria-hidden="true">
               <div className="peek-card peek-card--1">
                 <img src={janeStreet1Img} alt="" draggable={false} />
               </div>
@@ -562,14 +635,12 @@ export function HorizontalJournal({
               </div>
             </div>
 
-            <span className="exhibit-janestreet__badge">
-              Open Photo Journal (4) →
-            </span>
+            <span className="exhibit-badge">Open Photo Journal (4) →</span>
           </div>
 
           <div className="exhibit-janestreet__caption">
             <p className="exhibit-caption__title" data-node-id="4:73">
-              Jane Street SEE ’26 — SWE Track
+              Jane Street SEE ’26 (SWE Track)
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
@@ -593,12 +664,158 @@ export function HorizontalJournal({
           />
         </div>
 
+        {/* EXHIBIT 3: DOST BICOL RSTW - '24 -> #/dost-bicol */}
+        <button
+          type="button"
+          className="exhibit-card exhibit-dost"
+          onClick={(e) => handleExhibitClick(e, 'dost-bicol')}
+          data-node-id="16:128"
+          aria-label="Open DOST Bicol RSTW 2024 robotics exhibition gallery"
+        >
+          <div className="exhibit-card__stage exhibit-dost__stage">
+            <img
+              className="exhibit-card__logo exhibit-dost__logo"
+              src={dostLogoImg}
+              alt="2024 Bicol RSTW logo"
+              draggable={false}
+            />
+
+            <div className="exhibit-peek exhibit-peek--center" aria-hidden="true">
+              <div className="peek-card peek-card--1">
+                <img src={dost1Img} alt="" draggable={false} />
+              </div>
+              <div className="peek-card peek-card--2">
+                <img src={dost2Img} alt="" draggable={false} />
+              </div>
+              <div className="peek-card peek-card--3">
+                <img src={dost3Img} alt="" draggable={false} />
+              </div>
+            </div>
+
+            <span className="exhibit-badge">Open Robotics Gallery (5) →</span>
+          </div>
+
+          <div className="exhibit-caption exhibit-dost__caption">
+            <p className="exhibit-caption__title" data-node-id="16:116">
+              DOST BICOL RSTW - ‘24
+              <span className="exhibit-caption__ext" aria-hidden="true">
+                →
+              </span>
+            </p>
+            <p className="exhibit-caption__sub" data-node-id="16:117">
+              Robotics Exhibitor
+            </p>
+          </div>
+        </button>
+
+        {/* EXHIBIT 4: MAKEX WORLD ROBOTICS COMPETITION - '23 -> #/makex */}
+        <button
+          type="button"
+          className="exhibit-card exhibit-makex"
+          onClick={(e) => handleExhibitClick(e, 'makex')}
+          data-node-id="16:127"
+          aria-label="Open MakeX World Robotics Competition interactive notebook and photos"
+        >
+          <div className="exhibit-card__stage exhibit-makex__stage">
+            <img
+              className="exhibit-card__logo exhibit-makex__logo"
+              src={makexLogoImg}
+              alt="MakeX Challenge Energy Innovator logo"
+              draggable={false}
+            />
+
+            <div className="exhibit-peek exhibit-peek--center" aria-hidden="true">
+              <div className="peek-card peek-card--1">
+                <img src="/notebook/page-01.jpg" alt="" draggable={false} />
+              </div>
+              <div className="peek-card peek-card--2">
+                <img src={makex1Img} alt="" draggable={false} />
+              </div>
+              <div className="peek-card peek-card--3">
+                <img src={makex3Img} alt="" draggable={false} />
+              </div>
+            </div>
+
+            <span className="exhibit-badge">
+              Interactive Notebook (24p) &amp; Photos →
+            </span>
+          </div>
+
+          <div className="exhibit-caption exhibit-makex__caption">
+            <p className="exhibit-caption__title" data-node-id="14:97">
+              MakeX World Robotics Competition - ‘23
+              <span className="exhibit-caption__ext" aria-hidden="true">
+                →
+              </span>
+            </p>
+            <p className="exhibit-caption__sub" data-node-id="14:98">
+              Philippine Team · National Champion
+            </p>
+          </div>
+        </button>
+
+        {/* EXHIBIT 5: SCIENCE WITHOUT BORDERS CHALLENGE - '23 -> #/science-without-borders */}
+        <button
+          type="button"
+          className="exhibit-card exhibit-swb"
+          onClick={(e) => handleExhibitClick(e, 'science-without-borders')}
+          data-node-id="16:132"
+          aria-label="Open Science Without Borders Challenge 2023 artwork and finalist page"
+        >
+          <div className="exhibit-card__stage exhibit-swb__stage">
+            <img
+              className="exhibit-card__logo exhibit-swb__logo"
+              src={swbLogoImg}
+              alt="Khaled bin Sultan Living Oceans Foundation logo"
+              draggable={false}
+            />
+
+            <div className="exhibit-peek exhibit-peek--swb" aria-hidden="true">
+              <div className="peek-card peek-card--1">
+                <img src={swbArtworkImg} alt="" draggable={false} />
+              </div>
+              <div className="peek-card peek-card--2">
+                <img src={swbWipImg} alt="" draggable={false} />
+              </div>
+            </div>
+
+            <span className="exhibit-badge">
+              View Artwork &amp; Finalist Feature →
+            </span>
+          </div>
+
+          <div className="exhibit-caption exhibit-swb__caption">
+            <p className="exhibit-caption__title" data-node-id="16:133">
+              Science Without Borders Challenge ’23
+              <span className="exhibit-caption__ext" aria-hidden="true">
+                →
+              </span>
+            </p>
+            <p className="exhibit-caption__sub" data-node-id="16:134">
+              Top 15 Finalist out of 1200
+            </p>
+          </div>
+        </button>
+
+        {/* ARTWORK 3: PENCIL DRAWING EMBRACE (Figma 13:90) */}
+        <div
+          ref={embraceRef}
+          className="artwork-embrace parallax-layer"
+          data-node-id="13:90"
+        >
+          <img
+            src={artEmbraceImg}
+            alt="Pencil drawing of two masked healthcare workers embracing"
+            draggable={false}
+          />
+        </div>
+
         {/* SELECTED WORKS, EXPERIENCE & HONORS INDEX */}
         <section
           className="archive-panel"
           aria-label="Selected works, experience, and honors"
         >
-          <p className="archive-panel__eyebrow">Selected Works &amp; Honors</p>
+          <p className="archive-panel__eyebrow">More Works &amp; Honors</p>
 
           <div className="archive-list">
             {JOURNAL_ENTRIES.map((entry) => (
@@ -628,7 +845,117 @@ export function HorizontalJournal({
           </div>
         </section>
 
-        {/* ARTWORK 3: REACHING HAND + CONTACT + BACK TO START */}
+        {/* ABOUT ME COUNTERPART (MOCKUP LAYOUT: BIG NAILONG LEFT, HEADLINE + VIDEOS RIGHT) */}
+        <section
+          className="about-panel"
+          aria-label="About Archie Junio and drawing timelapses"
+        >
+          <div className="about-panel__top">
+            <div className="about-nailong" aria-hidden="true">
+              <img src={nailongImg} alt="" draggable={false} />
+            </div>
+
+            <div className="about-panel__right">
+              <div className="about-panel__intro">
+                <p className="about-panel__eyebrow">About Me</p>
+                <h2 className="about-panel__headline">
+                  Building software, robots, and art. Mostly just making fun
+                  things.
+                </h2>
+              </div>
+
+              <div
+                className="about-corner-videos"
+                aria-label="Ambient drawing process timelapses"
+              >
+                <div className="corner-video-frame">
+                  <video
+                    src="/timelapse/timelapse-1.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    disablePictureInPicture
+                    controlsList="nodownload nofullscreen noremoteplayback"
+                    preload="metadata"
+                  />
+                </div>
+                <div className="corner-video-frame">
+                  <video
+                    src="/timelapse/timelapse-2.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    disablePictureInPicture
+                    controlsList="nodownload nofullscreen noremoteplayback"
+                    preload="metadata"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="about-card">
+            <div className="about-card__col">
+              <h3>Who this</h3>
+              <p>
+                Hey, I’m Archie Junio. I study Computer Science at the
+                University of the Philippines Baguio as a DOST-SEI Merit and
+                Aboitiz Future Leaders Scholar.
+              </p>
+            </div>
+
+            <div className="about-card__col">
+              <h3>What I build</h3>
+              <p>
+                I like building robots, solving competitive programming
+                problems, writing OCaml and Python, and drawing portraits on the
+                side.
+              </p>
+            </div>
+
+            <div className="about-card__col">
+              <h3>Off the clock</h3>
+              <p>
+                I love playing games, especially MOBAs and FPS games. I also
+                love running to clear my head between builds, contests, and
+                late-night sketches.
+              </p>
+            </div>
+
+            <div className="about-card__col">
+              <h3>Say hi</h3>
+              <p>
+                Always down to talk code, games, or cool projects. Find me on{' '}
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={guardDragClick}
+                >
+                  LinkedIn
+                </a>
+                ,{' '}
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={guardDragClick}
+                >
+                  GitHub
+                </a>
+                , or{' '}
+                <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
+                  email
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ARTWORK 4: REACHING HAND + CONTACT + BRING ME BACK TO THE START (Figma 2:10, 13:92) */}
         <div className="end-panel">
           <div
             ref={hand2Ref}
@@ -647,10 +974,12 @@ export function HorizontalJournal({
             <p className="end-contact__scholars">{PROFILE.scholarships}</p>
             <div className="end-contact__links">
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={guardDragClick}
               >
-                {PROFILE.email}
+                LinkedIn ↗
               </a>
               <span aria-hidden="true">·</span>
               <a
@@ -659,7 +988,11 @@ export function HorizontalJournal({
                 rel="noopener noreferrer"
                 onClick={guardDragClick}
               >
-                {PROFILE.githubHandle} ↗
+                GitHub ↗
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
+                {PROFILE.email}
               </a>
             </div>
           </div>
@@ -667,9 +1000,12 @@ export function HorizontalJournal({
           <button
             type="button"
             className="back-to-start-btn"
+            data-node-id="13:92"
             onClick={handleBackToStart}
           >
-            {isVertical ? '↑ Back to top' : '← Back to start'}
+            {isVertical
+              ? '↑ BRING ME BACK TO THE START'
+              : '← BRING ME BACK TO THE START'}
           </button>
         </div>
       </div>
@@ -701,6 +1037,14 @@ export function HorizontalJournal({
       <div ref={trackRef} className="journal-track">
         {content}
       </div>
+
+      {/* Desktop flat-surface running/idling thick stickman */}
+      <div
+        ref={stickmanRef}
+        className="stickman-runner"
+        data-state="idle"
+        aria-hidden="true"
+      />
 
       <div className="scroll-progress-track" aria-hidden="true">
         <div ref={progressFillRef} className="scroll-progress-fill" />
