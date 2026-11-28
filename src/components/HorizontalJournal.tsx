@@ -4,6 +4,10 @@ import hand1Img from '../assets/hand1.png';
 import hand2Img from '../assets/hand2.png';
 import handsDiceImg from '../assets/hands-dice.png';
 import artEmbraceImg from '../assets/art-embrace.png';
+import finaleDissolveBaseImg from '../assets/finale-dissolve-base.png';
+import finaleDissolveBaseVerticalImg from '../assets/finale-dissolve-base-vertical.png';
+import finaleLightPointerImg from '../assets/finale-light-pointer.png';
+import finaleLightPointerVerticalImg from '../assets/finale-light-pointer-vertical.png';
 import upsolveLogoImg from '../assets/upsolve-logo.png';
 import janeStreetLogoSvg from '../assets/jane-street-logo.svg';
 import janeStreet1Img from '../assets/jane-street-1.png';
@@ -59,20 +63,19 @@ export function HorizontalJournal({
   const trackRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
-  const stickmanRef = useRef<HTMLDivElement>(null);
   const pastHeroStateRef = useRef<boolean | null>(null);
-  const prevXRef = useRef(0);
-  const runnerMovingRef = useRef(false);
-  const runnerFacingLeftRef = useRef(false);
-  const stopHoldFramesRef = useRef(0);
 
   // Parallax layer refs (hero + standalone artworks only; exhibit items & captions stay locked)
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const heroBioRef = useRef<HTMLDivElement>(null);
   const heroHandRef = useRef<HTMLDivElement>(null);
   const diceRef = useRef<HTMLDivElement>(null);
+  const finalePanelRef = useRef<HTMLElement>(null);
   const embraceRef = useRef<HTMLDivElement>(null);
+  const dissolveRef = useRef<HTMLDivElement>(null);
+  const handLightRef = useRef<HTMLDivElement>(null);
   const hand2Ref = useRef<HTMLDivElement>(null);
+  const backToStartRef = useRef<HTMLButtonElement>(null);
 
   const targetXRef = useRef(0);
   const currentXRef = useRef(0);
@@ -105,10 +108,20 @@ export function HorizontalJournal({
       heroHandRef.current,
       diceRef.current,
       embraceRef.current,
+      dissolveRef.current,
+      handLightRef.current,
       hand2Ref.current,
+      backToStartRef.current,
     ];
     for (const el of els) {
-      if (el) el.style.transform = '';
+      if (el) {
+        el.style.transform = '';
+        el.style.opacity = '';
+      }
+    }
+    if (dissolveRef.current) {
+      dissolveRef.current.style.removeProperty('--paint-x');
+      dissolveRef.current.style.removeProperty('--paint-y');
     }
   };
 
@@ -166,18 +179,24 @@ export function HorizontalJournal({
     };
 
     let rafId = 0;
-    const tick = () => {
+    let lastTime = performance.now();
+    const tick = (now: number) => {
+      const dt = clamp((now - lastTime) / 1000, 0.001, 0.08);
+      lastTime = now;
+      const smoothAlpha = 1 - Math.exp(-8.5 * dt);
+      const mouseAlpha = 1 - Math.exp(-5.5 * dt);
+
       const diff = targetXRef.current - currentXRef.current;
-      if (Math.abs(diff) > 0.08) {
-        currentXRef.current += diff * 0.1;
+      if (Math.abs(diff) > 0.25) {
+        currentXRef.current += diff * smoothAlpha;
       } else {
         currentXRef.current = targetXRef.current;
       }
 
       mouseCurrentRef.current.x +=
-        (mouseTargetRef.current.x - mouseCurrentRef.current.x) * 0.08;
+        (mouseTargetRef.current.x - mouseCurrentRef.current.x) * mouseAlpha;
       mouseCurrentRef.current.y +=
-        (mouseTargetRef.current.y - mouseCurrentRef.current.y) * 0.08;
+        (mouseTargetRef.current.y - mouseCurrentRef.current.y) * mouseAlpha;
 
       if (trackRef.current) {
         trackRef.current.style.transform = `translate3d(${-currentXRef.current}px, 0, 0)`;
@@ -197,31 +216,6 @@ export function HorizontalJournal({
       if (pastHeroStateRef.current !== isPast) {
         pastHeroStateRef.current = isPast;
         onPastHeroChange(isPast);
-      }
-
-      // Desktop flat-surface Stickman runner (runs when scrolling, idles when stopped)
-      const velocity = currentXRef.current - prevXRef.current;
-      prevXRef.current = currentXRef.current;
-
-      if (stickmanRef.current) {
-        const travelWidth = Math.max(0, vw - 88);
-        const runnerX = 12 + progress * travelWidth;
-        if (Math.abs(velocity) > 0.45) {
-          stopHoldFramesRef.current = 0;
-          runnerFacingLeftRef.current = velocity < 0;
-          if (!runnerMovingRef.current) {
-            runnerMovingRef.current = true;
-            stickmanRef.current.dataset.state = 'run';
-          }
-        } else {
-          stopHoldFramesRef.current += 1;
-          if (runnerMovingRef.current && stopHoldFramesRef.current > 6) {
-            runnerMovingRef.current = false;
-            stickmanRef.current.dataset.state = 'idle';
-          }
-        }
-        const scaleX = runnerFacingLeftRef.current ? -1 : 1;
-        stickmanRef.current.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0) scaleX(${scaleX})`;
       }
 
       if (!prefersReducedMotion) {
@@ -258,8 +252,56 @@ export function HorizontalJournal({
         };
 
         applyHorizontalParallax(diceRef.current, -0.06, 0);
-        applyHorizontalParallax(embraceRef.current, -0.055, 0);
-        applyHorizontalParallax(hand2Ref.current, -0.065, -0.25);
+
+        // Right-to-left painterly brush reveal on the finale dissolve backdrop as the user scrolls
+        if (dissolveRef.current) {
+          const dRect = dissolveRef.current.getBoundingClientRect();
+          const seamScreenX = dRect.left + dRect.width * 0.061;
+          const paintT = clamp((0.92 * vw - seamScreenX) / (0.6 * vw), 0, 1);
+          if (paintT >= 1) {
+            dissolveRef.current.style.setProperty('--paint-x', '-256px');
+          } else {
+            const brushScreenX =
+              1.02 * vw - Math.pow(paintT, 1.35) * (0.98 * vw + 260);
+            const paintX = clamp(brushScreenX - dRect.left, -256, dRect.width);
+            dissolveRef.current.style.setProperty(
+              '--paint-x',
+              `${paintX.toFixed(1)}px`,
+            );
+          }
+        }
+
+        // Finale reach-out animation: Hand2 & the pointer-shaped (<) white splatter light move in exact lockstep from right to left
+        const reachZone = Math.max(vw * 0.82, 650);
+        const rawReach =
+          maxScroll > 0
+            ? clamp((currentXRef.current - (maxScroll - reachZone)) / reachZone, 0, 1)
+            : 1;
+        const reachEase = 1 - Math.pow(1 - rawReach, 1.65);
+
+        const handScale = Math.min(window.innerHeight / 900, vw / 1180);
+        const retractX = (1 - reachEase) * 520 * handScale;
+        const retractY = (1 - reachEase) * 38 * handScale;
+        const tiltDeg = (1 - reachEase) * 6.5;
+        const scaleVal = 0.92 + reachEase * 0.08;
+
+        if (hand2Ref.current) {
+          hand2Ref.current.style.transform = `translate3d(${retractX.toFixed(2)}px, ${retractY.toFixed(2)}px, 0) rotate(${tiltDeg.toFixed(2)}deg) scale(${scaleVal.toFixed(4)})`;
+        }
+
+        // Exact fingertip horizontal shift (accounts for scale around right-center origin) so the '<' pointer splatter stays pixel-locked to the reaching fingertip
+        if (handLightRef.current) {
+          const handWidth = hand2Ref.current?.offsetWidth ?? 1034 * handScale;
+          const tipShiftX = retractX + (1 - scaleVal) * handWidth;
+          handLightRef.current.style.transform = `translate3d(${tipShiftX.toFixed(2)}px, 0, 0)`;
+        }
+
+        if (backToStartRef.current) {
+          const cueT = clamp((rawReach - 0.55) / 0.45, 0, 1);
+          const cueEase = 1 - Math.pow(1 - cueT, 2);
+          backToStartRef.current.style.opacity = `${(0.18 + cueEase * 0.82).toFixed(3)}`;
+          backToStartRef.current.style.transform = `translate3d(${((1 - cueEase) * 28).toFixed(1)}px, 0, 0)`;
+        }
       }
 
       rafId = requestAnimationFrame(tick);
@@ -429,7 +471,42 @@ export function HorizontalJournal({
       };
 
       applyVerticalOffset(diceRef.current, -20);
-      applyVerticalOffset(embraceRef.current, -18);
+
+      // Vertical bottom-to-top painterly brush reveal on the finale dissolve backdrop
+      if (dissolveRef.current) {
+        const dRect = dissolveRef.current.getBoundingClientRect();
+        const seamScreenY = dRect.top + dRect.height * 0.061;
+        const vPaintT = clamp((0.92 * vh - seamScreenY) / (0.6 * vh), 0, 1);
+        if (vPaintT >= 1) {
+          dissolveRef.current.style.setProperty('--paint-y', '-216px');
+        } else {
+          const brushScreenY =
+            1.02 * vh - Math.pow(vPaintT, 1.35) * (0.98 * vh + 220);
+          const paintY = clamp(brushScreenY - dRect.top, -216, dRect.height);
+          dissolveRef.current.style.setProperty(
+            '--paint-y',
+            `${paintY.toFixed(1)}px`,
+          );
+        }
+      }
+
+      // Vertical finale reach-up animation: Hand2 reaches upward from the bottom as user scrolls to the end
+      const endDist = docMax - scrollY;
+      const vReachZone = Math.max(vh * 0.85, 420);
+      const vRaw = clamp(1 - endDist / vReachZone, 0, 1);
+      const vEase = 1 - Math.pow(1 - vRaw, 2.4);
+      const dropY = (1 - vEase) * 140;
+      if (hand2Ref.current) {
+        hand2Ref.current.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0)`;
+      }
+      // Lock the upward-pointing vertical splatter wedge directly to Hand2's reach
+      if (handLightRef.current) {
+        handLightRef.current.style.transform = `translate3d(0, ${dropY.toFixed(1)}px, 0)`;
+      }
+      if (backToStartRef.current) {
+        const cueT = clamp((vRaw - 0.4) / 0.6, 0, 1);
+        backToStartRef.current.style.opacity = `${(0.25 + cueT * 0.75).toFixed(3)}`;
+      }
     };
 
     const handleScroll = () => {
@@ -797,217 +874,227 @@ export function HorizontalJournal({
           </div>
         </button>
 
-        {/* ARTWORK 3: PENCIL DRAWING EMBRACE (Figma 13:90) */}
-        <div
-          ref={embraceRef}
-          className="artwork-embrace parallax-layer"
-          data-node-id="13:90"
-        >
-          <img
-            src={artEmbraceImg}
-            alt="Pencil drawing of two masked healthcare workers embracing"
-            draggable={false}
-          />
-        </div>
-
-        {/* SELECTED WORKS, EXPERIENCE & HONORS INDEX */}
+        {/* FINALE: EMBRACE -> [TEXTURED DISSOLVE WITH MORE WORKS & ABOUT ME IN BETWEEN] -> SCROLL-DRIVEN REACHING HAND */}
         <section
-          className="archive-panel"
-          aria-label="Selected works, experience, and honors"
+          ref={finalePanelRef}
+          className="finale-panel"
+          aria-label="More works, about me, and closing artwork"
         >
-          <p className="archive-panel__eyebrow">More Works &amp; Honors</p>
-
-          <div className="archive-list">
-            {JOURNAL_ENTRIES.map((entry) => (
-              <button
-                key={entry.slug}
-                type="button"
-                className="archive-row"
-                onClick={(e) => {
-                  guardDragClick(e);
-                  if (!dragStateRef.current.moved) {
-                    onOpenEntry(entry.slug);
-                  }
-                }}
-              >
-                <div className="archive-row__main">
-                  <span className="archive-row__title">{entry.title}</span>
-                  <span className="archive-row__sub">{entry.subtitle}</span>
-                </div>
-                <div className="archive-row__meta">
-                  <span className="archive-row__year">{entry.year}</span>
-                  <span className="archive-row__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* ABOUT ME COUNTERPART (MOCKUP LAYOUT: BIG NAILONG LEFT, HEADLINE + VIDEOS RIGHT) */}
-        <section
-          className="about-panel"
-          aria-label="About Archie Junio and drawing timelapses"
-        >
-          <div className="about-panel__top">
-            <div className="about-nailong" aria-hidden="true">
-              <img src={nailongImg} alt="" draggable={false} />
-            </div>
-
-            <div className="about-panel__right">
-              <div className="about-panel__intro">
-                <p className="about-panel__eyebrow">About Me</p>
-                <h2 className="about-panel__headline">
-                  Building software, robots, and art. Mostly just making fun
-                  things.
-                </h2>
-              </div>
-
-              <div
-                className="about-corner-videos"
-                aria-label="Ambient drawing process timelapses"
-              >
-                <div className="corner-video-frame">
-                  <video
-                    src="/timelapse/timelapse-1.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    disablePictureInPicture
-                    controlsList="nodownload nofullscreen noremoteplayback"
-                    preload="metadata"
-                  />
-                </div>
-                <div className="corner-video-frame">
-                  <video
-                    src="/timelapse/timelapse-2.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    disablePictureInPicture
-                    controlsList="nodownload nofullscreen noremoteplayback"
-                    preload="metadata"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="about-card">
-            <div className="about-card__col">
-              <h3>Who this</h3>
-              <p>
-                Hey, I’m Archie Junio. I study Computer Science at the
-                University of the Philippines Baguio as a DOST-SEI Merit and
-                Aboitiz Future Leaders Scholar.
-              </p>
-            </div>
-
-            <div className="about-card__col">
-              <h3>What I build</h3>
-              <p>
-                I like building robots, solving competitive programming
-                problems, writing OCaml and Python, and drawing portraits on the
-                side.
-              </p>
-            </div>
-
-            <div className="about-card__col">
-              <h3>Off the clock</h3>
-              <p>
-                I love playing games, especially MOBAs and FPS games. I also
-                love running to clear my head between builds, contests, and
-                late-night sketches.
-              </p>
-            </div>
-
-            <div className="about-card__col">
-              <h3>Say hi</h3>
-              <p>
-                Always down to talk code, games, or cool projects. Find me on{' '}
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={guardDragClick}
-                >
-                  LinkedIn
-                </a>
-                ,{' '}
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={guardDragClick}
-                >
-                  GitHub
-                </a>
-                , or{' '}
-                <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
-                  email
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ARTWORK 4: REACHING HAND + CONTACT + BRING ME BACK TO THE START (Figma 2:10, 13:92) */}
-        <div className="end-panel">
           <div
-            ref={hand2Ref}
-            className="artwork-hand2 parallax-layer"
-            data-node-id="2:10"
+            ref={dissolveRef}
+            className="finale-dissolve parallax-layer"
+            data-node-id="27:2"
+            aria-hidden="true"
           >
             <img
-              src={hand2Img}
-              alt="Pencil drawing of a reaching hand"
+              className="finale-dissolve__base"
+              src={
+                isVertical
+                  ? finaleDissolveBaseVerticalImg
+                  : finaleDissolveBaseImg
+              }
+              alt=""
+              draggable={false}
+            />
+            <div
+              ref={handLightRef}
+              className="finale-light-pointer parallax-layer"
+            >
+              <img
+                src={
+                  isVertical
+                    ? finaleLightPointerVerticalImg
+                    : finaleLightPointerImg
+                }
+                alt=""
+                draggable={false}
+              />
+            </div>
+          </div>
+
+          <div
+            ref={embraceRef}
+            className="artwork-embrace parallax-layer"
+            data-node-id="13:90"
+          >
+            <img
+              src={artEmbraceImg}
+              alt="Pencil drawing of two masked healthcare workers embracing"
               draggable={false}
             />
           </div>
 
-          <div className="end-contact">
-            <p className="end-contact__edu">{PROFILE.education}</p>
-            <p className="end-contact__scholars">{PROFILE.scholarships}</p>
-            <div className="end-contact__links">
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={guardDragClick}
-              >
-                LinkedIn ↗
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={guardDragClick}
-              >
-                GitHub ↗
-              </a>
-              <span aria-hidden="true">·</span>
-              <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
-                {PROFILE.email}
-              </a>
+          {/* SELECTED WORKS, EXPERIENCE & HONORS INDEX */}
+          <div
+            className="archive-panel"
+            aria-label="Selected works, experience, and honors"
+          >
+            <p className="archive-panel__eyebrow">More Works &amp; Honors</p>
+
+            <div className="archive-list">
+              {JOURNAL_ENTRIES.map((entry) => (
+                <button
+                  key={entry.slug}
+                  type="button"
+                  className="archive-row"
+                  onClick={(e) => {
+                    guardDragClick(e);
+                    if (!dragStateRef.current.moved) {
+                      onOpenEntry(entry.slug);
+                    }
+                  }}
+                >
+                  <div className="archive-row__main">
+                    <span className="archive-row__title">{entry.title}</span>
+                    <span className="archive-row__sub">{entry.subtitle}</span>
+                  </div>
+                  <div className="archive-row__meta">
+                    <span className="archive-row__year">{entry.year}</span>
+                    <span className="archive-row__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
 
-          <button
-            type="button"
-            className="back-to-start-btn"
-            data-node-id="13:92"
-            onClick={handleBackToStart}
+          {/* ABOUT ME COUNTERPART (MOCKUP LAYOUT: BIG NAILONG LEFT, HEADLINE + VIDEOS RIGHT) */}
+          <div
+            className="about-panel"
+            aria-label="About Archie Junio and drawing timelapses"
           >
-            {isVertical
-              ? '↑ BRING ME BACK TO THE START'
-              : '← BRING ME BACK TO THE START'}
-          </button>
-        </div>
+            <div className="about-panel__top">
+              <div className="about-nailong" aria-hidden="true">
+                <img src={nailongImg} alt="" draggable={false} />
+              </div>
+
+              <div className="about-panel__right">
+                <div className="about-panel__intro">
+                  <p className="about-panel__eyebrow">About Me</p>
+                  <h2 className="about-panel__headline">
+                    Building software, robots, and art. Mostly just making fun
+                    things.
+                  </h2>
+                </div>
+
+                <div
+                  className="about-corner-videos"
+                  aria-label="Ambient drawing process timelapses"
+                >
+                  <div className="corner-video-frame">
+                    <video
+                      src="/timelapse/timelapse-1.mp4"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback"
+                      preload="metadata"
+                    />
+                  </div>
+                  <div className="corner-video-frame">
+                    <video
+                      src="/timelapse/timelapse-2.mp4"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      disablePictureInPicture
+                      controlsList="nodownload nofullscreen noremoteplayback"
+                      preload="metadata"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="about-card">
+              <div className="about-card__col">
+                <h3>Who this</h3>
+                <p>
+                  Hey, I’m Archie Junio. I study Computer Science at the
+                  University of the Philippines Baguio as a DOST-SEI Merit and
+                  Aboitiz Future Leaders Scholar.
+                </p>
+              </div>
+
+              <div className="about-card__col">
+                <h3>What I build</h3>
+                <p>
+                  I like building robots, solving competitive programming
+                  problems, writing OCaml and Python, and drawing portraits on
+                  the side.
+                </p>
+              </div>
+
+              <div className="about-card__col">
+                <h3>Off the clock</h3>
+                <p>
+                  I love playing games, especially MOBAs and FPS games. I also
+                  love running to clear my head between builds, contests, and
+                  late-night sketches.
+                </p>
+              </div>
+
+              <div className="about-card__col">
+                <h3>Say hi</h3>
+                <p>
+                  Always down to talk code, games, or cool projects. Find me on{' '}
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={guardDragClick}
+                  >
+                    LinkedIn
+                  </a>
+                  ,{' '}
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={guardDragClick}
+                  >
+                    GitHub
+                  </a>
+                  , or{' '}
+                  <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
+                    email
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="finale-hand-stage">
+            <div
+              ref={hand2Ref}
+              className="artwork-hand2 parallax-layer"
+              data-node-id="2:10"
+            >
+              <img
+                src={hand2Img}
+                alt="Pencil drawing of a reaching hand"
+                draggable={false}
+              />
+            </div>
+
+            <button
+              ref={backToStartRef}
+              type="button"
+              className="back-to-start-btn"
+              data-node-id="13:92"
+              onClick={handleBackToStart}
+            >
+              {isVertical
+                ? '↑ BRING ME BACK TO THE START'
+                : '← BRING ME BACK TO THE START'}
+            </button>
+          </div>
+        </section>
       </div>
     </>
   );
@@ -1037,14 +1124,6 @@ export function HorizontalJournal({
       <div ref={trackRef} className="journal-track">
         {content}
       </div>
-
-      {/* Desktop flat-surface running/idling thick stickman */}
-      <div
-        ref={stickmanRef}
-        className="stickman-runner"
-        data-state="idle"
-        aria-hidden="true"
-      />
 
       <div className="scroll-progress-track" aria-hidden="true">
         <div ref={progressFillRef} className="scroll-progress-fill" />

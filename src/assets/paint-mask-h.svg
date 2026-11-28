@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 600" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="brushGradH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#000" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#000" stop-opacity="0.78"/>
+      <stop offset="88%" stop-color="#000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="brushSoftH" x="-10%" y="-5%" width="120%" height="110%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+
+  <!-- Feathered painterly wash base -->
+  <path
+    d="M260,0 L260,600 L42,600 C78,582 26,560 68,538 C112,516 54,492 92,468 C130,444 48,422 84,396 C122,370 30,348 76,322 C118,298 62,272 104,248 C144,224 44,200 86,174 C128,148 36,124 78,98 C118,74 52,48 94,24 C112,13 84,5 62,0 Z"
+    fill="url(#brushGradH)"
+    filter="url(#brushSoftH)"
+  />
+
+  <!-- Crisp dry-brush bristle fingers sweeping right-to-left -->
+  <path
+    d="M260,0 L260,600 L118,600 L146,584 L92,568 L162,550 L108,534 L178,516 L124,498 L190,480 L114,462 L172,444 L134,426 L196,408 L120,390 L168,372 L96,354 L176,336 L130,318 L194,300 L116,282 L182,264 L140,246 L198,228 L108,210 L174,192 L126,174 L188,156 L102,138 L170,120 L128,102 L192,84 L118,66 L166,48 L98,30 L158,14 L126,0 Z"
+    fill="#000"
+    fill-opacity="0.88"
+    filter="url(#brushSoftH)"
+  />
+
+  <!-- Dry splatter flecks ahead of the brush edge -->
+  <g fill="#000" fill-opacity="0.58">
+    <ellipse cx="64" cy="48" rx="14" ry="3.5"/>
+    <ellipse cx="44" cy="112" rx="18" ry="4"/>
+    <ellipse cx="78" cy="166" rx="12" ry="3"/>
+    <ellipse cx="38" cy="224" rx="16" ry="3.5"/>
+    <ellipse cx="68" cy="286" rx="15" ry="4"/>
+    <ellipse cx="46" cy="348" rx="20" ry="4"/>
+    <ellipse cx="74" cy="412" rx="14" ry="3.5"/>
+    <ellipse cx="40" cy="474" rx="17" ry="4"/>
+    <ellipse cx="72" cy="536" rx="15" ry="3.5"/>
+    <ellipse cx="52" cy="578" rx="13" ry="3"/>
+  </g>
+
+  <!-- Solid right edge band to join cleanly with solid fill layer -->
+  <rect x="230" y="0" width="30" height="600" fill="#000"/>
+</svg>

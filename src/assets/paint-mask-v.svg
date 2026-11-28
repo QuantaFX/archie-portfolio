@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="brushGradV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#000" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#000" stop-opacity="0.78"/>
+      <stop offset="88%" stop-color="#000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="brushSoftV" x="-5%" y="-10%" width="110%" height="120%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+
+  <path
+    d="M0,220 L600,220 L600,48 C576,78 552,32 528,66 C504,100 478,44 452,82 C426,118 398,38 372,76 C344,112 318,28 292,68 C266,106 238,52 212,88 C184,124 156,36 130,74 C104,110 76,34 48,72 C28,96 14,56 0,48 Z"
+    fill="url(#brushGradV)"
+    filter="url(#brushSoftV)"
+  />
+
+  <path
+    d="M0,220 L600,220 L600,108 L582,132 L564,84 L544,142 L524,96 L504,154 L484,104 L462,160 L442,92 L420,148 L400,112 L378,162 L356,96 L334,144 L312,82 L290,152 L268,108 L246,160 L224,94 L202,150 L180,114 L158,162 L136,88 L114,146 L92,102 L70,156 L48,86 L26,142 L0,108 Z"
+    fill="#000"
+    fill-opacity="0.88"
+    filter="url(#brushSoftV)"
+  />
+
+  <g fill="#000" fill-opacity="0.58">
+    <ellipse cx="52" cy="54" rx="4" ry="14"/>
+    <ellipse cx="122" cy="40" rx="4.5" ry="16"/>
+    <ellipse cx="196" cy="64" rx="3.5" ry="12"/>
+    <ellipse cx="268" cy="36" rx="4" ry="15"/>
+    <ellipse cx="342" cy="60" rx="4.5" ry="14"/>
+    <ellipse cx="418" cy="42" rx="4" ry="17"/>
+    <ellipse cx="492" cy="62" rx="3.5" ry="13"/>
+    <ellipse cx="556" cy="44" rx="4" ry="15"/>
+  </g>
+
+  <rect x="0" y="192" width="600" height="28" fill="#000"/>
+</svg>
