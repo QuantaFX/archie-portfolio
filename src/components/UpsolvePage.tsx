@@ -120,13 +120,13 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
 
       {/* BUILT BY UPSOLVE: LEARN & COMPROG */}
       <section className="upsolve-projects" aria-label="Built by UPsolve">
-        <p className="gallery-section-label">Built by UPsolve · Open Infrastructure</p>
+        <p className="gallery-section-label">Built by UPsolve · Open infrastructure</p>
 
         <div className="upsolve-projects__grid">
           {PROJECTS.map((project) => (
             <article key={project.name} className="upsolve-project-card">
               <div className="arena-card__top">
-                <span className="arena-card__num">PROJECT {project.number}</span>
+                <span className="arena-card__num">Project {project.number}</span>
                 <span className="arena-card__group">{project.tag}</span>
               </div>
               <h2 className="upsolve-project-card__title">{project.name}</h2>
@@ -170,7 +170,7 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
       </section>
 
       <section className="upsolve-arenas" aria-label="UPsolve four arenas">
-        <p className="gallery-section-label">Four Arenas · How We Compete</p>
+        <p className="gallery-section-label">Four arenas · How we compete</p>
 
         <div className="upsolve-arenas__grid">
           {ARENAS.map((arena) => (

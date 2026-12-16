@@ -493,7 +493,7 @@ export function InteractiveNotebook() {
               alt={`Engineering Notebook Page ${zoomPage}`}
             />
             <p className="lightbox__caption">
-              MakeX Engineering Notebook — Page {zoomPage} / {TOTAL_PAGES}
+              MakeX Engineering Notebook · Page {zoomPage} / {TOTAL_PAGES}
             </p>
           </div>
 

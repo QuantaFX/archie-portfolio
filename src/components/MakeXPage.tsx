@@ -115,7 +115,7 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
 
       {/* COMPETITION PHOTO GALLERY (Figma 14:104 .. 16:111) */}
       <section className="makex-gallery" aria-label="MakeX competition photos">
-        <p className="gallery-section-label">Field &amp; Competition Archive · 05 Frames</p>
+        <p className="gallery-section-label">Field &amp; competition archive · 5 frames</p>
 
         <div className="makex-gallery__pair">
           {[0, 1].map((idx) => (

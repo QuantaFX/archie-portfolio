@@ -679,7 +679,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:65">
-              The Collective That Competes &amp; Ships.
+              The Collective That Competes &amp; Ships
             </p>
           </div>
         </button>
@@ -774,7 +774,7 @@ export function HorizontalJournal({
 
           <div className="exhibit-caption exhibit-dost__caption">
             <p className="exhibit-caption__title" data-node-id="16:116">
-              DOST BICOL RSTW - ‘24
+              DOST Bicol RSTW ’24
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
@@ -820,7 +820,7 @@ export function HorizontalJournal({
 
           <div className="exhibit-caption exhibit-makex__caption">
             <p className="exhibit-caption__title" data-node-id="14:97">
-              MakeX World Robotics Competition - ‘23
+              MakeX World Robotics Competition ’23
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
@@ -929,7 +929,7 @@ export function HorizontalJournal({
             className="archive-panel"
             aria-label="Selected works, experience, and honors"
           >
-            <p className="archive-panel__eyebrow">More Works &amp; Honors</p>
+            <p className="archive-panel__eyebrow">More works &amp; honors</p>
 
             <div className="archive-list">
               {JOURNAL_ENTRIES.map((entry) => (
@@ -971,7 +971,7 @@ export function HorizontalJournal({
 
               <div className="about-panel__right">
                 <div className="about-panel__intro">
-                  <p className="about-panel__eyebrow">About Me</p>
+                  <p className="about-panel__eyebrow">About me</p>
                   <h2 className="about-panel__headline">
                     Building software, robots, and art. Mostly just making fun
                     things.
