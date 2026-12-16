@@ -12,18 +12,10 @@ interface JaneStreetPageProps {
   onBack: () => void;
 }
 
-const FOCUS_AREAS = [
-  'OCaml',
-  'Quantitative Trading',
+const ALSO_COVERED = [
+  'Quantitative trading',
   'AI/ML',
-  'Internal Tools',
-] as const;
-
-const PROGRAM_FACTS = [
-  { term: 'Program', value: 'SEE Program' },
-  { term: 'Track', value: 'SWE Track' },
-  { term: 'Selection', value: '1 of 20 across APAC' },
-  { term: 'Location', value: 'Hong Kong SAR, 2026' },
+  'Internal tools',
 ] as const;
 
 const FIGURES = [
@@ -31,33 +23,29 @@ const FIGURES = [
     id: '4:78',
     num: '01',
     src: janeStreet3Img,
-    alt: 'Victoria Harbour waterfront panorama looking toward Hong Kong Island under a clear blue sky',
+    alt: 'Victoria Harbour and the Hong Kong Island skyline on a clear day',
     caption: 'Afternoon view across Victoria Harbour',
-    note: 'Hong Kong Island waterfront',
   },
   {
     id: '4:29',
     num: '02',
     src: janeStreet1Img,
-    alt: 'Elevated walkways and high-rise towers in Central, Hong Kong seen from above',
-    caption: 'Central, Hong Kong walkways and skyline',
-    note: 'Elevated walkways seen from above',
+    alt: 'Elevated walkways and towers in Central, Hong Kong, seen from above',
+    caption: 'Walkways in Central',
   },
   {
     id: '4:79',
     num: '03',
     src: janeStreet4Img,
-    alt: 'Curved glass skyscraper facade in Hong Kong photographed at dusk',
-    caption: 'Curved glass tower in Hong Kong',
-    note: 'Photographed at dusk',
+    alt: 'Curved glass skyscraper in Hong Kong against a blue sky',
+    caption: 'Curved glass tower',
   },
   {
     id: '4:30',
     num: '04',
     src: janeStreet2Img,
-    alt: 'Jane Street SEE blue shirt, tote bag, red spiral notebook, playing cards, and insulated water bottle',
-    caption: 'SEE shirt, tote, notebook, playing cards, and water bottle',
-    note: 'Jane Street SEE program kit',
+    alt: 'Jane Street SEE kit: blue shirt, tote bag, red spiral notebook, playing cards and a water bottle',
+    caption: 'The SEE kit',
   },
 ] as const;
 
@@ -107,7 +95,6 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
               </span>
               <span className="js-dateline__year">2026</span>
             </p>
-            <p className="js-dateline__rubric">Program Dispatch · SWE Track</p>
           </div>
 
           <figure className="js-bleed">
@@ -115,7 +102,7 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
               type="button"
               className="js-photo js-photo--bleed"
               data-node-id={heroFig.id}
-              aria-label={`Inspect figure ${heroFig.num}: ${heroFig.caption}`}
+              aria-label={`Open photo ${heroFig.num}: ${heroFig.caption}`}
               onClick={() => setActiveIndex(0)}
             >
               <img
@@ -128,48 +115,28 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
             <figcaption className="js-bleed__caption">
               <span className="js-fig-num">{heroFig.num}</span>
               <span className="js-fig-text">{heroFig.caption}</span>
-              <span className="js-fig-hint" aria-hidden="true">
-                Click any photograph to inspect
-              </span>
             </figcaption>
           </figure>
 
           <div className="js-titleblock">
             <h1 className="js-headline">Jane Street SEE Program</h1>
             <p className="js-deck">
-              One of 20 students selected across the APAC region for Jane
-              Street’s exploratory program in Hong Kong
+              One of 20 students picked from across APAC.
             </p>
           </div>
         </header>
 
         {/* Feature body + magazine fact panel sidebar */}
-        <section
-          className="js-editorial"
-          aria-label="Program notes and areas of study"
-        >
+        <section className="js-editorial">
           <div className="js-body">
             <p className="js-prose js-prose--dropcap">
-              Attending Jane Street’s SEE Program in Hong Kong on the SWE track,
-              I studied functional programming in OCaml alongside engineering
-              workflows across quantitative trading, AI/ML, and internal tools.
+              I was on the SWE track. We learned functional programming in
+              OCaml.
             </p>
-            <p className="js-prose">
-              These four photographs record Hong Kong alongside the program —
-              Victoria Harbour in afternoon light, Central’s walkways and
-              skyline, a curved glass tower at dusk, and the SEE program kit.
-            </p>
-            <div className="js-body__folio" aria-hidden="true">
-              <span className="js-body__rule" />
-              <span className="js-body__note">Figures 01–04 · Hong Kong SAR</span>
-            </div>
           </div>
 
-          <aside className="js-factbox" aria-labelledby="js-factbox-heading">
+          <aside className="js-factbox" aria-label="Jane Street">
             <div className="js-factbox__head">
-              <h2 id="js-factbox-heading" className="js-factbox__title">
-                Program notes
-              </h2>
               <img
                 className="js-factbox__mark"
                 src={janeStreetLogoSvg}
@@ -177,19 +144,10 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
               />
             </div>
 
-            <dl className="js-facts">
-              {PROGRAM_FACTS.map(({ term, value }) => (
-                <div className="js-facts__row" key={term}>
-                  <dt className="js-facts__term">{term}</dt>
-                  <dd className="js-facts__val">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
             <div className="js-study">
-              <h3 className="js-study__heading">Areas of study</h3>
+              <h3 className="js-study__heading">Also covered</h3>
               <ol className="js-study__list">
-                {FOCUS_AREAS.map((area, idx) => (
+                {ALSO_COVERED.map((area, idx) => (
                   <li className="js-study__item" key={area}>
                     <span className="js-study__num" aria-hidden="true">
                       0{idx + 1}
@@ -203,29 +161,18 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
         </section>
 
         {/* Spread I: Asymmetric architectural diptych with marginal captions */}
-        <section
-          className="js-spread-section"
-          aria-labelledby="js-spread-city-heading"
-        >
-          <div className="js-spread-folio">
-            <h2 id="js-spread-city-heading" className="js-spread-folio__title">
-              Photographs
-            </h2>
-            <span className="js-spread-folio__meta">Figures 02–04</span>
-          </div>
-
+        <section className="js-spread-section" aria-label="Photos">
           <div className="js-diptych">
             <figure className="js-entry js-entry--lead">
               <figcaption className="js-margin-caption js-margin-caption--left">
                 <span className="js-fig-num">{centralFig.num}</span>
                 <p className="js-fig-title">{centralFig.caption}</p>
-                <p className="js-fig-sub">{centralFig.note}</p>
               </figcaption>
               <button
                 type="button"
                 className="js-photo js-photo--portrait"
                 data-node-id={centralFig.id}
-                aria-label={`Inspect figure ${centralFig.num}: ${centralFig.caption}`}
+                aria-label={`Open photo ${centralFig.num}: ${centralFig.caption}`}
                 onClick={() => setActiveIndex(1)}
               >
                 <img
@@ -242,7 +189,7 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
                 type="button"
                 className="js-photo js-photo--portrait"
                 data-node-id={towerFig.id}
-                aria-label={`Inspect figure ${towerFig.num}: ${towerFig.caption}`}
+                aria-label={`Open photo ${towerFig.num}: ${towerFig.caption}`}
                 onClick={() => setActiveIndex(2)}
               >
                 <img
@@ -255,7 +202,6 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
               <figcaption className="js-margin-caption js-margin-caption--below">
                 <span className="js-fig-num">{towerFig.num}</span>
                 <p className="js-fig-title">{towerFig.caption}</p>
-                <p className="js-fig-sub">{towerFig.note}</p>
               </figcaption>
             </figure>
           </div>
@@ -264,19 +210,18 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
         {/* Spread II: Closing still-life spread */}
         <section
           className="js-closing"
-          aria-label="Jane Street SEE program kit photograph"
+          aria-label="SEE kit"
         >
           <figure className="js-closing__spread">
             <figcaption className="js-closing__margin">
               <span className="js-fig-num">{kitFig.num}</span>
               <p className="js-fig-title">{kitFig.caption}</p>
-              <p className="js-fig-sub">{kitFig.note}</p>
             </figcaption>
             <button
               type="button"
               className="js-photo js-photo--landscape"
               data-node-id={kitFig.id}
-              aria-label={`Inspect figure ${kitFig.num}: ${kitFig.caption}`}
+              aria-label={`Open photo ${kitFig.num}: ${kitFig.caption}`}
               onClick={() => setActiveIndex(3)}
             >
               <img

@@ -218,12 +218,10 @@
   white-space: nowrap;
 }
 
-/* Classic two-column newspaper prose */
+/* Two short paragraphs: one column reads better than a split */
 .dost-columns {
   margin-top: 20px;
-  column-count: 2;
-  column-gap: 24px;
-  column-rule: 1px solid var(--dost-rule);
+  max-width: 46ch;
 }
 
 .dost-copy {
@@ -306,9 +304,9 @@
   color: var(--dost-ink);
 }
 
-/* Front-page directory anchoring the bottom of the right column */
+/* Photo directory sits right under the story */
 .dost-index {
-  margin-top: auto;
+  margin-top: 40px;
   padding-top: 16px;
 }
 
@@ -818,4 +816,11 @@
   .dost-index__slug {
     transition: none;
   }
+}
+
+/* One short paragraph: set it larger, like a lede, instead of a drop cap */
+.dost-copy.dost-copy--lead {
+  font-size: 19px;
+  line-height: 1.5;
+  text-indent: 0;
 }

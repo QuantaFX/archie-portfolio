@@ -599,25 +599,15 @@
    TITLE BLOCK
    --------------------------------------------------------- */
 .mx-titleblock-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
-  gap: 32px 48px;
-  align-items: end;
+  display: flex;
+  justify-content: flex-end;
   /* sit flush in the frame's bottom-right corner */
   margin: 0 calc(var(--mx-pad) * -1) calc(var(--mx-pad) * -1) 0;
 }
 
-.mx-titleblock-row__hint {
-  max-width: 40ch;
-  padding-bottom: 4px;
-  font-family: var(--mx-mono);
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--mx-ink-2);
-}
-
 .mx-titleblock {
   width: 100%;
+  max-width: 600px;
   border-collapse: collapse;
   border-top: 2px solid var(--mx-ink);
   border-left: 2px solid var(--mx-ink);
@@ -700,8 +690,8 @@
     gap: 48px 40px;
   }
 
-  .mx-titleblock-row {
-    grid-template-columns: minmax(0, 1fr);
+  .mx-titleblock {
+    max-width: none;
   }
 }
 
@@ -849,10 +839,6 @@
 
   .mx-log__desk {
     padding-top: 24px;
-  }
-
-  .mx-titleblock-row__hint {
-    display: none;
   }
 
   /* Title block: two cells per row, 1px rules drawn by the grid gap */

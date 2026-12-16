@@ -42,8 +42,8 @@ export function InteractiveNotebook() {
         const pageNum = idx + 1;
         return {
           src: pageUrl(pageNum),
-          alt: `Team D’Artagnan engineering notebook, page ${pageNum} of ${TOTAL_PAGES}`,
-          caption: 'Team D’Artagnan engineering notebook',
+          alt: `Engineering notebook, page ${pageNum} of ${TOTAL_PAGES}`,
+          caption: 'D’Artagnan engineering notebook',
         };
       }),
     [],
@@ -259,7 +259,7 @@ export function InteractiveNotebook() {
             <div className="notebook-cover-front">
               <img
                 src={pageUrl(1)}
-                alt="MakeX Team D’Artagnan engineering notebook cover"
+                alt="D’Artagnan engineering notebook cover"
                 draggable={false}
               />
             </div>
@@ -433,7 +433,7 @@ export function InteractiveNotebook() {
               <span
                 className="notebook-keys"
                 aria-hidden="true"
-                title="Use arrow keys to flip pages"
+                title="Arrow keys turn pages"
               >
                 <kbd>←</kbd>
                 <kbd>→</kbd>

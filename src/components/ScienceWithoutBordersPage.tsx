@@ -17,16 +17,14 @@ const PLATES = [
   {
     id: '16:126',
     src: swbArtworkImg,
-    alt: 'Colored pencil drawing "Experiencing Perspectives": a close-up of a slender-snouted crocodile’s eye with a tear at its lower lid. Reflected in the green iris are industrial structures on one side and a figure holding a spear on the other.',
-    caption:
-      'Experiencing Perspectives, 2023. Colored pencil. Top 15 Finalist out of 1,200+ international entries',
+    alt: 'Colored pencil drawing of a slender-snouted crocodile’s eye with a tear at the lower lid. The green iris reflects industrial buildings on the left and a figure holding a spear on the right.',
+    caption: 'Experiencing Perspectives, 2023. Colored pencil.',
   },
   {
     id: '16:138',
     src: swbWipImg,
-    alt: 'Studio desk view showing colored pencils and "Experiencing Perspectives" in progress',
-    caption:
-      'Studio desk while layering colored pencil details for Experiencing Perspectives',
+    alt: 'The crocodile eye drawing in progress on a desk, with colored pencils spread around it',
+    caption: 'On the desk, partway through.',
   },
 ];
 
@@ -65,7 +63,7 @@ export function ScienceWithoutBordersPage({
               className="swb-frame"
               data-node-id={PLATES[0].id}
               onClick={() => setActiveIndex(0)}
-              aria-label="Look closer: open Experiencing Perspectives in full view"
+              aria-label="Open Experiencing Perspectives full size"
             >
               <span className="swb-frame__mat">
                 <img
@@ -88,18 +86,13 @@ export function ScienceWithoutBordersPage({
             <p className="swb-label__medium">Colored pencil</p>
 
             <p className="swb-label__text">
-              A slender-snouted crocodile’s eye, close enough to fill the frame.
-              A tear gathers at the lower lid; in the iris, industrial
-              structures on one side and a figure holding a spear on the other.
+              A slender-snouted crocodile’s eye, with a tear at the lower lid.
+              The iris reflects industrial buildings on one side and a figure
+              holding a spear on the other.
             </p>
 
             <p className="swb-label__credit">
-              Science Without Borders® Challenge, 2023
-              <br />
-              Khaled bin Sultan Living Oceans Foundation
-            </p>
-            <p className="swb-label__honor">
-              Top 15 Finalist out of 1,200+ international entries
+              Top 15 Finalist, Science Without Borders® Challenge
             </p>
 
             <a
@@ -109,7 +102,7 @@ export function ScienceWithoutBordersPage({
               rel="noopener noreferrer"
               data-node-id="16:140"
             >
-              Official finalist feature
+              Finalist announcement
               <span aria-hidden="true"> ↗</span>
             </a>
           </aside>
@@ -127,9 +120,6 @@ export function ScienceWithoutBordersPage({
             <p className="swb-file__ref">
               <cite>Experiencing Perspectives</cite>
             </p>
-            <p className="swb-file__meta">
-              Archie Junio · Colored pencil · 2023
-            </p>
           </header>
 
           <div className="swb-file__body">
@@ -140,7 +130,7 @@ export function ScienceWithoutBordersPage({
                   className="swb-print__mount"
                   data-node-id={PLATES[1].id}
                   onClick={() => setActiveIndex(1)}
-                  aria-label="Open the studio photo of the drawing in progress in full view"
+                  aria-label="Open the in-progress photo full size"
                 >
                   <img
                     src={PLATES[1].src}
@@ -168,8 +158,7 @@ export function ScienceWithoutBordersPage({
                   />
                 </button>
                 <figcaption className="swb-print__caption">
-                  In progress: the studio desk while layering colored pencil
-                  details.
+                  On the desk, partway through.
                 </figcaption>
               </figure>
 
@@ -184,10 +173,8 @@ export function ScienceWithoutBordersPage({
                   decoding="async"
                 />
                 <p className="swb-credit__text">
-                  <span className="swb-credit__term">Exhibition credit</span>
+                  <span className="swb-credit__term">Run by</span>
                   Khaled bin Sultan Living Oceans Foundation
-                  <br />
-                  Science Without Borders® Challenge, 2023
                 </p>
               </div>
             </div>
@@ -195,19 +182,9 @@ export function ScienceWithoutBordersPage({
             <div className="swb-notes">
               <h3 className="swb-notes__heading">Note on the piece</h3>
               <p>
-                For the 2023 Science Without Borders® Challenge, I wanted to
-                turn the point of view around: not looking at an animal, but
-                being looked back at. <cite>Experiencing Perspectives</cite>{' '}
-                fills the frame with a single slender-snouted crocodile’s eye, a
-                tear at its lid, and uses the iris to mirror the human presence
-                pressing on its habitat.
-              </p>
-              <p>
-                Every scale, reflection and highlight was built slowly in
-                layered colored pencil. The drawing was selected as a Top 15
-                Finalist out of 1,200+ international submissions in the Khaled
-                bin Sultan Living Oceans Foundation’s annual ocean conservation
-                art competition.
+                My entry for the 2023 Science Without Borders® Challenge, a
+                yearly ocean conservation art contest. Colored pencil. It made
+                the Top 15 out of 1,200+ international entries.
               </p>
             </div>
           </div>

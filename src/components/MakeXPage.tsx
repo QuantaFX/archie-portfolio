@@ -18,19 +18,23 @@ interface MakeXPageProps {
 const ZONE_COLS = ['1', '2', '3', '4', '5', '6', '7', '8'];
 const ZONE_ROWS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-/* Parts list: every row is a fact already on this page */
+/* Subsystems from the engineering notebook (pp. 6–9) */
 const PARTS = [
-  { part: 'Challenge', spec: 'MakeX Challenge: Energy Innovator' },
-  { part: 'Team', spec: 'Team D’Artagnan, 4 members, PSHS-BRC' },
-  { part: 'Team ID', spec: 'X23500001', mono: true },
-  { part: 'Placement', spec: 'Philippine National Champion' },
-  { part: 'Finals', spec: 'World Finals, China' },
-  { part: 'Firmware', spec: 'C++, Embedded C' },
+  { part: 'Drive', spec: '58 mm omnidirectional wheels, 4 encoder motors' },
   {
-    part: 'Control',
-    spec: 'Closed-loop PID, sensor fusion, autonomous navigation',
+    part: 'Intake',
+    spec: 'Zip-tie tracked roller bar feeding a 4-gear vertical conveyor',
   },
-  { part: 'Build log', spec: '24-page engineering notebook' },
+  { part: 'Launcher', spec: 'Two brushless motors and ball runway' },
+  {
+    part: 'Gripper',
+    spec: 'Timing-belt pulley lift, two servos, cube rotation gears',
+  },
+  {
+    part: 'Electronics',
+    spec: 'NovaPi mainboard, power management module, 4200 mAh battery',
+  },
+  { part: 'Controller', spec: 'Makeblock Bluetooth Controller V1' },
 ];
 
 /* Photographs as drawing views, in reading order */
@@ -39,40 +43,40 @@ const VIEWS = [
     id: '14:104',
     label: 'View A',
     src: makex1Img,
-    alt: 'D’Artagnan competition robot chassis and vertical lift mechanism',
-    caption: 'D’Artagnan robot chassis and vertical lift stack',
+    alt: 'Blue aluminum MakeX robot chassis with intake rollers and vertical conveyor on a lab table',
+    caption: 'Chassis and vertical conveyor on the lab table',
     area: 'a',
   },
   {
     id: '16:108',
     label: 'View B',
     src: makex4Img,
-    alt: 'Autonomous competition robot undergoing bench testing and calibration',
-    caption: 'Pit tuning and autonomous run checks on the bench',
+    alt: 'Robot frame mid-assembly on a lab table surrounded by tools, spare beams, and foam blocks',
+    caption: 'Mid-build frame and parts in the lab',
     area: 'b',
   },
   {
     id: '14:105',
     label: 'Detail C',
     src: makex2Img,
-    alt: 'MakeX World Robotics Competition 2022–2023 Champion trophy',
-    caption: 'MakeX Energy Innovator national championship trophy',
+    alt: 'Hand holding the MakeX 2022–2023 Champion acrylic trophy',
+    caption: '2022–2023 national champion trophy',
     area: 'c',
   },
   {
     id: '15:107',
     label: 'View D',
     src: makex3Img,
-    alt: 'Philippine MakeX robotics team in varsity jackets during competition travel',
-    caption: 'PSHS-BRC delegation at MakeX',
+    alt: 'PSHS-BRC students in blue-and-white Philippine flag varsity jackets posing at an airport gate',
+    caption: 'PSHS-BRC team at the airport before flying to China',
     area: 'd',
   },
   {
     id: '16:111',
     label: 'View E',
     src: makex5Img,
-    alt: 'Makeblock Philippines Team delegates holding banner at the 2023 World Finals in Yantai, China',
-    caption: 'Representing the Philippines at the World Finals in China',
+    alt: 'Philippine delegation holding the Makeblock Philippines banner in front of the 2023 MakeX finals wall in Yantai',
+    caption: 'Philippine delegation at the World Finals in Yantai',
     area: 'e',
   },
 ];
@@ -144,31 +148,25 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
               </p>
               <h1 className="mx-title">MakeX World Robotics Competition</h1>
               <p className="mx-standfirst">
-                Philippine National Champion, then the World Finals in China
+                Philippine National Champion. World Finals, Yantai, Dec 2023.
               </p>
             </div>
 
             <section className="mx-notes" aria-labelledby="mx-notes-heading">
               <h2 id="mx-notes-heading" className="mx-label">
-                General notes
+                Notes
               </h2>
               <ol className="mx-notes__list">
                 <li>
-                  I captained our four-person robotics team, Team D’Artagnan
-                  (X23500001), from PSHS-BRC.
+                  Team D’Artagnan, 4 members, PSHS-BRC.
                 </li>
                 <li>
-                  We won the Philippine National Championship and went on to
-                  represent the Philippines at the World Finals in China.
+                  Captained the team and wrote the match firmware in C++ and
+                  Embedded C.
                 </li>
                 <li>
-                  I wrote the control firmware in C++ and Embedded C:
-                  closed-loop PID navigation, sensor fusion and the autonomous
-                  match routines.
-                </li>
-                <li>
-                  The build is documented in the 24-page engineering notebook,
-                  attached below as the design log.
+                  Implemented closed-loop PID navigation, sensor fusion, and
+                  autonomous routines.
                 </li>
               </ol>
             </section>
@@ -196,9 +194,7 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
                       <span className="mx-balloon">{idx + 1}</span>
                     </td>
                     <th scope="row">{row.part}</th>
-                    <td className={row.mono ? 'is-mono' : undefined}>
-                      {row.spec}
-                    </td>
+                    <td>{row.spec}</td>
                   </tr>
                 ))}
               </tbody>
@@ -211,7 +207,7 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
               <h2 id="mx-views-heading" className="mx-label">
                 Views
               </h2>
-              <p className="mx-rule-head__meta">A to E, not to scale</p>
+              <p className="mx-rule-head__meta">A–E</p>
             </div>
 
             <div className="mx-views__grid">
@@ -243,15 +239,13 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
             </div>
           </section>
 
-          {/* Attached design log */}
+          {/* Engineering notebook */}
           <section className="mx-log" aria-labelledby="mx-log-heading">
             <div className="mx-rule-head">
               <h2 id="mx-log-heading" className="mx-label">
-                Attachment 1: design log
+                Engineering notebook
               </h2>
-              <p className="mx-rule-head__meta">
-                Engineering notebook, 24 pages, Team D’Artagnan
-              </p>
+              <p className="mx-rule-head__meta">24 pages</p>
             </div>
 
             <div className="mx-log__desk">
@@ -261,24 +255,19 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
 
           {/* Title block, bottom right as on any drawing sheet */}
           <div className="mx-titleblock-row">
-            <p className="mx-titleblock-row__hint">
-              Use the arrow keys or the controls to turn the notebook pages.
-              Select a view to enlarge it.
-            </p>
-
             <table className="mx-titleblock" aria-label="Title block">
               <tbody>
                 <tr>
                   <td rowSpan={2} className="mx-tb__logo">
                     <img
                       src={makexLogoImg}
-                      alt="MakeX Challenge Energy Innovator emblem"
+                      alt="MakeX Challenge Energy Innovator logo"
                     />
                   </td>
                   <td colSpan={3} className="mx-tb__title">
-                    <span className="mx-tb__key">Title</span>
+                    <span className="mx-tb__key">Robot</span>
                     <span className="mx-tb__val mx-tb__val--title">
-                      MakeX World Robotics Competition
+                      D’Artagnan
                     </span>
                   </td>
                 </tr>
@@ -288,8 +277,8 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
                     <span className="mx-tb__val">Energy Innovator</span>
                   </td>
                   <td>
-                    <span className="mx-tb__key">Team</span>
-                    <span className="mx-tb__val">D’Artagnan</span>
+                    <span className="mx-tb__key">Placement</span>
+                    <span className="mx-tb__val">PH Champion</span>
                   </td>
                 </tr>
                 <tr>
@@ -302,18 +291,18 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
                     <span className="mx-tb__val">PSHS-BRC</span>
                   </td>
                   <td>
-                    <span className="mx-tb__key">Season</span>
-                    <span className="mx-tb__val is-mono">2023</span>
+                    <span className="mx-tb__key">Dates</span>
+                    <span className="mx-tb__val is-mono">Dec 8–10, 2023</span>
                   </td>
                   <td>
-                    <span className="mx-tb__key">Dwg. no.</span>
-                    <span className="mx-tb__val is-mono">X23500001</span>
+                    <span className="mx-tb__key">Finals</span>
+                    <span className="mx-tb__val">Yantai, China</span>
                   </td>
                 </tr>
                 <tr>
                   <td colSpan={2} className="mx-tb__wide">
-                    <span className="mx-tb__key">Attachment</span>
-                    <span className="mx-tb__val">Notebook, 24 pp.</span>
+                    <span className="mx-tb__key">Notebook</span>
+                    <span className="mx-tb__val">24 pp.</span>
                   </td>
                   <td>
                     <span className="mx-tb__key">Scale</span>

@@ -628,7 +628,7 @@ export function HorizontalJournal({
               I like robotics, competitive programming, and drawing
             </p>
             <p className="hero-bio-secondary" data-node-id="4:18">
-              Based in the Philippines — this is my journal
+              Based in the Philippines. This is my journal.
             </p>
           </div>
         </header>
@@ -640,7 +640,7 @@ export function HorizontalJournal({
         >
           <img
             src={hand1Img}
-            alt="Pencil illustration of a hand wrapped in plastic"
+            alt="Pencil drawing of a hand wrapped in plastic"
             draggable={false}
           />
         </div>
@@ -652,8 +652,8 @@ export function HorizontalJournal({
           onClick={handleScrollCueClick}
           aria-label={
             isVertical
-              ? 'Scroll down to explore exhibits'
-              : 'Scroll right to explore exhibits'
+              ? 'Scroll down to the projects'
+              : 'Scroll right to the projects'
           }
         >
           <span>Scroll</span>
@@ -671,7 +671,7 @@ export function HorizontalJournal({
           className="exhibit-upsolve"
           onClick={(e) => handleExhibitClick(e, 'upsolve')}
           data-node-id="4:40"
-          aria-label="Open UPsolve collective page"
+          aria-label="Open UPsolve page"
         >
           <div className="exhibit-upsolve__artwork-wrap">
             <img
@@ -694,7 +694,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:65">
-              Founder, student engineering collective
+              Founder. Hackathons, pitching, CP and CTF.
             </p>
           </div>
         </button>
@@ -705,7 +705,7 @@ export function HorizontalJournal({
           className="exhibit-janestreet"
           onClick={(e) => handleExhibitClick(e, 'jane-street')}
           data-node-id="4:71"
-          aria-label="Open Jane Street photo gallery"
+          aria-label="Open Jane Street SEE Program page"
         >
           <div className="exhibit-janestreet__logo-stage">
             <img
@@ -740,7 +740,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:74">
-              SWE Track, 1 of 20 across APAC — 4 photographs
+              SWE track, 1 of 20 across APAC
             </p>
           </div>
         </button>
@@ -764,7 +764,7 @@ export function HorizontalJournal({
           className="exhibit-card exhibit-dost"
           onClick={(e) => handleExhibitClick(e, 'dost-bicol')}
           data-node-id="16:128"
-          aria-label="Open DOST Bicol RSTW 2024 robotics exhibition gallery"
+          aria-label="Open DOST Bicol RSTW 2024 page"
         >
           <div className="exhibit-card__stage exhibit-dost__stage">
             <img
@@ -799,7 +799,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="16:117">
-              Robotics exhibitor — 5 photographs
+              Robotics exhibitor
             </p>
           </div>
         </button>
@@ -810,7 +810,7 @@ export function HorizontalJournal({
           className="exhibit-card exhibit-makex"
           onClick={(e) => handleExhibitClick(e, 'makex')}
           data-node-id="16:127"
-          aria-label="Open MakeX World Robotics Competition interactive notebook and photos"
+          aria-label="Open MakeX World Robotics Competition page"
         >
           <div className="exhibit-card__stage exhibit-makex__stage">
             <img
@@ -845,7 +845,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="14:98">
-              Philippine Team, National Champion — 24-page notebook &amp; photos
+              Philippine national champion
             </p>
           </div>
         </button>
@@ -856,7 +856,7 @@ export function HorizontalJournal({
           className="exhibit-card exhibit-swb"
           onClick={(e) => handleExhibitClick(e, 'science-without-borders')}
           data-node-id="16:132"
-          aria-label="Open Science Without Borders Challenge 2023 artwork and finalist page"
+          aria-label="Open Science Without Borders Challenge 2023 page"
         >
           <div className="exhibit-card__stage exhibit-swb__stage">
             <img
@@ -888,7 +888,7 @@ export function HorizontalJournal({
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="16:134">
-              Top 15 Finalist out of 1,200+ — artwork &amp; process
+              Top 15 finalist out of 1,200+ entries
             </p>
           </div>
         </button>
@@ -897,7 +897,7 @@ export function HorizontalJournal({
         <section
           ref={finalePanelRef}
           className="finale-panel"
-          aria-label="More works, about me, and closing artwork"
+          aria-label="More work and about me"
         >
           <div
             ref={dissolveRef}
@@ -938,7 +938,7 @@ export function HorizontalJournal({
           >
             <img
               src={artEmbraceImg}
-              alt="Pencil drawing of two masked healthcare workers embracing"
+              alt="Pencil drawing of two masked health workers hugging"
               draggable={false}
             />
           </div>
@@ -946,11 +946,11 @@ export function HorizontalJournal({
           {/* SELECTED WORKS, EXPERIENCE & HONORS INDEX */}
           <div
             className="archive-panel"
-            aria-label="Selected works, experience, and honors"
+            aria-label="More work and awards"
           >
             <div className="archive-panel__header">
               <h2 className="archive-panel__eyebrow">
-                Selected works &amp; honors
+                More work &amp; awards
               </h2>
               <span className="archive-panel__count">
                 {String(JOURNAL_ENTRIES.length).padStart(2, '0')} entries
@@ -996,7 +996,7 @@ export function HorizontalJournal({
           {/* ABOUT ME COUNTERPART (MOCKUP LAYOUT: BIG NAILONG LEFT, HEADLINE + VIDEOS RIGHT) */}
           <div
             className="about-panel"
-            aria-label="About Archie Junio and drawing timelapses"
+            aria-label="About me"
           >
             <div className="about-panel__top">
               <div className="about-nailong" aria-hidden="true">
@@ -1005,16 +1005,13 @@ export function HorizontalJournal({
 
               <div className="about-panel__right">
                 <div className="about-panel__intro">
-                  <p className="about-panel__eyebrow">About</p>
-                  <h2 className="about-panel__headline">
-                    Code, robots, and pencil drawings — mostly things I wanted
-                    to see exist
-                  </h2>
+                  <p className="about-panel__eyebrow">About me</p>
+                  <h2 className="about-panel__headline">Hey, I’m Archie.</h2>
                 </div>
 
                 <div
                   className="about-corner-videos"
-                  aria-label="Ambient drawing process timelapses"
+                  aria-label="Drawing timelapses"
                 >
                   <div className="corner-video-frame">
                     <video
@@ -1046,36 +1043,32 @@ export function HorizontalJournal({
 
             <div className="about-card">
               <div className="about-card__col">
-                <h3>Background</h3>
+                <h3>School</h3>
                 <p>
-                  I’m Archie Junio, a Computer Science student at the University
-                  of the Philippines Baguio, supported by the DOST-SEI Merit and
-                  Aboitiz Future Leaders scholarships.
+                  BS Computer Science at UP Baguio, class of ’28. DOST-SEI Merit
+                  and Aboitiz Future Leaders scholar.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>What I work on</h3>
+                <h3>Tools</h3>
                 <p>
-                  Most of my time goes into robotics, competitive programming,
-                  and software in OCaml and Python, with pencil portraits on the
-                  desk whenever I want a slower pace.
+                  OCaml and Python for code. Pencil and colored pencil for
+                  drawing.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>Outside of work</h3>
+                <h3>Off the clock</h3>
                 <p>
-                  Between contests, builds, and late-night sketches, I play
-                  MOBAs and FPS games and go for runs to clear my head.
+                  I play MOBAs and FPS games, and I run to clear my head.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>Contact</h3>
+                <h3>Say hi</h3>
                 <p>
-                  Always happy to talk about code, games, or something you’re
-                  building. Reach me on{' '}
+                  Always down to talk code or games. Find me on{' '}
                   <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"

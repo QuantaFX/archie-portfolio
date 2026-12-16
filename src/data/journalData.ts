@@ -29,16 +29,16 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     slug: 'marl-traffic',
     category: 'AI / Reinforcement Learning',
     year: '2026',
-    title: 'Decentralized MARL Traffic Control System',
+    title: 'Decentralized MARL Traffic Control',
     subtitle: 'Top 10 of 400 at PLDT Innolab, Top 40 of 240+ at ASEAN AI',
     summary:
-      'A multi-agent reinforcement learning setup that coordinates traffic light timings across connected intersections in real time.',
+      'I led the team that built a multi-agent RL controller to coordinate traffic light timings across connected intersections.',
     highlights: [
-      'Led our team to Top 10 out of 400 nationwide entries in the PLDT Innolab AI in 30 Hours hackathon and Top 40 out of 240+ teams in the ASEAN AI Hackathon.',
-      'Built a decentralized MARL model that adjusts multi-intersection signal timings dynamically, cutting queue wait times by 10% in CityFlow simulations.',
+      'CityFlow: Cut queue wait times by 10% in multi-intersection runs.',
+      'Competitions: Entered in PLDT Innolab’s AI in 30 Hours (nationwide) and the ASEAN AI Hackathon.',
     ],
     stack: ['Python', 'PyTorch', 'CityFlow', 'Multi-Agent RL'],
-    linkLabel: 'View FLOW_MARL on GitHub ↗',
+    linkLabel: 'FLOW_MARL on GitHub ↗',
     linkUrl: 'https://github.com/QuantaFX/FLOW_MARL',
   },
   {
@@ -46,15 +46,15 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     category: 'Computer Vision',
     year: '2024',
     title: 'Automated Highway Traffic Management System',
-    subtitle: 'DOST imake.wemake Top 20 Finalist, 9,700+ Roboflow views',
+    subtitle: 'DOST 7th imake.wemake Top 20 Finalist, 9,700+ Roboflow views',
     summary:
-      'A computer vision vehicle detection pipeline built for highway traffic monitoring in the Philippines.',
+      'A YOLOv8 and OpenCV vehicle-detection pipeline built for monitoring Philippine highway traffic.',
     highlights: [
-      'Named Top 20 National Finalist in DOST’s 7th imake.wemake and worked with DPWH on real-world deployment feasibility.',
-      'Collected, labeled, and trained a custom vehicle-detection dataset on Roboflow that reached 9,700+ views and 360+ downloads.',
+      'Dataset: Collected and labeled a custom vehicle dataset on Roboflow (360+ downloads).',
+      'Deployment: Worked with DPWH on highway deployment feasibility.',
     ],
     stack: ['Python', 'YOLOv8', 'OpenCV', 'Roboflow'],
-    linkLabel: 'View GitHub Profile ↗',
+    linkLabel: 'GitHub profile ↗',
     linkUrl: 'https://github.com/QuantaFX',
   },
   {
@@ -63,12 +63,12 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     year: '2023',
     location: 'Manila, Philippines',
     title: 'Norde International, Robotics & CAD Intern',
-    subtitle: '4-axis industrial robotic arm and Fusion 360 prototyping',
+    subtitle: 'Robotic sorting simulations and 3D-printed end-effectors',
     summary:
-      'Summer internship programming industrial robotic sorting routines and designing 3D-printed end-effectors.',
+      'Summer internship split between industrial arm control and mechanical CAD.',
     highlights: [
-      'Programmed a 4-axis industrial robotic arm with proximity and optical sensors for automated sorting simulations.',
-      'Modeled custom mechanical end-effectors in Fusion 360 and prototyped them on FLSUN delta 3D printers.',
+      'Arm control: Programmed a 4-axis industrial robotic arm with proximity and optical sensors for automated sorting simulations.',
+      'Prototyping: Modeled custom mechanical end-effectors in Fusion 360 and printed them on FLSUN delta 3D printers.',
     ],
     stack: ['Robotics', 'Fusion 360', 'Optical & Proximity Sensors', '3D Printing'],
   },
@@ -79,7 +79,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     title: 'Competitive Programming & International Awards',
     subtitle: 'Algolympics 7th, ICPC Asia-Manila, APIO, NOI.PH, Belt & Road',
     summary:
-      'National and Asia-Pacific programming contests alongside international STEM maker awards.',
+      'Contest results from 2023 to 2026, plus one maker camp in China.',
     highlights: [
       'ACM UP Diliman Algolympics (2026): 7th Place.',
       'ICPC Asia-Manila Regional Contest (2025): Honorable Mention.',
@@ -88,7 +88,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
       '7th Belt and Road Teenager Maker Camp, China (2024): Best Maker and Best Teamwork for AI drone monitoring and coral reef restoration research.',
     ],
     stack: ['C++', 'Algorithms', 'Data Structures', 'DOST-SEI Scholar', 'Aboitiz Scholar'],
-    linkLabel: 'Visit upsolve.study ↗',
+    linkLabel: 'UPsolve ↗',
     linkUrl: 'https://www.upsolve.study/',
   },
 ];

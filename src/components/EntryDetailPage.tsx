@@ -39,13 +39,12 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
 
   const entryIndex = JOURNAL_ENTRIES.findIndex((item) => item.slug === entry.slug);
   const indexNumber = formatIndex(entryIndex >= 0 ? entryIndex : 0);
-  const totalNumber = String(JOURNAL_ENTRIES.length).padStart(2, '0');
   const categoryLabel = entry.category.replace(' · ', ' / ');
   const hasReference = Boolean(entry.linkUrl && entry.linkLabel);
-  const findingsCountLabel =
-    entry.highlights.length === 1
-      ? '1 entry'
-      : `${entry.highlights.length} entries`;
+  const resultLabel =
+    entry.slug === 'norde-international' ? 'Scope' : 'Results';
+  const detailsHeading =
+    entry.slug === 'honors-cp' ? 'Standings' : 'Details';
 
   return (
     <div className="subpage work-entry">
@@ -59,22 +58,16 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
           <header className="we-cover we-grid">
             <div className="we-cover__rail">
               <div className="we-cover__mobile-bar">
-                <p className="we-index-figure" aria-label={`Record ${indexNumber}`}>
+                <p className="we-index-figure" aria-label={`Entry ${indexNumber}`}>
                   {indexNumber}
                 </p>
                 <p className="we-classification we-classification--mobile">
-                  <span>Project record</span>
+                  <span>Work</span>
                   <span className="we-classification__slug">{entry.slug}</span>
                 </p>
               </div>
 
-              <dl className="we-cover__dossier" aria-label="Record details">
-                <div className="we-dossier__row">
-                  <dt className="we-dossier__term">Record</dt>
-                  <dd className="we-dossier__value">
-                    {indexNumber} / {totalNumber}
-                  </dd>
-                </div>
+              <dl className="we-cover__dossier" aria-label="Entry details">
                 <div className="we-dossier__row">
                   <dt className="we-dossier__term">Field</dt>
                   <dd className="we-dossier__value">{categoryLabel}</dd>
@@ -98,7 +91,7 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
 
             <div className="we-cover__main">
               <p className="we-classification we-classification--desktop">
-                <span>Project record</span>
+                <span>Work</span>
                 <span className="we-classification__slug">
                   work / {entry.slug}
                 </span>
@@ -107,7 +100,7 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
               <h1 className="we-title">{entry.title}</h1>
 
               <div className="we-result">
-                <span className="we-result__label">Result</span>
+                <span className="we-result__label">{resultLabel}</span>
                 <p className="we-result__value">{entry.subtitle}</p>
               </div>
             </div>
@@ -119,7 +112,7 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
                 <span className="we-rail-num" aria-hidden="true">
                   01
                 </span>
-                <span>Abstract</span>
+                <span>Context</span>
               </h2>
             </div>
 
@@ -127,8 +120,8 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
               <p className="we-abstract">{entry.summary}</p>
 
               <div className="we-keywords">
-                <span className="we-keywords__label">Keywords</span>
-                <ul className="we-keywords__list" aria-label="Tools and focus">
+                <span className="we-keywords__label">Tags</span>
+                <ul className="we-keywords__list" aria-label="Tools and topics">
                   {entry.stack.map((item) => (
                     <li key={item} className="we-keywords__item">
                       {item}
@@ -145,9 +138,8 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
                 <span className="we-rail-num" aria-hidden="true">
                   02
                 </span>
-                <span>Findings</span>
+                <span>{detailsHeading}</span>
               </h2>
-              <span className="we-rail-meta">{findingsCountLabel}</span>
             </div>
 
             <div className="we-band__content">
@@ -183,7 +175,7 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
                   <span className="we-rail-num" aria-hidden="true">
                     03
                   </span>
-                  <span>References</span>
+                  <span>Link</span>
                 </h2>
               </div>
 
@@ -223,14 +215,11 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
                 <span className="we-rail-num" aria-hidden="true">
                   —
                 </span>
-                <span>Record index</span>
+                <span>All work</span>
               </h2>
-              <span className="we-rail-meta">
-                {JOURNAL_ENTRIES.length} records
-              </span>
             </div>
 
-            <nav className="we-band__content" aria-label="Project records">
+            <nav className="we-band__content" aria-label="Work entries">
               <ol className="we-index-list">
                 {JOURNAL_ENTRIES.map((item, i) => {
                   const isCurrent = item.slug === entry.slug;
