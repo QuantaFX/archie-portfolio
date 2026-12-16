@@ -1,0 +1,370 @@
+/* =========================================================
+   MAKEX WORLD ROBOTICS COMPETITION SUBPAGE (#/makex)
+   Engineering build log & interactive notebook dossier
+   ========================================================= */
+
+.makex-page {
+  --makex-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --makex-accent: #9e2a22;
+}
+
+.makex-dossier {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------
+   1. LAB-REPORT HEADER & SPEC TABLE
+   --------------------------------------------------------- */
+.makex-header {
+  margin-bottom: 56px;
+}
+
+.makex-catalogue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.makex-catalogue__program {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ink-secondary);
+}
+
+.makex-catalogue__meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--makex-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.makex-catalogue__id {
+  color: var(--makex-accent);
+  font-weight: 500;
+}
+
+.makex-catalogue__year {
+  color: var(--ink-muted);
+}
+
+.makex-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: start;
+}
+
+.makex-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.makex-emblem {
+  width: 124px;
+  height: auto;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.makex-title {
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.makex-result {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.makex-summary {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+/* Technical specification table */
+.makex-specs {
+  border-top: 1px solid var(--border-strong);
+  margin-top: 4px;
+}
+
+.makex-spec-row {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.makex-spec-key {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
+
+.makex-spec-val {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.makex-mono {
+  font-family: var(--makex-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   2. SHARED SECTION HEADS
+   --------------------------------------------------------- */
+.makex-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 40px;
+}
+
+.makex-section-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.makex-section-meta {
+  font-family: var(--makex-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------
+   3. ENGINEERING NOTEBOOK HERO BAND
+   --------------------------------------------------------- */
+.makex-notebook-section {
+  padding-top: 32px;
+  padding-bottom: 16px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.makex-page .notebook-bare {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.makex-page .notebook-closed-wrap,
+.makex-page .notebook-open-wrap {
+  gap: 24px;
+}
+
+.makex-page .notebook-whisper__count,
+.makex-page .notebook-invite__meta {
+  font-family: var(--makex-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   4. FIELD DOCUMENTATION PLATES (STRAIGHT EDITORIAL GRID)
+   --------------------------------------------------------- */
+.makex-figures {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.makex-plate-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 40px 24px;
+  align-items: start;
+}
+
+.makex-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.makex-plate--portrait {
+  grid-column: span 6;
+}
+
+.makex-plate--landscape {
+  grid-column: span 6;
+}
+
+.makex-plate--full {
+  grid-column: span 12;
+}
+
+.makex-plate__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  cursor: zoom-in;
+  transition:
+    border-color 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+
+.makex-plate--portrait .makex-plate__trigger {
+  aspect-ratio: 3 / 4;
+}
+
+.makex-plate--landscape .makex-plate__trigger {
+  aspect-ratio: 4 / 3;
+}
+
+.makex-plate--full .makex-plate__trigger {
+  aspect-ratio: 3 / 2;
+}
+
+.makex-plate__trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 160ms var(--ease);
+}
+
+.makex-plate--crop-upper .makex-plate__trigger img {
+  object-position: center 22%;
+}
+
+.makex-plate--crop-lower .makex-plate__trigger img {
+  object-position: center 68%;
+}
+
+.makex-plate__trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.makex-plate__trigger:hover img {
+  opacity: 0.94;
+}
+
+.makex-plate__trigger:active {
+  transform: scale(0.99);
+}
+
+.makex-plate__caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.makex-plate__num {
+  flex-shrink: 0;
+  font-family: var(--makex-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.makex-plate__text {
+  color: var(--ink-secondary);
+  transition: color 160ms var(--ease);
+}
+
+.makex-plate:hover .makex-plate__text {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS (MOBILE 375px .. DESKTOP 1440px)
+   --------------------------------------------------------- */
+@media (max-width: 860px) {
+  .makex-masthead {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .makex-header {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 680px) {
+  .makex-catalogue {
+    margin-bottom: 24px;
+  }
+
+  .makex-spec-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .makex-section-head {
+    margin-bottom: 28px;
+  }
+
+  .makex-figures {
+    margin-top: 56px;
+  }
+
+  .makex-plate-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .makex-plate--portrait,
+  .makex-plate--landscape,
+  .makex-plate--full {
+    grid-column: span 1;
+  }
+
+  .makex-plate--full .makex-plate__trigger {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .makex-plate__trigger,
+  .makex-plate__trigger img,
+  .makex-plate__text {
+    transition: none;
+  }
+
+  .makex-plate__trigger:active {
+    transform: none;
+  }
+}

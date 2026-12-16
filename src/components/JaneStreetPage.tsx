@@ -1,4 +1,6 @@
+import '../styles/pages/jane-street.css';
 import { useEffect, useState } from 'react';
+import { Lightbox } from './Lightbox';
 import janeStreetLogoSvg from '../assets/jane-street-logo.svg';
 import janeStreet1Img from '../assets/jane-street-1.png';
 import janeStreet2Img from '../assets/jane-street-2.png';
@@ -9,40 +11,53 @@ interface JaneStreetPageProps {
   onBack: () => void;
 }
 
-const PHOTOS = [
-  {
-    id: '4:29',
-    src: janeStreet1Img,
-    alt: 'Hong Kong skyline and elevated walkways near Central',
-    caption: 'Central, Hong Kong walkways and skyline',
-    orientation: 'portrait' as const,
-    tilt: 'left' as const,
-  },
-  {
-    id: '4:30',
-    src: janeStreet2Img,
-    alt: 'Jane Street SEE blue merch, notebook, and water bottle',
-    caption: 'Jane Street SEE merch and notebook',
-    orientation: 'landscape' as const,
-    tilt: 'right' as const,
-  },
+const FOCUS_AREAS = [
+  'OCaml',
+  'Quantitative Trading',
+  'AI/ML',
+  'Internal Tools',
+] as const;
+
+const PLATES = [
   {
     id: '4:78',
+    plate: 'Plate 1',
     src: janeStreet3Img,
-    alt: 'Victoria Harbour waterfront panorama in Hong Kong',
+    alt: 'Victoria Harbour waterfront panorama looking toward Hong Kong Island under a clear blue sky',
     caption: 'Afternoon view across Victoria Harbour',
     orientation: 'landscape' as const,
-    tilt: 'left' as const,
+  },
+  {
+    id: '4:29',
+    plate: 'Plate 2',
+    src: janeStreet1Img,
+    alt: 'Elevated walkways and high-rise towers in Central, Hong Kong seen from above',
+    caption: 'Elevated walkways and skyline in Central',
+    orientation: 'portrait' as const,
   },
   {
     id: '4:79',
+    plate: 'Plate 3',
     src: janeStreet4Img,
-    alt: 'Curved glass skyscraper architecture in Hong Kong',
+    alt: 'Curved glass skyscraper facade in Hong Kong photographed at dusk',
     caption: 'Curved glass tower in Hong Kong',
     orientation: 'portrait' as const,
-    tilt: 'right' as const,
+  },
+  {
+    id: '4:30',
+    plate: 'Plate 4',
+    src: janeStreet2Img,
+    alt: 'Jane Street SEE blue shirt, tote bag, red spiral notebook, playing cards, and insulated water bottle',
+    caption: 'SEE shirt, tote, notebook, and water bottle',
+    orientation: 'landscape' as const,
   },
 ];
+
+const LIGHTBOX_ITEMS = PLATES.map(({ src, alt, caption }) => ({
+  src,
+  alt,
+  caption,
+}));
 
 export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -51,22 +66,12 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
     document.body.classList.remove('is-horizontal', 'is-vertical');
     document.body.classList.add('is-subpage');
     window.scrollTo({ top: 0 });
+  }, []);
 
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (activeIndex !== null) {
-          setActiveIndex(null);
-        } else {
-          onBack();
-        }
-      } else if (activeIndex !== null && e.key === 'ArrowRight') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % PHOTOS.length,
-        );
-      } else if (activeIndex !== null && e.key === 'ArrowLeft') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev - 1 + PHOTOS.length) % PHOTOS.length,
-        );
+      if (e.key === 'Escape' && activeIndex === null) {
+        onBack();
       }
     };
 
@@ -75,136 +80,152 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
   }, [activeIndex, onBack]);
 
   return (
-    <div className="subpage">
+    <div className="subpage jane-street">
       <nav className="subpage__nav">
         <button type="button" className="subpage__back" onClick={onBack}>
           ← Back to Journal
         </button>
       </nav>
 
-      <header className="subpage__header">
-        <div className="subpage__logo-lockup">
-          <img src={janeStreetLogoSvg} alt="Jane Street" />
-        </div>
-        <div className="subpage__meta">
-          <p className="subpage__kicker">
-            SEE Program · SWE Track · Hong Kong SAR · 2026
-          </p>
-          <p className="subpage__desc">
-            Selected as 1 of 20 students across the APAC region to attend Jane
-            Street’s exploratory program in Hong Kong, studying functional
-            programming in OCaml and engineering workflows across Quantitative
-            Trading, AI/ML, and Internal Tools.
-          </p>
-          <div className="tag-row tag-row--compact">
-            <span className="tag-pill">OCaml</span>
-            <span className="tag-pill">Quantitative Trading</span>
-            <span className="tag-pill">AI/ML</span>
-            <span className="tag-pill">Internal Tools</span>
-          </div>
-        </div>
-      </header>
-
-      <section className="polaroid-collage" aria-label="Jane Street photo gallery">
-        <div className="polaroid-col">
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--portrait polaroid-frame--tilt-left"
-            data-node-id={PHOTOS[0].id}
-            onClick={() => setActiveIndex(0)}
-          >
-            <img src={PHOTOS[0].src} alt={PHOTOS[0].alt} />
-          </button>
-
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--landscape polaroid-frame--tilt-left"
-            data-node-id={PHOTOS[2].id}
-            onClick={() => setActiveIndex(2)}
-          >
-            <img src={PHOTOS[2].src} alt={PHOTOS[2].alt} />
-          </button>
-        </div>
-
-        <div className="polaroid-col">
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--landscape polaroid-frame--tilt-right"
-            data-node-id={PHOTOS[1].id}
-            onClick={() => setActiveIndex(1)}
-          >
-            <img src={PHOTOS[1].src} alt={PHOTOS[1].alt} />
-          </button>
-
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--portrait polaroid-frame--tilt-right"
-            data-node-id={PHOTOS[3].id}
-            onClick={() => setActiveIndex(3)}
-          >
-            <img src={PHOTOS[3].src} alt={PHOTOS[3].alt} />
-          </button>
-        </div>
-      </section>
-
-      {activeIndex !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={PHOTOS[activeIndex].caption}
-          onClick={() => setActiveIndex(null)}
-        >
-          <button
-            type="button"
-            className="lightbox__close"
-            onClick={() => setActiveIndex(null)}
-            aria-label="Close photo"
-          >
-            ×
-          </button>
-
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex(
-                (activeIndex - 1 + PHOTOS.length) % PHOTOS.length,
-              );
-            }}
-            aria-label="Previous photo"
-          >
-            ←
-          </button>
-
-          <div
-            className="lightbox__stage"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <article className="jane-street__spread">
+        <header className="jane-street__header">
+          <div className="jane-street__colophon">
             <img
-              className="lightbox__img"
-              src={PHOTOS[activeIndex].src}
-              alt={PHOTOS[activeIndex].alt}
+              className="jane-street__imprint"
+              src={janeStreetLogoSvg}
+              alt="Jane Street"
             />
-            <p className="lightbox__caption">
-              {PHOTOS[activeIndex].caption} ({activeIndex + 1} / {PHOTOS.length})
-            </p>
+            <p className="jane-street__dateline">Hong Kong SAR, 2026</p>
           </div>
 
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--next"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex((activeIndex + 1) % PHOTOS.length);
-            }}
-            aria-label="Next photo"
-          >
-            →
-          </button>
-        </div>
-      )}
+          <h1 className="jane-street__title">Jane Street SEE Program</h1>
+          <p className="jane-street__subtitle">
+            SWE Track — 1 of 20 students across APAC
+          </p>
+        </header>
+
+        <section
+          className="jane-street__dossier"
+          aria-label="Program notes and areas of study"
+        >
+          <p className="jane-street__essay">
+            I spent a week in Hong Kong as one of 20 students selected across
+            APAC for Jane Street’s SEE Program on the SWE track. Most days were
+            spent studying functional programming in OCaml and seeing how
+            engineering workflows fit together across quantitative trading,
+            AI/ML, and internal tools. Between sessions, I walked the elevated
+            walkways around Central and took a few photographs across Victoria
+            Harbour.
+          </p>
+
+          <div className="jane-street__index">
+            <h2 className="jane-street__index-label">Areas of study</h2>
+            <ol className="jane-street__topics">
+              {FOCUS_AREAS.map((area, index) => (
+                <li className="jane-street__topic" key={area}>
+                  <span className="jane-street__topic-num" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className="jane-street__topic-name">{area}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section
+          className="jane-street__plates"
+          aria-label="Photographs from Hong Kong"
+        >
+          <div className="jane-street__plates-head">
+            <h2 className="jane-street__plates-title">Photographs</h2>
+            <span className="jane-street__plates-count">4 plates</span>
+          </div>
+
+          <div className="jane-street__row jane-street__row--opening">
+            {[PLATES[0], PLATES[1]].map((plate, offset) => {
+              const plateIndex = offset;
+              return (
+                <figure className="jane-street__plate" key={plate.id}>
+                  <button
+                    type="button"
+                    className="jane-street__plate-trigger"
+                    data-node-id={plate.id}
+                    aria-label={`View ${plate.plate}: ${plate.caption}`}
+                    onClick={() => setActiveIndex(plateIndex)}
+                  >
+                    <span
+                      className={`jane-street__frame jane-street__frame--${plate.orientation}`}
+                    >
+                      <img
+                        src={plate.src}
+                        alt={plate.alt}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </span>
+                  </button>
+                  <figcaption className="jane-street__caption">
+                    <span className="jane-street__plate-num">{plate.plate}</span>
+                    <span className="jane-street__plate-text">
+                      {plate.caption}
+                    </span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+
+          <div className="jane-street__row jane-street__row--closing">
+            {[PLATES[2], PLATES[3]].map((plate, offset) => {
+              const plateIndex = offset + 2;
+              const isStepped = offset === 1;
+              return (
+                <figure
+                  className={
+                    isStepped
+                      ? 'jane-street__plate jane-street__plate--stepped'
+                      : 'jane-street__plate'
+                  }
+                  key={plate.id}
+                >
+                  <button
+                    type="button"
+                    className="jane-street__plate-trigger"
+                    data-node-id={plate.id}
+                    aria-label={`View ${plate.plate}: ${plate.caption}`}
+                    onClick={() => setActiveIndex(plateIndex)}
+                  >
+                    <span
+                      className={`jane-street__frame jane-street__frame--${plate.orientation}`}
+                    >
+                      <img
+                        src={plate.src}
+                        alt={plate.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                  </button>
+                  <figcaption className="jane-street__caption">
+                    <span className="jane-street__plate-num">{plate.plate}</span>
+                    <span className="jane-street__plate-text">
+                      {plate.caption}
+                    </span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      </article>
+
+      <Lightbox
+        items={LIGHTBOX_ITEMS}
+        index={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onIndexChange={setActiveIndex}
+      />
     </div>
   );
 }

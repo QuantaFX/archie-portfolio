@@ -9,11 +9,10 @@ export function BrandMark({ visible, onClick }: BrandMarkProps) {
       type="button"
       className={`brand-mark${visible ? ' is-visible' : ''}`}
       onClick={onClick}
-      aria-label="Archie Junio — Return to start"
+      aria-label="Archie Junio — Return to journal start"
       tabIndex={visible ? 0 : -1}
     >
-      <span>ARCHIE</span>
-      <span>JUNIO</span>
+      <span className="brand-mark__text">Archie Junio</span>
     </button>
   );
 }

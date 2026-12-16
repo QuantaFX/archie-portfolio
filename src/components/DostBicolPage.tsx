@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import '../styles/pages/dost-bicol.css';
+import { Lightbox } from './Lightbox';
 import dostLogoImg from '../assets/dost-logo.png';
 import dost1Img from '../assets/dost-1.png';
 import dost2Img from '../assets/dost-2.png';
@@ -10,43 +12,70 @@ interface DostBicolPageProps {
   onBack: () => void;
 }
 
-const PHOTOS = [
+interface DostPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  orientation: 'landscape' | 'portrait';
+  width: number;
+  height: number;
+}
+
+const PHOTOS: DostPhoto[] = [
   {
-    id: '16:121',
-    src: dost1Img,
-    alt: 'DOST Bicol RSTW exhibition hall entrance and Wealth Protection booth',
-    caption: 'DOST Bicol RSTW 2024 main exhibition hall',
-    orientation: 'landscape' as const,
-  },
-  {
-    id: '16:122',
-    src: dost2Img,
-    alt: 'Robotics exhibitor badge at DOST Bicol RSTW 2024',
-    caption: 'Robotics Exhibitor pass at RSTW',
-    orientation: 'portrait' as const,
+    id: '16:124',
+    src: dost4Img,
+    alt: 'Students and visitors crowded around the robotics booth watching a live demonstration of competition robots on the game mat',
+    caption:
+      'Live robot demonstrations with students and visitors gathered around the booth table',
+    orientation: 'landscape',
+    width: 2048,
+    height: 1536,
   },
   {
     id: '16:123',
     src: dost3Img,
-    alt: 'Live autonomous robot demonstration table with students and visitors',
-    caption: 'Live robot demos at the booth',
-    orientation: 'landscape' as const,
+    alt: 'Two exhibitors with a laptop preparing and troubleshooting competition robots lined up on the booth game mat',
+    caption: 'Hardware setup and troubleshooting at the demo table',
+    orientation: 'landscape',
+    width: 2048,
+    height: 1536,
+  },
+  {
+    id: '16:122',
+    src: dost2Img,
+    alt: 'Exhibitor pass on a blue lanyard held up inside the DOST Bicol RSTW exhibition hall',
+    caption: 'Robotics exhibitor pass on the hall floor',
+    orientation: 'portrait',
+    width: 1536,
+    height: 2048,
+  },
+  {
+    id: '16:121',
+    src: dost1Img,
+    alt: 'DOST Bicol RSTW exhibition hall entrance with illuminated pillar displays for Sustainability, Wealth Protection, Wealth Creation, and Well-being',
+    caption: 'Main exhibition hall entrance and DOST pillar displays',
+    orientation: 'landscape',
+    width: 2048,
+    height: 1536,
   },
   {
     id: '16:125',
     src: dost5Img,
-    alt: 'Hands-on robotics workshop and assembly session at the exhibition booth',
-    caption: 'Hardware build and troubleshooting table',
-    orientation: 'landscape' as const,
-  },
-  {
-    id: '16:124',
-    src: dost4Img,
-    alt: 'Main auditorium stage during DOST Bicol RSTW 2024 plenary program',
-    caption: 'DOST Bicol RSTW 2024 main auditorium',
-    orientation: 'landscape' as const,
+    alt: 'Main auditorium stage and seating prepared for the DOST Bicol RSTW plenary program',
+    caption: 'Main auditorium stage for the plenary program',
+    orientation: 'landscape',
+    width: 2048,
+    height: 1536,
   },
 ];
+
+const LIGHTBOX_ITEMS = PHOTOS.map(({ src, alt, caption }) => ({
+  src,
+  alt,
+  caption,
+}));
 
 export function DostBicolPage({ onBack }: DostBicolPageProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -55,22 +84,12 @@ export function DostBicolPage({ onBack }: DostBicolPageProps) {
     document.body.classList.remove('is-horizontal', 'is-vertical');
     document.body.classList.add('is-subpage');
     window.scrollTo({ top: 0 });
+  }, []);
 
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (activeIndex !== null) {
-          setActiveIndex(null);
-        } else {
-          onBack();
-        }
-      } else if (activeIndex !== null && e.key === 'ArrowRight') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % PHOTOS.length,
-        );
-      } else if (activeIndex !== null && e.key === 'ArrowLeft') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev - 1 + PHOTOS.length) % PHOTOS.length,
-        );
+      if (e.key === 'Escape' && activeIndex === null) {
+        onBack();
       }
     };
 
@@ -78,133 +97,144 @@ export function DostBicolPage({ onBack }: DostBicolPageProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, onBack]);
 
+  const leadPhoto = PHOTOS[0];
+
+  const renderPlate = (idx: number) => {
+    const photo = PHOTOS[idx];
+    const plateNumber = String(idx + 1).padStart(2, '0');
+
+    return (
+      <figure key={photo.id} className="dost-plate">
+        <button
+          type="button"
+          className={`dost-plate__frame dost-plate__frame--${photo.orientation}`}
+          data-node-id={photo.id}
+          onClick={() => setActiveIndex(idx)}
+          aria-label={`Open Plate ${plateNumber}: ${photo.caption}`}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+          />
+        </button>
+        <figcaption className="dost-plate__caption">
+          <span className="dost-plate__num">Plate {plateNumber}</span>
+          <span className="dost-plate__text">{photo.caption}</span>
+        </figcaption>
+      </figure>
+    );
+  };
+
   return (
-    <div className="subpage">
+    <div className="subpage dost-page">
       <nav className="subpage__nav">
         <button type="button" className="subpage__back" onClick={onBack}>
           ← Back to Journal
         </button>
       </nav>
 
-      <header className="subpage__header">
-        <div className="subpage__logo-lockup subpage__logo-lockup--dost">
-          <img src={dostLogoImg} alt="2024 Bicol RSTW" />
-        </div>
-        <div className="subpage__meta">
-          <p className="subpage__kicker">
-            DOST Bicol RSTW · 2024 · Robotics Exhibitor
-          </p>
-          <p className="subpage__desc">
-            Invited as a Robotics Exhibitor for the DOST Bicol Regional Science,
-            Technology, and Innovation Week. Demoed our competition robots live
-            to students, teachers, and visitors across the region.
-          </p>
-          <div className="tag-row tag-row--compact">
-            <span className="tag-pill">DOST Bicol</span>
-            <span className="tag-pill">Robotics Exhibitor</span>
-            <span className="tag-pill">Hardware Demo</span>
-            <span className="tag-pill">STEM Outreach</span>
+      <article className="dost-report">
+        <header className="dost-masthead">
+          <div className="dost-masthead__top">
+            <div className="dost-masthead__heading">
+              <p className="dost-eyebrow">Exhibit booth report</p>
+              <h1 className="dost-title">
+                DOST Bicol Regional Science, Technology, and Innovation Week
+              </h1>
+            </div>
+            <div className="dost-emblem">
+              <img
+                src={dostLogoImg}
+                alt="2024 Bicol RSTW emblem"
+                width={764}
+                height={532}
+              />
+            </div>
           </div>
-        </div>
-      </header>
 
-      <section
-        className="dost-gallery"
-        aria-label="DOST Bicol RSTW 2024 photo gallery"
-      >
-        <div className="dost-gallery__hero-pair">
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--landscape polaroid-frame--tilt-left"
-            data-node-id={PHOTOS[0].id}
-            onClick={() => setActiveIndex(0)}
-          >
-            <img src={PHOTOS[0].src} alt={PHOTOS[0].alt} />
-          </button>
+          <dl className="dost-specs" aria-label="Exhibition details">
+            <div className="dost-specs__item">
+              <dt>Event</dt>
+              <dd>DOST Bicol RSTW</dd>
+            </div>
+            <div className="dost-specs__item">
+              <dt>Role</dt>
+              <dd>Robotics Exhibitor</dd>
+            </div>
+            <div className="dost-specs__item">
+              <dt>Focus</dt>
+              <dd>Hardware demo, STEM outreach</dd>
+            </div>
+            <div className="dost-specs__item">
+              <dt>Place and year</dt>
+              <dd>Bicol Region, 2024</dd>
+            </div>
+          </dl>
 
-          <button
-            type="button"
-            className="polaroid-frame polaroid-frame--portrait polaroid-frame--tilt-right"
-            data-node-id={PHOTOS[1].id}
-            onClick={() => setActiveIndex(1)}
-          >
-            <img src={PHOTOS[1].src} alt={PHOTOS[1].alt} />
-          </button>
-        </div>
+          <p className="dost-statement">
+            I was invited as a Robotics Exhibitor for the DOST Bicol Regional
+            Science, Technology, and Innovation Week. At our booth we ran live
+            demonstrations of our competition robots, walking students,
+            teachers, and visitors from across the region through how the
+            machines were built, wired, and programmed.
+          </p>
+        </header>
 
-        <div className="dost-gallery__stack">
-          {[2, 3, 4].map((idx) => (
+        <section className="dost-lead" aria-label="Lead exhibition photograph">
+          <figure className="dost-plate dost-plate--lead">
             <button
-              key={PHOTOS[idx].id}
               type="button"
-              className="polaroid-frame polaroid-frame--landscape"
-              data-node-id={PHOTOS[idx].id}
-              onClick={() => setActiveIndex(idx)}
+              className="dost-plate__frame dost-plate__frame--landscape"
+              data-node-id={leadPhoto.id}
+              onClick={() => setActiveIndex(0)}
+              aria-label={`Open Plate 01: ${leadPhoto.caption}`}
             >
-              <img src={PHOTOS[idx].src} alt={PHOTOS[idx].alt} />
+              <img
+                src={leadPhoto.src}
+                alt={leadPhoto.alt}
+                width={leadPhoto.width}
+                height={leadPhoto.height}
+                loading="eager"
+                fetchPriority="high"
+              />
             </button>
-          ))}
-        </div>
-      </section>
+            <figcaption className="dost-plate__caption dost-plate__caption--lead">
+              <span className="dost-plate__num">Plate 01</span>
+              <span className="dost-plate__text">{leadPhoto.caption}</span>
+              <span className="dost-plate__index" aria-hidden="true">
+                01 / 05
+              </span>
+            </figcaption>
+          </figure>
+        </section>
 
-      {activeIndex !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={PHOTOS[activeIndex].caption}
-          onClick={() => setActiveIndex(null)}
-        >
-          <button
-            type="button"
-            className="lightbox__close"
-            onClick={() => setActiveIndex(null)}
-            aria-label="Close photo"
-          >
-            ×
-          </button>
-
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex(
-                (activeIndex - 1 + PHOTOS.length) % PHOTOS.length,
-              );
-            }}
-            aria-label="Previous photo"
-          >
-            ←
-          </button>
-
-          <div
-            className="lightbox__stage"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              className="lightbox__img"
-              src={PHOTOS[activeIndex].src}
-              alt={PHOTOS[activeIndex].alt}
-            />
-            <p className="lightbox__caption">
-              {PHOTOS[activeIndex].caption} ({activeIndex + 1} / {PHOTOS.length})
-            </p>
+        <section className="dost-sheet" aria-label="Exhibition contact sheet">
+          <div className="dost-sheet__bar">
+            <h2 className="dost-sheet__heading">Contact sheet</h2>
+            <span className="dost-sheet__count">Plates 02–05</span>
           </div>
 
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--next"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex((activeIndex + 1) % PHOTOS.length);
-            }}
-            aria-label="Next photo"
-          >
-            →
-          </button>
-        </div>
-      )}
+          <div className="dost-sheet__row dost-sheet__row--paired">
+            {renderPlate(1)}
+            {renderPlate(2)}
+          </div>
+
+          <div className="dost-sheet__row dost-sheet__row--even">
+            {renderPlate(3)}
+            {renderPlate(4)}
+          </div>
+        </section>
+      </article>
+
+      <Lightbox
+        items={LIGHTBOX_ITEMS}
+        index={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onIndexChange={setActiveIndex}
+      />
     </div>
   );
 }

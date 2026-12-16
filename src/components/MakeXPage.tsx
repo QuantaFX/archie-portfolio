@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import '../styles/pages/makex.css';
 import makexLogoImg from '../assets/makex-logo.png';
 import makex1Img from '../assets/makex-1.png';
 import makex2Img from '../assets/makex-2.png';
@@ -6,46 +7,58 @@ import makex3Img from '../assets/makex-3.png';
 import makex4Img from '../assets/makex-4.png';
 import makex5Img from '../assets/makex-5.png';
 import { InteractiveNotebook } from './InteractiveNotebook';
+import { Lightbox } from './Lightbox';
 
 interface MakeXPageProps {
   onBack: () => void;
 }
+
+const SPECS = [
+  { key: 'Team', value: 'Team D’Artagnan (4 members, PSHS-BRC)' },
+  { key: 'Team ID', value: 'X23500001', mono: true },
+  { key: 'Season', value: '2023' },
+  { key: 'Placement', value: 'Philippine National Champion' },
+  { key: 'Finals', value: 'World Finals, China' },
+  { key: 'Firmware', value: 'C++, Embedded C' },
+  { key: 'Control', value: 'Closed-loop PID, sensor fusion, autonomous navigation' },
+  { key: 'Build log', value: '24-page engineering notebook' },
+];
 
 const PHOTOS = [
   {
     id: '14:104',
     src: makex1Img,
     alt: 'D’Artagnan competition robot chassis and vertical lift mechanism',
-    caption: 'D’Artagnan robot chassis and lift stack',
-    layout: 'pair' as const,
+    caption: 'D’Artagnan robot chassis and vertical lift stack',
+    className: 'makex-plate--portrait',
   },
   {
     id: '14:105',
     src: makex2Img,
-    alt: 'MakeX World Robotics Competition championship award plaque',
-    caption: 'MakeX Energy Innovator award',
-    layout: 'pair' as const,
-  },
-  {
-    id: '15:107',
-    src: makex3Img,
-    alt: 'Philippine MakeX robotics team in jerseys during competition',
-    caption: 'PSHS-BRC delegation at MakeX',
-    layout: 'wide-crop' as const,
+    alt: 'MakeX World Robotics Competition 2022–2023 Champion trophy',
+    caption: 'MakeX Energy Innovator national championship trophy',
+    className: 'makex-plate--portrait',
   },
   {
     id: '16:108',
     src: makex4Img,
     alt: 'Autonomous competition robot undergoing bench testing and calibration',
-    caption: 'Pit tuning and autonomous run checks',
-    layout: 'wide' as const,
+    caption: 'Pit tuning and autonomous run checks on the bench',
+    className: 'makex-plate--landscape',
+  },
+  {
+    id: '15:107',
+    src: makex3Img,
+    alt: 'Philippine MakeX robotics team in varsity jackets during competition travel',
+    caption: 'PSHS-BRC delegation at MakeX',
+    className: 'makex-plate--landscape makex-plate--crop-upper',
   },
   {
     id: '16:111',
     src: makex5Img,
-    alt: 'Makeblock Philippines Team delegates holding banner at World Finals',
-    caption: 'Representing the Philippines at World Finals in China',
-    layout: 'wide' as const,
+    alt: 'Makeblock Philippines Team delegates holding banner at the 2023 World Finals in Yantai, China',
+    caption: 'Representing the Philippines at the World Finals in China',
+    className: 'makex-plate--full makex-plate--crop-lower',
   },
 ];
 
@@ -56,22 +69,13 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
     document.body.classList.remove('is-horizontal', 'is-vertical');
     document.body.classList.add('is-subpage');
     window.scrollTo({ top: 0 });
+  }, []);
 
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || activeIndex !== null) return;
       if (e.key === 'Escape') {
-        if (activeIndex !== null) {
-          setActiveIndex(null);
-        } else {
-          onBack();
-        }
-      } else if (activeIndex !== null && e.key === 'ArrowRight') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % PHOTOS.length,
-        );
-      } else if (activeIndex !== null && e.key === 'ArrowLeft') {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev - 1 + PHOTOS.length) % PHOTOS.length,
-        );
+        onBack();
       }
     };
 
@@ -80,130 +84,119 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
   }, [activeIndex, onBack]);
 
   return (
-    <div className="subpage">
+    <div className="subpage makex-page">
       <nav className="subpage__nav">
         <button type="button" className="subpage__back" onClick={onBack}>
           ← Back to Journal
         </button>
       </nav>
 
-      <header className="subpage__header subpage__header--wide">
-        <div className="subpage__logo-lockup subpage__logo-lockup--makex">
-          <img src={makexLogoImg} alt="MakeX Challenge Energy Innovator" />
-        </div>
-        <div className="subpage__meta">
-          <p className="subpage__kicker">
-            MakeX World Robotics Competition · 2023 · Philippine Team
-          </p>
-          <p className="subpage__desc">
-            Captained our 4-person robotics team (Team D’Artagnan, X23500001) to
-            win the Philippine National Championship and represent the
-            Philippines at the World Finals in China. Handled closed-loop
-            autonomous navigation, sensor fusion, and match control code.
-          </p>
-          <div className="tag-row tag-row--compact">
-            <span className="tag-pill">National Champion</span>
-            <span className="tag-pill">World Finals · China</span>
-            <span className="tag-pill">C++ / Embedded C</span>
-            <span className="tag-pill">PID Control</span>
+      <main className="makex-dossier">
+        <header className="makex-header">
+          <div className="makex-catalogue">
+            <span className="makex-catalogue__program">
+              MakeX Challenge: Energy Innovator
+            </span>
+            <span className="makex-catalogue__meta">
+              <span className="makex-catalogue__id">X23500001</span>
+              <span className="makex-catalogue__year">2023</span>
+            </span>
           </div>
-        </div>
-      </header>
 
-      {/* INTERACTIVE 24-PAGE ENGINEERING NOTEBOOK */}
-      <InteractiveNotebook />
+          <div className="makex-masthead">
+            <div className="makex-lead">
+              <img
+                className="makex-emblem"
+                src={makexLogoImg}
+                alt="MakeX Challenge Energy Innovator emblem"
+              />
+              <h1 className="makex-title">MakeX World Robotics Competition</h1>
+              <p className="makex-result">
+                Philippine National Champion → World Finals, China
+              </p>
+              <p className="makex-summary">
+                I captained our four-person robotics team, Team D’Artagnan
+                (X23500001), to win the Philippine National Championship and
+                represent the Philippines at the World Finals in China. I wrote
+                the C++ and Embedded C control firmware for closed-loop PID
+                navigation, sensor fusion, and autonomous match routines.
+              </p>
+            </div>
 
-      {/* COMPETITION PHOTO GALLERY (Figma 14:104 .. 16:111) */}
-      <section className="makex-gallery" aria-label="MakeX competition photos">
-        <p className="gallery-section-label">Field &amp; competition archive · 5 frames</p>
+            <dl className="makex-specs" aria-label="Technical specifications">
+              {SPECS.map((spec) => (
+                <div className="makex-spec-row" key={spec.key}>
+                  <dt className="makex-spec-key">{spec.key}</dt>
+                  <dd
+                    className={`makex-spec-val${spec.mono ? ' makex-mono' : ''}`}
+                  >
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </header>
 
-        <div className="makex-gallery__pair">
-          {[0, 1].map((idx) => (
-            <button
-              key={PHOTOS[idx].id}
-              type="button"
-              className="polaroid-frame polaroid-frame--portrait"
-              data-node-id={PHOTOS[idx].id}
-              onClick={() => setActiveIndex(idx)}
-            >
-              <img src={PHOTOS[idx].src} alt={PHOTOS[idx].alt} />
-            </button>
-          ))}
-        </div>
-
-        <div className="makex-gallery__stack">
-          {[2, 3, 4].map((idx) => (
-            <button
-              key={PHOTOS[idx].id}
-              type="button"
-              className={`polaroid-frame makex-gallery__wide${idx === 2 ? ' makex-gallery__wide--cropped' : ''}`}
-              data-node-id={PHOTOS[idx].id}
-              onClick={() => setActiveIndex(idx)}
-            >
-              <img src={PHOTOS[idx].src} alt={PHOTOS[idx].alt} />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {activeIndex !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={PHOTOS[activeIndex].caption}
-          onClick={() => setActiveIndex(null)}
+        <section
+          className="makex-notebook-section"
+          aria-labelledby="makex-notebook-heading"
         >
-          <button
-            type="button"
-            className="lightbox__close"
-            onClick={() => setActiveIndex(null)}
-            aria-label="Close photo"
-          >
-            ×
-          </button>
-
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex(
-                (activeIndex - 1 + PHOTOS.length) % PHOTOS.length,
-              );
-            }}
-            aria-label="Previous photo"
-          >
-            ←
-          </button>
-
-          <div
-            className="lightbox__stage"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              className="lightbox__img"
-              src={PHOTOS[activeIndex].src}
-              alt={PHOTOS[activeIndex].alt}
-            />
-            <p className="lightbox__caption">
-              {PHOTOS[activeIndex].caption} ({activeIndex + 1} / {PHOTOS.length})
-            </p>
+          <div className="makex-section-head">
+            <h2 id="makex-notebook-heading" className="makex-section-title">
+              Engineering notebook
+            </h2>
+            <p className="makex-section-meta">24 pages, Team D’Artagnan</p>
           </div>
 
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--next"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveIndex((activeIndex + 1) % PHOTOS.length);
-            }}
-            aria-label="Next photo"
-          >
-            →
-          </button>
-        </div>
-      )}
+          <InteractiveNotebook />
+        </section>
+
+        <section
+          className="makex-figures"
+          aria-labelledby="makex-figures-heading"
+        >
+          <div className="makex-section-head">
+            <h2 id="makex-figures-heading" className="makex-section-title">
+              Field documentation
+            </h2>
+            <p className="makex-section-meta">Figures 01–05</p>
+          </div>
+
+          <div className="makex-plate-grid">
+            {PHOTOS.map((photo, idx) => {
+              const figNum = `Fig. ${String(idx + 1).padStart(2, '0')}`;
+              return (
+                <figure
+                  key={photo.id}
+                  className={`makex-plate ${photo.className}`}
+                  data-node-id={photo.id}
+                >
+                  <button
+                    type="button"
+                    className="makex-plate__trigger"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Inspect ${figNum}: ${photo.caption}`}
+                  >
+                    <img src={photo.src} alt={photo.alt} />
+                  </button>
+                  <figcaption className="makex-plate__caption">
+                    <span className="makex-plate__num">{figNum}</span>
+                    <span className="makex-plate__text">{photo.caption}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      <Lightbox
+        items={PHOTOS}
+        index={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onIndexChange={setActiveIndex}
+      />
     </div>
   );
 }

@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Lightbox } from './Lightbox';
 
 const TOTAL_PAGES = 24;
 
 function pageUrl(pageNum: number): string {
   return `/notebook/page-${String(pageNum).padStart(2, '0')}.jpg`;
+}
+
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
 }
 
 interface Spread {
@@ -31,6 +36,19 @@ interface FlipState {
 
 export function InteractiveNotebook() {
   const spreads = useMemo(buildSpreads, []);
+  const zoomItems = useMemo(
+    () =>
+      Array.from({ length: TOTAL_PAGES }, (_, idx) => {
+        const pageNum = idx + 1;
+        return {
+          src: pageUrl(pageNum),
+          alt: `Team D’Artagnan engineering notebook, page ${pageNum} of ${TOTAL_PAGES}`,
+          caption: 'Team D’Artagnan engineering notebook',
+        };
+      }),
+    [],
+  );
+
   const [spreadIdx, setSpreadIdx] = useState(0);
   const [singlePage, setSinglePage] = useState(1);
   const [isMobileView, setIsMobileView] = useState<boolean>(() =>
@@ -76,6 +94,18 @@ export function InteractiveNotebook() {
       if (targetIdx < 0 || targetIdx >= spreads.length || targetIdx === spreadIdx) {
         return;
       }
+
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion) {
+        setSpreadIdx(targetIdx);
+        const s = spreads[targetIdx];
+        setSinglePage(s.left ?? s.right ?? 1);
+        return;
+      }
+
       setFlip({ dir, from: spreadIdx, to: targetIdx, active: false });
 
       requestAnimationFrame(() => {
@@ -89,7 +119,7 @@ export function InteractiveNotebook() {
         const s = spreads[targetIdx];
         setSinglePage(s.left ?? s.right ?? 1);
         setFlip(null);
-      }, 540);
+      }, 520);
     },
     [flip, spreadIdx, spreads],
   );
@@ -127,6 +157,10 @@ export function InteractiveNotebook() {
   }, [isMobileView, spreadIdx, commitFlip, spreads]);
 
   const closeBook = useCallback(() => {
+    if (flipTimerRef.current) {
+      window.clearTimeout(flipTimerRef.current);
+      flipTimerRef.current = null;
+    }
     setFlip(null);
     setSpreadIdx(0);
     setSinglePage(1);
@@ -134,17 +168,7 @@ export function InteractiveNotebook() {
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (zoomPage !== null) {
-        if (e.key === 'Escape') {
-          e.stopPropagation();
-          setZoomPage(null);
-        } else if (e.key === 'ArrowRight') {
-          setZoomPage((p) => (p === null ? null : Math.min(TOTAL_PAGES, p + 1)));
-        } else if (e.key === 'ArrowLeft') {
-          setZoomPage((p) => (p === null ? null : Math.max(1, p - 1)));
-        }
-        return;
-      }
+      if (e.defaultPrevented || zoomPage !== null) return;
       if (e.key === 'ArrowRight') {
         goNext();
       } else if (e.key === 'ArrowLeft') {
@@ -205,30 +229,29 @@ export function InteractiveNotebook() {
     }
   };
 
-  const pageLabel = isMobileView
-    ? `Page ${singlePage} / ${TOTAL_PAGES}`
+  const pageCounter = isMobileView
+    ? `${pad2(singlePage)} / ${TOTAL_PAGES}`
     : currentSpread.left && currentSpread.right
-      ? `Pages ${currentSpread.left}–${currentSpread.right} / ${TOTAL_PAGES}`
+      ? `${pad2(currentSpread.left)}–${pad2(currentSpread.right)} / ${TOTAL_PAGES}`
       : currentSpread.right
-        ? `Cover · ${TOTAL_PAGES} Pages`
-        : `Back Cover · Page ${currentSpread.left}`;
+        ? `${pad2(currentSpread.right)} / ${TOTAL_PAGES}`
+        : `${pad2(currentSpread.left ?? TOTAL_PAGES)} / ${TOTAL_PAGES}`;
 
   return (
-    <section
+    <div
       className="notebook-bare"
-      aria-label="Engineering Notebook"
       data-node-id="14:102"
       onPointerDown={handleTouchStart}
       onPointerUp={handleTouchEnd}
     >
-      {/* CLOSED COVER: Inviting physical hardcover resting directly on the gallery surface */}
+      {/* CLOSED COVER: physical hardcover resting on paper */}
       {isClosedCover ? (
         <div className="notebook-closed-wrap">
           <button
             type="button"
             className="notebook-cover-btn"
             onClick={goNext}
-            aria-label="Open Engineering Notebook (24 pages)"
+            aria-label="Open engineering notebook (24 pages)"
           >
             <div className="notebook-cover-underlay" aria-hidden="true">
               <img src={pageUrl(2)} alt="" draggable={false} />
@@ -236,25 +259,26 @@ export function InteractiveNotebook() {
             <div className="notebook-cover-front">
               <img
                 src={pageUrl(1)}
-                alt="MakeX D’Artagnan Engineering Notebook Cover"
+                alt="MakeX Team D’Artagnan engineering notebook cover"
                 draggable={false}
               />
             </div>
           </button>
 
-          <button
-            type="button"
-            className="notebook-invite"
-            onClick={goNext}
-          >
-            <span>Click to open notebook</span>
-            <span className="notebook-invite__arrow" aria-hidden="true">
-              →
-            </span>
-          </button>
+          <div className="notebook-closed-bar">
+            <button
+              type="button"
+              className="notebook-invite"
+              onClick={goNext}
+            >
+              Open notebook
+            </button>
+            <span className="notebook-whisper__sep" aria-hidden="true" />
+            <span className="notebook-invite__meta">01 / {TOTAL_PAGES}</span>
+          </div>
         </div>
       ) : !isMobileView ? (
-        /* OPEN 2-PAGE 3D SPREAD FLOATING DIRECTLY ON #f4f4f4 */
+        /* OPEN 2-PAGE 3D SPREAD */
         <div className="notebook-open-wrap">
           <div className={`book-3d${isClosedBack ? ' is-back' : ''}`}>
             <div
@@ -262,17 +286,23 @@ export function InteractiveNotebook() {
               onClick={() => {
                 if (canPrev) goPrev();
               }}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && canPrev) {
+                  e.preventDefault();
+                  goPrev();
+                }
+              }}
               role={baseLeftPage && canPrev ? 'button' : undefined}
               tabIndex={baseLeftPage && canPrev ? 0 : undefined}
               aria-label={
-                baseLeftPage ? `Page ${baseLeftPage} — click to turn back` : undefined
+                baseLeftPage ? `Page ${baseLeftPage}, turn back` : undefined
               }
             >
               {baseLeftPage && (
                 <div className="book-page book-page--left">
                   <img
                     src={pageUrl(baseLeftPage)}
-                    alt={`Engineering Notebook Page ${baseLeftPage}`}
+                    alt={`Engineering notebook page ${baseLeftPage}`}
                     draggable={false}
                   />
                   <button
@@ -284,7 +314,7 @@ export function InteractiveNotebook() {
                     }}
                     aria-label={`Zoom page ${baseLeftPage}`}
                   >
-                    ⤢
+                    Zoom
                   </button>
                 </div>
               )}
@@ -295,11 +325,17 @@ export function InteractiveNotebook() {
               onClick={() => {
                 if (canNext) goNext();
               }}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && canNext) {
+                  e.preventDefault();
+                  goNext();
+                }
+              }}
               role={baseRightPage && canNext ? 'button' : undefined}
               tabIndex={baseRightPage && canNext ? 0 : undefined}
               aria-label={
                 baseRightPage
-                  ? `Page ${baseRightPage} — click to turn forward`
+                  ? `Page ${baseRightPage}, turn forward`
                   : undefined
               }
             >
@@ -307,7 +343,7 @@ export function InteractiveNotebook() {
                 <div className="book-page book-page--right">
                   <img
                     src={pageUrl(baseRightPage)}
-                    alt={`Engineering Notebook Page ${baseRightPage}`}
+                    alt={`Engineering notebook page ${baseRightPage}`}
                     draggable={false}
                   />
                   <button
@@ -319,7 +355,7 @@ export function InteractiveNotebook() {
                     }}
                     aria-label={`Zoom page ${baseRightPage}`}
                   >
-                    ⤢
+                    Zoom
                   </button>
                 </div>
               )}
@@ -350,48 +386,59 @@ export function InteractiveNotebook() {
             )}
           </div>
 
-          <div className="notebook-whisper">
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={goPrev}
-              disabled={!canPrev}
-              aria-label="Previous page"
-            >
-              ← Prev
-            </button>
-            <span className="notebook-whisper__count">{pageLabel}</span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={goNext}
-              disabled={!canNext}
-              aria-label="Next page"
-            >
-              Next →
-            </button>
-            <span className="notebook-whisper__sep" aria-hidden="true">
-              ·
-            </span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={() =>
-                setZoomPage(currentSpread.right ?? currentSpread.left ?? 1)
-              }
-            >
-              Zoom ⤢
-            </button>
-            <span className="notebook-whisper__sep" aria-hidden="true">
-              ·
-            </span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={closeBook}
-            >
-              Close
-            </button>
+          <div className="notebook-whisper" aria-label="Notebook controls">
+            <div className="notebook-whisper__group">
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={goPrev}
+                disabled={!canPrev}
+              >
+                Previous
+              </button>
+              <span
+                className="notebook-whisper__count"
+                aria-live="polite"
+              >
+                {pageCounter}
+              </span>
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={goNext}
+                disabled={!canNext}
+              >
+                Next
+              </button>
+            </div>
+
+            <div className="notebook-whisper__group">
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={() =>
+                  setZoomPage(currentSpread.right ?? currentSpread.left ?? 1)
+                }
+              >
+                Zoom
+              </button>
+              <span className="notebook-whisper__sep" aria-hidden="true" />
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={closeBook}
+              >
+                Close
+              </button>
+              <span
+                className="notebook-keys"
+                aria-hidden="true"
+                title="Use arrow keys to flip pages"
+              >
+                <kbd>←</kbd>
+                <kbd>→</kbd>
+              </span>
+            </div>
           </div>
         </div>
       ) : (
@@ -405,113 +452,65 @@ export function InteractiveNotebook() {
               <img
                 key={singlePage}
                 src={pageUrl(singlePage)}
-                alt={`Engineering Notebook Page ${singlePage}`}
+                alt={`Engineering notebook page ${singlePage}`}
                 draggable={false}
               />
             </div>
           </div>
 
-          <div className="notebook-whisper">
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={goPrev}
-              disabled={!canPrev}
-            >
-              ← Prev
-            </button>
-            <span className="notebook-whisper__count">{pageLabel}</span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={goNext}
-              disabled={!canNext}
-            >
-              Next →
-            </button>
-            <span className="notebook-whisper__sep" aria-hidden="true">
-              ·
-            </span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={() => setZoomPage(singlePage)}
-            >
-              Zoom ⤢
-            </button>
-            <span className="notebook-whisper__sep" aria-hidden="true">
-              ·
-            </span>
-            <button
-              type="button"
-              className="nb-whisper-btn"
-              onClick={closeBook}
-            >
-              Close
-            </button>
+          <div className="notebook-whisper" aria-label="Notebook controls">
+            <div className="notebook-whisper__group">
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={goPrev}
+                disabled={!canPrev}
+              >
+                Previous
+              </button>
+              <span
+                className="notebook-whisper__count"
+                aria-live="polite"
+              >
+                {pageCounter}
+              </span>
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={goNext}
+                disabled={!canNext}
+              >
+                Next
+              </button>
+            </div>
+
+            <div className="notebook-whisper__group">
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={() => setZoomPage(singlePage)}
+              >
+                Zoom
+              </button>
+              <span className="notebook-whisper__sep" aria-hidden="true" />
+              <button
+                type="button"
+                className="nb-whisper-btn"
+                onClick={closeBook}
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* HIGH-RES ZOOM MODAL */}
-      {zoomPage !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Engineering Notebook Page ${zoomPage}`}
-          onClick={() => setZoomPage(null)}
-        >
-          <button
-            type="button"
-            className="lightbox__close"
-            onClick={() => setZoomPage(null)}
-            aria-label="Close zoom view"
-          >
-            ×
-          </button>
-
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomPage((p) => (p === null ? null : Math.max(1, p - 1)));
-            }}
-            aria-label="Previous page"
-          >
-            ←
-          </button>
-
-          <div
-            className="lightbox__stage"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              className="lightbox__img lightbox__img--notebook"
-              src={pageUrl(zoomPage)}
-              alt={`Engineering Notebook Page ${zoomPage}`}
-            />
-            <p className="lightbox__caption">
-              MakeX Engineering Notebook · Page {zoomPage} / {TOTAL_PAGES}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="lightbox__arrow lightbox__arrow--next"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomPage((p) =>
-                p === null ? null : Math.min(TOTAL_PAGES, p + 1),
-              );
-            }}
-            aria-label="Next page"
-          >
-            →
-          </button>
-        </div>
-      )}
-    </section>
+      <Lightbox
+        items={zoomItems}
+        index={zoomPage !== null ? zoomPage - 1 : null}
+        onClose={() => setZoomPage(null)}
+        onIndexChange={(idx) => setZoomPage(idx + 1)}
+      />
+    </div>
   );
 }

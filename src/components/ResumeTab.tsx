@@ -1,5 +1,3 @@
-import downloadIcon from '../assets/download-icon.png';
-
 interface ResumeTabProps {
   onDownload?: () => void;
 }
@@ -10,16 +8,26 @@ export function ResumeTab({ onDownload }: ResumeTabProps) {
       className="resume-tab"
       href="/Archie_Junio_Resume.pdf"
       download="Archie_Junio_Resume.pdf"
-      aria-label="Download Resume"
+      aria-label="Download resume PDF"
       onClick={onDownload}
     >
-      <span className="resume-tab__label">Download Resume</span>
-      <img
+      <span className="resume-tab__label">Resume</span>
+      <svg
         className="resume-tab__icon"
-        src={downloadIcon}
-        alt=""
-        draggable={false}
-      />
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 4v11" />
+        <path d="m7 11 5 5 5-5" />
+        <path d="M5 20h14" />
+      </svg>
     </a>
   );
 }

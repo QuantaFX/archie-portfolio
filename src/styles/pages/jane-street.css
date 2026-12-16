@@ -1,0 +1,325 @@
+/* =========================================================
+   JANE STREET SEE PROGRAM — CATALOGUE SPREAD (#/jane-street)
+   ========================================================= */
+
+.jane-street {
+  --js-accent: #1d4e78;
+  --js-rule: var(--border-strong);
+  --js-rule-soft: var(--border);
+  overflow-x: clip;
+}
+
+.jane-street__spread {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+/* Header: publisher imprint row + catalogue title */
+.jane-street__header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--js-rule);
+}
+
+.jane-street__colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.jane-street__imprint {
+  display: block;
+  height: 24px;
+  width: auto;
+  opacity: 0.86;
+}
+
+.jane-street__dateline {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.jane-street__title {
+  font-size: clamp(32px, 4.8vw, 52px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 18ch;
+}
+
+.jane-street__subtitle {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+/* Editorial reading spread: reflection + plain typeset study index */
+.jane-street__dossier {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px 48px;
+  align-items: start;
+  padding-top: 32px;
+}
+
+.jane-street__essay {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: 0;
+  color: var(--ink);
+  max-width: 54ch;
+}
+
+.jane-street__index {
+  min-width: 0;
+}
+
+.jane-street__index-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.jane-street__topics {
+  list-style: none;
+  border-top: 1px solid var(--js-rule);
+}
+
+.jane-street__topic {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--js-rule-soft);
+}
+
+.jane-street__topic-num {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--js-accent);
+}
+
+.jane-street__topic-name {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* Exhibition plates section */
+.jane-street__plates {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--js-rule);
+}
+
+.jane-street__plates-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.jane-street__plates-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+.jane-street__plates-count {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.jane-street__row {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+.jane-street__row--opening {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.jane-street__row--closing {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: 48px;
+}
+
+.jane-street__plate {
+  min-width: 0;
+  margin: 0;
+}
+
+.jane-street__plate--stepped {
+  margin-top: 48px;
+}
+
+.jane-street__plate-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: zoom-in;
+  border-radius: 2px;
+}
+
+.jane-street__plate-trigger:focus-visible {
+  outline: 2px solid var(--js-accent);
+  outline-offset: 4px;
+}
+
+.jane-street__frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-raised);
+  border: 1px solid var(--js-rule-soft);
+  border-radius: 2px;
+  transition:
+    border-color 160ms var(--ease),
+    opacity 160ms var(--ease);
+}
+
+.jane-street__frame--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.jane-street__frame--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.jane-street__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jane-street__plate-trigger:hover .jane-street__frame,
+.jane-street__plate-trigger:focus-visible .jane-street__frame {
+  border-color: rgba(23, 23, 23, 0.28);
+}
+
+.jane-street__plate-trigger:active .jane-street__frame {
+  opacity: 0.92;
+}
+
+.jane-street__caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 12px;
+}
+
+.jane-street__plate-num {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--js-accent);
+  white-space: nowrap;
+}
+
+.jane-street__plate-text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-secondary);
+  transition: color 160ms var(--ease);
+}
+
+.jane-street__plate-trigger:hover + .jane-street__caption .jane-street__plate-text,
+.jane-street__plate-trigger:focus-visible + .jane-street__caption .jane-street__plate-text {
+  color: var(--ink);
+}
+
+/* Tablet and narrow desktop */
+@media (max-width: 860px) {
+  .jane-street__dossier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .jane-street__row {
+    gap: 24px;
+  }
+
+  .jane-street__plate--stepped {
+    margin-top: 32px;
+  }
+}
+
+/* Phone */
+@media (max-width: 680px) {
+  .jane-street__header {
+    padding-bottom: 24px;
+  }
+
+  .jane-street__colophon {
+    margin-bottom: 20px;
+  }
+
+  .jane-street__imprint {
+    height: 20px;
+  }
+
+  .jane-street__dossier {
+    padding-top: 24px;
+  }
+
+  .jane-street__plates {
+    margin-top: 48px;
+  }
+
+  .jane-street__row--opening,
+  .jane-street__row--closing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .jane-street__row--closing {
+    margin-top: 36px;
+  }
+
+  .jane-street__plate--stepped {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jane-street__frame,
+  .jane-street__plate-text {
+    transition: none;
+  }
+}
