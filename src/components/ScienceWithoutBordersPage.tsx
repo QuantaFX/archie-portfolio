@@ -17,7 +17,7 @@ const PLATES = [
   {
     id: '16:126',
     src: swbArtworkImg,
-    alt: 'Colored pencil artwork "Experiencing Perspectives": a close-up of a slender-snouted crocodile eye with a tear at its lid, with smokestacks and a hunter reflected in the iris, for the 2023 Science Without Borders Challenge',
+    alt: 'Colored pencil drawing "Experiencing Perspectives": a close-up of a slender-snouted crocodile’s eye with a tear at its lower lid. Reflected in the green iris are industrial structures on one side and a figure holding a spear on the other.',
     caption:
       'Experiencing Perspectives, 2023. Colored pencil. Top 15 Finalist out of 1,200+ international entries',
   },
@@ -27,18 +27,6 @@ const PLATES = [
     alt: 'Studio desk view showing colored pencils and "Experiencing Perspectives" in progress',
     caption:
       'Studio desk while layering colored pencil details for Experiencing Perspectives',
-  },
-];
-
-const WALL_LABEL_SPECS = [
-  { term: 'Year', value: '2023' },
-  { term: 'Medium', value: 'Colored pencil' },
-  { term: 'Theme', value: 'Ocean conservation' },
-  { term: 'Competition', value: 'Science Without Borders® Challenge' },
-  { term: 'Organizer', value: 'Khaled bin Sultan Living Oceans Foundation' },
-  {
-    term: 'Recognition',
-    value: 'Top 15 Finalist out of 1,200+ international entries',
   },
 ];
 
@@ -66,149 +54,165 @@ export function ScienceWithoutBordersPage({
 
   return (
     <div className="subpage swb-page">
-      <SubpageNav onBack={onBack} exhibit="science-without-borders" />
+      {/* The room: one painted wall, one work, one label */}
+      <div className="swb-wall">
+        <SubpageNav onBack={onBack} exhibit="science-without-borders" />
 
-      <main className="swb-catalogue">
-        <p className="sp-context">
-          <span>Artwork</span>
-          <span className="sp-context__date">
-            Science Without Borders® Challenge, 2023
-          </span>
-        </p>
-
-        <article className="swb-exhibition">
-          <figure className="sp-plate swb-plate--hero">
+        <main className="swb-room">
+          <figure className="swb-hang">
             <button
               type="button"
-              className="sp-plate__frame swb-plate__frame--hero"
+              className="swb-frame"
               data-node-id={PLATES[0].id}
               onClick={() => setActiveIndex(0)}
-              aria-label="Open Plate 1: Experiencing Perspectives in full view"
+              aria-label="Look closer: open Experiencing Perspectives in full view"
             >
-              <img
-                src={PLATES[0].src}
-                alt={PLATES[0].alt}
-                width={1500}
-                height={1106}
-                loading="eager"
-                fetchPriority="high"
-              />
-            </button>
-            <figcaption className="sp-caption">
-              <span className="sp-caption__num">Plate 1</span>
-              <span className="sp-caption__text">
-                Experiencing Perspectives, 2023, colored pencil
+              <span className="swb-frame__mat">
+                <img
+                  src={PLATES[0].src}
+                  alt={PLATES[0].alt}
+                  width={1500}
+                  height={1106}
+                  loading="eager"
+                  fetchPriority="high"
+                />
               </span>
-            </figcaption>
+            </button>
           </figure>
 
-          <aside className="swb-label" aria-label="Artwork wall label">
-            <p className="sp-term">Archie Junio</p>
-            <h1 className="sp-title swb-label__title">
-              Experiencing Perspectives
+          <aside className="swb-label" aria-labelledby="swb-title">
+            <p className="swb-label__artist">Archie Junio</p>
+            <h1 id="swb-title" className="swb-label__title">
+              <cite>Experiencing Perspectives</cite>, 2023
             </h1>
+            <p className="swb-label__medium">Colored pencil</p>
 
-            <dl className="sp-specs swb-specs">
-              {WALL_LABEL_SPECS.map((spec) => (
-                <div key={spec.term} className="sp-specs__row">
-                  <dt className="sp-term">{spec.term}</dt>
-                  <dd className="sp-value">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="swb-label__text">
+              A slender-snouted crocodile’s eye, close enough to fill the frame.
+              A tear gathers at the lower lid; in the iris, industrial
+              structures on one side and a figure holding a spear on the other.
+            </p>
+
+            <p className="swb-label__credit">
+              Science Without Borders® Challenge, 2023
+              <br />
+              Khaled bin Sultan Living Oceans Foundation
+            </p>
+            <p className="swb-label__honor">
+              Top 15 Finalist out of 1,200+ international entries
+            </p>
 
             <a
-              className="sp-link swb-label__link"
+              className="swb-label__link"
               href={FINALIST_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-node-id="16:140"
             >
-              <span>Official finalist feature</span>
-              <span className="sp-link__arrow" aria-hidden="true">
-                ↗
-              </span>
+              Official finalist feature
+              <span aria-hidden="true"> ↗</span>
             </a>
           </aside>
-        </article>
+        </main>
+      </div>
 
-        <section className="swb-band" aria-labelledby="swb-note-heading">
-          <h2 id="swb-note-heading" className="sp-section-title">
-            Note on the piece
+      {/* Back of house: the studio file, on paper */}
+      <section className="swb-file" aria-labelledby="swb-file-heading">
+        <div className="swb-file__sheet">
+          <h2 id="swb-file-heading" className="swb-file__tab">
+            Studio file
           </h2>
-          <div className="swb-band__body">
-            <p className="sp-lede">
-              For the 2023 Science Without Borders® Challenge, I wanted to shift
-              the point of view from looking at an animal to being looked back
-              at. <cite>Experiencing Perspectives</cite> fills the frame with a
-              single slender-snouted crocodile’s eye, a tear at its lid, using
-              the iris to mirror the human presence pressing on its habitat.
-            </p>
-            <p className="sp-lede">
-              Every scale, reflection, and highlight was built slowly in layered
-              colored pencil. The drawing was selected as a Top 15 Finalist out
-              of 1,200+ international submissions in the Khaled bin Sultan
-              Living Oceans Foundation’s annual ocean conservation art
-              competition.
-            </p>
-          </div>
-        </section>
 
-        <section className="swb-band" aria-labelledby="swb-process-heading">
-          <h2 id="swb-process-heading" className="sp-section-title">
-            In progress
-          </h2>
-          <div className="swb-band__body swb-process">
-            <figure className="sp-plate">
-              <button
-                type="button"
-                className="sp-plate__frame sp-plate__frame--landscape"
-                data-node-id={PLATES[1].id}
-                onClick={() => setActiveIndex(1)}
-                aria-label="Open Plate 2: Studio work in progress in full view"
-              >
+          <header className="swb-file__head">
+            <p className="swb-file__ref">
+              <cite>Experiencing Perspectives</cite>
+            </p>
+            <p className="swb-file__meta">
+              Archie Junio · Colored pencil · 2023
+            </p>
+          </header>
+
+          <div className="swb-file__body">
+            <div className="swb-file__exhibit">
+              <figure className="swb-print">
+                <button
+                  type="button"
+                  className="swb-print__mount"
+                  data-node-id={PLATES[1].id}
+                  onClick={() => setActiveIndex(1)}
+                  aria-label="Open the studio photo of the drawing in progress in full view"
+                >
+                  <img
+                    src={PLATES[1].src}
+                    alt={PLATES[1].alt}
+                    width={4096}
+                    height={3072}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span
+                    className="swb-print__corner swb-print__corner--tl"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="swb-print__corner swb-print__corner--tr"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="swb-print__corner swb-print__corner--bl"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="swb-print__corner swb-print__corner--br"
+                    aria-hidden="true"
+                  />
+                </button>
+                <figcaption className="swb-print__caption">
+                  In progress: the studio desk while layering colored pencil
+                  details.
+                </figcaption>
+              </figure>
+
+              <div className="swb-credit">
                 <img
-                  src={PLATES[1].src}
-                  alt={PLATES[1].alt}
-                  width={4096}
-                  height={3072}
+                  className="swb-credit__mark"
+                  src={swbLogoImg}
+                  alt="Khaled bin Sultan Living Oceans Foundation"
+                  width={400}
+                  height={369}
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
-              <figcaption className="sp-caption">
-                <span className="sp-caption__num">Plate 2</span>
-                <span className="sp-caption__text">
-                  Studio desk while layering colored pencil details
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+                <p className="swb-credit__text">
+                  <span className="swb-credit__term">Exhibition credit</span>
+                  Khaled bin Sultan Living Oceans Foundation
+                  <br />
+                  Science Without Borders® Challenge, 2023
+                </p>
+              </div>
+            </div>
 
-        <section className="swb-band" aria-labelledby="swb-exhibition-heading">
-          <h2 id="swb-exhibition-heading" className="sp-section-title">
-            Exhibition credit
-          </h2>
-          <div className="swb-band__body swb-colophon">
-            <img
-              className="swb-colophon__mark"
-              src={swbLogoImg}
-              alt="Khaled bin Sultan Living Oceans Foundation"
-              width={400}
-              height={369}
-              loading="lazy"
-              decoding="async"
-            />
-            <div>
-              <p className="sp-value">
-                Khaled bin Sultan Living Oceans Foundation
+            <div className="swb-notes">
+              <h3 className="swb-notes__heading">Note on the piece</h3>
+              <p>
+                For the 2023 Science Without Borders® Challenge, I wanted to
+                turn the point of view around: not looking at an animal, but
+                being looked back at. <cite>Experiencing Perspectives</cite>{' '}
+                fills the frame with a single slender-snouted crocodile’s eye, a
+                tear at its lid, and uses the iris to mirror the human presence
+                pressing on its habitat.
               </p>
-              <p className="sp-term">Science Without Borders® Challenge, 2023</p>
+              <p>
+                Every scale, reflection and highlight was built slowly in
+                layered colored pencil. The drawing was selected as a Top 15
+                Finalist out of 1,200+ international submissions in the Khaled
+                bin Sultan Living Oceans Foundation’s annual ocean conservation
+                art competition.
+              </p>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
       <Lightbox
         items={PLATES}

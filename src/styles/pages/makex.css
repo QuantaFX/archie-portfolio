@@ -1,88 +1,903 @@
 /* =========================================================
-   MAKEX WORLD ROBOTICS COMPETITION — BUILD LOG (#/makex)
-   Masthead, spec table, plates and captions come from
-   styles/subpage.css. This file holds the brief + spec split,
-   the notebook band and the field photograph grid.
+   MAKEX (#/makex): AN ENGINEERING DRAWING SHEET
+   The page is one drawing on paper: a zoned border, general
+   notes, a parts list, photographs as labelled views with
+   centre lines, the notebook as an attachment, and a title
+   block in the bottom-right corner. Graphite lettering,
+   drafting-blue linework. Nothing here uses subpage.css's
+   sp-* classes.
    ========================================================= */
 
-.makex-emblem {
-  width: 132px;
+.subpage.makex {
+  --mx-paper: #fbfaf6;
+  --mx-ink: #1f2328;
+  --mx-ink-2: #4b5058; /* 7.6:1 on paper */
+  --mx-blue: #2c5786; /* drafting blue, 7.0:1 on paper */
+  --mx-blue-faint: rgba(44, 87, 134, 0.42);
+  --mx-hair: rgba(31, 35, 40, 0.22);
+  --mx-zone: 28px; /* border margin that carries zone references */
+  --mx-pad: clamp(20px, 4vw, 56px); /* drawing area padding */
+  --mx-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --mx-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  font-family: var(--mx-cond);
+  color: var(--mx-ink);
 }
 
-/* Statement beside the technical spec table */
-.makex-brief {
+.subpage.makex > nav,
+.subpage.makex > main {
+  max-width: 1240px;
+}
+
+/* Running header in the sheet's lettering */
+.subpage.makex .subpage__nav {
+  margin-bottom: 24px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.subpage.makex .subpage__back,
+.subpage.makex .subpage__folio {
+  font-family: var(--mx-cond);
+  font-size: 14px;
+}
+
+.subpage.makex .subpage__folio {
+  font-family: var(--mx-mono);
+  font-size: 12px;
+  color: var(--mx-ink-2);
+}
+
+.subpage.makex :focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------
+   SHEET + ZONED BORDER
+   --------------------------------------------------------- */
+.mx-sheet {
+  position: relative;
+  padding: var(--mx-zone);
+  background: var(--mx-paper);
+  border: 1px solid var(--mx-hair);
+  box-shadow:
+    0 1px 1px rgba(31, 35, 40, 0.04),
+    0 12px 32px -20px rgba(31, 35, 40, 0.28);
+}
+
+.mx-zones {
+  position: absolute;
+  display: grid;
+  font-family: var(--mx-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--mx-blue);
+  pointer-events: none;
+}
+
+.mx-zones span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mx-zones--top,
+.mx-zones--bottom {
+  left: var(--mx-zone);
+  right: var(--mx-zone);
+  height: var(--mx-zone);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.mx-zones--top {
+  top: 0;
+}
+
+.mx-zones--bottom {
+  bottom: 0;
+}
+
+.mx-zones span {
+  position: relative;
+}
+
+.mx-zones span + span::before {
+  content: "";
+  position: absolute;
+  background: var(--mx-blue-faint);
+}
+
+.mx-zones--top span + span::before,
+.mx-zones--bottom span + span::before {
+  left: 0;
+  width: 1px;
+  height: 40%;
+}
+
+.mx-zones--top span + span::before {
+  bottom: 0;
+}
+
+.mx-zones--bottom span + span::before {
+  top: 0;
+}
+
+.mx-zones--left,
+.mx-zones--right {
+  top: var(--mx-zone);
+  bottom: var(--mx-zone);
+  width: var(--mx-zone);
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.mx-zones--left {
+  left: 0;
+}
+
+.mx-zones--right {
+  right: 0;
+}
+
+.mx-zones--left span + span::before,
+.mx-zones--right span + span::before {
+  top: 0;
+  height: 1px;
+  width: 40%;
+}
+
+.mx-zones--left span + span::before {
+  right: 0;
+}
+
+.mx-zones--right span + span::before {
+  left: 0;
+}
+
+/* Centring marks: short heavy strokes at the middle of each side */
+.mx-sheet::before,
+.mx-sheet::after {
+  content: '';
+  position: absolute;
+  background: var(--mx-blue);
+  pointer-events: none;
+}
+
+.mx-sheet::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background:
+    linear-gradient(var(--mx-blue), var(--mx-blue)) no-repeat 0 0 / 2px
+      var(--mx-zone),
+    linear-gradient(var(--mx-blue), var(--mx-blue)) no-repeat 0 100% / 2px
+      var(--mx-zone);
+}
+
+.mx-sheet::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background:
+    linear-gradient(var(--mx-blue), var(--mx-blue)) no-repeat 0 0 /
+      var(--mx-zone) 2px,
+    linear-gradient(var(--mx-blue), var(--mx-blue)) no-repeat 100% 0 /
+      var(--mx-zone) 2px;
+}
+
+/* The drawing frame: heavy inner border */
+.mx-frame {
+  position: relative;
+  z-index: 1;
+  padding: var(--mx-pad);
+  border: 2px solid var(--mx-ink);
+  background: var(--mx-paper);
+}
+
+/* ---------------------------------------------------------
+   SHARED LETTERING
+   --------------------------------------------------------- */
+.mx-label {
+  font-family: var(--mx-cond);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mx-ink);
+}
+
+.mx-rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-bottom: 8px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--mx-ink);
+}
+
+.mx-rule-head__meta {
+  font-family: var(--mx-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--mx-ink-2);
+}
+
+.is-mono {
+  font-family: var(--mx-mono);
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------
+   HEAD: drawing title + general notes
+   --------------------------------------------------------- */
+.mx-head {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 32px 64px;
-  align-items: start;
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border-strong);
+  gap: 40px 64px;
+  align-items: end;
+  padding-bottom: 48px;
 }
 
-.makex-brief .sp-specs {
-  border-top: none;
+.mx-dwg {
+  margin-bottom: 20px;
+  font-family: var(--mx-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--mx-blue);
 }
 
-.makex-brief .sp-specs__row:first-child {
-  padding-top: 0;
+.mx-dwg span {
+  margin-right: 8px;
+  color: var(--mx-ink-2);
 }
 
-/* Notebook sits centred in the column */
-.makex-page .notebook-bare {
+.mx-title {
+  max-width: 13ch;
+  font-family: var(--mx-cond);
+  font-size: clamp(44px, 6.2vw, 84px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--mx-ink);
+  text-wrap: balance;
+}
+
+.mx-standfirst {
+  max-width: 34ch;
+  margin-top: 24px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--mx-ink-2);
+}
+
+.mx-notes {
+  padding-top: 12px;
+  border-top: 1px solid var(--mx-ink);
+}
+
+.mx-notes__list {
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: mx-note;
+}
+
+.mx-notes__list li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--mx-ink);
+  counter-increment: mx-note;
+}
+
+.mx-notes__list li + li {
+  margin-top: 12px;
+}
+
+.mx-notes__list li::before {
+  content: counter(mx-note) '.';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: var(--mx-mono);
+  font-size: 14px;
+  color: var(--mx-blue);
+}
+
+/* ---------------------------------------------------------
+   PARTS LIST
+   --------------------------------------------------------- */
+.mx-parts {
+  margin-bottom: 80px;
+}
+
+.mx-parts .mx-label {
+  padding-bottom: 8px;
+}
+
+.mx-parts__table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--mx-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.mx-parts__table th,
+.mx-parts__table td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: middle;
+  border: 1px solid var(--mx-hair);
+}
+
+.mx-parts__table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mx-ink);
+  border-bottom: 2px solid var(--mx-ink);
+}
+
+.mx-parts__table tbody th {
+  width: 18%;
+  font-weight: 500;
+  color: var(--mx-ink-2);
+}
+
+.mx-parts__table tbody td {
+  color: var(--mx-ink);
+}
+
+.mx-parts__table .mx-parts__item {
+  width: 72px;
+  text-align: center;
+}
+
+.mx-balloon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--mx-blue);
+  border-radius: 50%;
+  font-family: var(--mx-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--mx-blue);
+}
+
+/* ---------------------------------------------------------
+   VIEWS: photographs with centre lines
+   --------------------------------------------------------- */
+.mx-views {
+  margin-bottom: 96px;
+}
+
+.mx-views__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    'a a a a a b b b b b b b'
+    'c c c c d d d d d d d d'
+    'e e e e e e e e e e e e';
+  gap: 56px 48px;
+}
+
+.mx-view {
+  min-width: 0;
+  margin: 0;
+}
+
+.mx-view--a {
+  grid-area: a;
+}
+.mx-view--b {
+  grid-area: b;
+}
+.mx-view--c {
+  grid-area: c;
+}
+.mx-view--d {
+  grid-area: d;
+}
+.mx-view--e {
+  grid-area: e;
+}
+
+.mx-view__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+
+/* Paired views in a row share a height */
+.mx-view--a .mx-view__frame,
+.mx-view--b .mx-view__frame {
+  height: clamp(320px, 42vw, 600px);
+}
+
+.mx-view--c .mx-view__frame,
+.mx-view--d .mx-view__frame {
+  height: clamp(280px, 30vw, 420px);
+}
+
+.mx-view--e .mx-view__frame {
+  aspect-ratio: 16 / 9;
+}
+
+.mx-view__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--mx-ink);
+  background: #e9e7e0;
+}
+
+.mx-view--b .mx-view__frame img {
+  object-position: 42% center;
+}
+
+.mx-view--c .mx-view__frame img {
+  object-position: center 40%;
+}
+
+.mx-view--d .mx-view__frame img {
+  object-position: center 30%;
+}
+
+.mx-view--e .mx-view__frame img {
+  object-position: center 62%;
+}
+
+/* Centre lines: dash-dot strokes that overhang each view */
+.mx-view__frame::before,
+.mx-view__frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease);
+}
+
+.mx-view__frame::before {
+  left: 50%;
+  top: -20px;
+  bottom: -20px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--mx-blue) 0 14px,
+    transparent 14px 18px,
+    var(--mx-blue) 18px 20px,
+    transparent 20px 24px
+  );
+}
+
+.mx-view__frame::after {
+  top: 50%;
+  left: -20px;
+  right: -20px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--mx-blue) 0 14px,
+    transparent 14px 18px,
+    var(--mx-blue) 18px 20px,
+    transparent 20px 24px
+  );
+}
+
+.mx-view__frame:hover img,
+.mx-view__frame:focus-visible img {
+  border-color: var(--mx-blue);
+  outline: 1px solid var(--mx-blue);
+}
+
+.mx-view__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 28px;
+}
+
+.mx-view__label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mx-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.mx-view__text {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--mx-ink-2);
+}
+
+/* ---------------------------------------------------------
+   ATTACHMENT: notebook as the design log
+   --------------------------------------------------------- */
+.mx-log {
+  margin-bottom: 96px;
+}
+
+.mx-log__desk {
+  padding: 48px 0 8px;
+}
+
+.subpage.makex .notebook-bare {
   max-width: 100%;
   margin: 0 auto;
 }
 
-/* Field photographs: two portraits, two landscapes, one full-width */
-.makex-plate-grid {
+.subpage.makex .notebook-closed-bar,
+.subpage.makex .notebook-whisper {
+  border-top: 1px solid var(--mx-ink);
+  font-family: var(--mx-mono);
+  font-size: 13px;
+}
+
+.subpage.makex .notebook-invite,
+.subpage.makex .nb-whisper-btn {
+  font-family: var(--mx-cond);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 0;
+  color: var(--mx-ink);
+}
+
+.subpage.makex .notebook-invite {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.subpage.makex .notebook-invite:hover,
+.subpage.makex .nb-whisper-btn:hover:not(:disabled) {
+  background: none;
+  color: var(--mx-blue);
+}
+
+.subpage.makex .notebook-whisper__count,
+.subpage.makex .notebook-invite__meta {
+  font-family: var(--mx-mono);
+  font-size: 13px;
+  color: var(--mx-blue);
+}
+
+.subpage.makex .notebook-keys kbd {
+  border-radius: 2px;
+  background: var(--mx-paper);
+  border-color: var(--mx-hair);
+  font-family: var(--mx-mono);
+}
+
+/* ---------------------------------------------------------
+   TITLE BLOCK
+   --------------------------------------------------------- */
+.mx-titleblock-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px var(--sp-stack);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+  gap: 32px 48px;
+  align-items: end;
+  /* sit flush in the frame's bottom-right corner */
+  margin: 0 calc(var(--mx-pad) * -1) calc(var(--mx-pad) * -1) 0;
 }
 
-.makex-plate--portrait .sp-plate__frame {
-  aspect-ratio: 3 / 4;
+.mx-titleblock-row__hint {
+  max-width: 40ch;
+  padding-bottom: 4px;
+  font-family: var(--mx-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mx-ink-2);
 }
 
-.makex-plate--landscape .sp-plate__frame {
-  aspect-ratio: 4 / 3;
+.mx-titleblock {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--mx-ink);
+  border-left: 2px solid var(--mx-ink);
+  table-layout: fixed;
 }
 
-.makex-plate--full {
-  grid-column: 1 / -1;
+.mx-titleblock td {
+  padding: 8px 12px 10px;
+  vertical-align: top;
+  border: 1px solid var(--mx-ink);
 }
 
-.makex-plate--full .sp-plate__frame {
-  aspect-ratio: 3 / 2;
+.mx-titleblock tr:last-child td {
+  border-bottom: 0;
 }
 
-.makex-plate--crop-upper .sp-plate__frame img {
-  object-position: center 22%;
+.mx-titleblock td:last-child {
+  border-right: 0;
 }
 
-.makex-plate--crop-lower .sp-plate__frame img {
-  object-position: center 68%;
+.mx-titleblock .mx-tb__logo {
+  width: 136px;
+  vertical-align: middle;
+  text-align: center;
 }
 
-@media (max-width: 860px) {
-  .makex-brief {
+.mx-tb__logo img {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.mx-tb__key {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mx-ink-2);
+}
+
+.mx-tb__val {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--mx-ink);
+}
+
+.mx-tb__val--title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .mx-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .mx-notes {
+    max-width: 640px;
+  }
+
+  .mx-views__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'a b'
+      'c d'
+      'e e';
+    gap: 48px 40px;
+  }
+
+  .mx-titleblock-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .makex-emblem {
-    width: 104px;
+/* ---------------------------------------------------------
+   MOBILE: plain double border, views become a strip of
+   sheets you swipe through, title block reflows to two columns
+   --------------------------------------------------------- */
+@media (max-width: 720px) {
+  .subpage.makex {
+    --mx-zone: 8px;
+    --mx-pad: 20px;
+    padding-inline: 12px;
   }
 
-  .makex-plate-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .mx-zones,
+  .mx-sheet::before,
+  .mx-sheet::after {
+    display: none;
+  }
+
+  .mx-head {
     gap: 32px;
+    padding-bottom: 40px;
   }
 
-  .makex-plate--full .sp-plate__frame {
-    aspect-ratio: 4 / 3;
+  .mx-title {
+    font-size: 44px;
+    max-width: 10ch;
+  }
+
+  .mx-standfirst {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .mx-notes__list li {
+    padding-left: 28px;
+    font-size: 16px;
+  }
+
+  .mx-parts {
+    margin-bottom: 64px;
+  }
+
+  /* Parts list: item balloon + stacked part/description */
+  .mx-parts__table thead {
+    display: none;
+  }
+
+  .mx-parts__table,
+  .mx-parts__table tbody {
+    display: block;
+  }
+
+  .mx-parts__table tbody tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas:
+      'item part'
+      'item spec';
+    column-gap: 12px;
+    padding: 12px 12px 12px 8px;
+    border-top: 1px solid var(--mx-hair);
+  }
+
+  .mx-parts__table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .mx-parts__table th,
+  .mx-parts__table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .mx-parts__table .mx-parts__item {
+    grid-area: item;
+    width: auto;
+    align-self: center;
+  }
+
+  .mx-parts__table tbody th {
+    grid-area: part;
+    width: auto;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mx-parts__table tbody td:last-child {
+    grid-area: spec;
+    font-size: 16px;
+  }
+
+  .mx-views {
+    margin-bottom: 72px;
+  }
+
+  .mx-views__grid {
+    display: flex;
+    gap: 20px;
+    margin-inline: calc(var(--mx-pad) * -1);
+    padding: 20px var(--mx-pad) 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--mx-pad);
+    overscroll-behavior-x: contain;
+  }
+
+  .mx-view {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .mx-view .mx-view__frame,
+  .mx-view--e .mx-view__frame {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .mx-view__frame::before {
+    top: -12px;
+    bottom: -12px;
+  }
+
+  .mx-view__frame::after {
+    left: -12px;
+    right: -12px;
+  }
+
+  .mx-view__caption {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .mx-view__text {
+    font-size: 15px;
+  }
+
+  .mx-log {
+    margin-bottom: 64px;
+  }
+
+  .mx-log__desk {
+    padding-top: 24px;
+  }
+
+  .mx-titleblock-row__hint {
+    display: none;
+  }
+
+  /* Title block: two cells per row, 1px rules drawn by the grid gap */
+  .mx-titleblock-row {
+    margin: 0;
+  }
+
+  .mx-titleblock,
+  .mx-titleblock tbody {
+    display: grid;
+    gap: 1px;
+    background: var(--mx-ink);
+  }
+
+  .mx-titleblock {
+    border: 2px solid var(--mx-ink);
+  }
+
+  .mx-titleblock tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+  }
+
+  .mx-titleblock td {
+    border: 0;
+    background: var(--mx-paper);
+  }
+
+  .mx-tb__logo,
+  .mx-tb__title,
+  .mx-tb__wide {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .mx-titleblock .mx-tb__logo {
+    width: auto;
+    padding: 16px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-view__frame::before,
+  .mx-view__frame::after {
+    transition: none;
   }
 }

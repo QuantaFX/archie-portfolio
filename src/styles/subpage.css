@@ -41,7 +41,6 @@ body.is-subpage .site-footer {
   background: var(--bg);
   color: var(--ink);
   padding: var(--sp-top) var(--sp-gutter) var(--sp-section);
-  font-variant-numeric: tabular-nums;
   animation: pageFadeIn 0.32s var(--ease) both;
 }
 

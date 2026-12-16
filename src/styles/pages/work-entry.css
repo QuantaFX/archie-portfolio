@@ -1,0 +1,733 @@
+/* =========================================================
+   WORK ENTRY — TECHNICAL REPORT / PROJECT RECORD
+   Swiss archival report sheet on warm-neutral bond paper.
+   Fonts: Inter (400, 500) + IBM Plex Mono (400, 500).
+   Single rule colour: archive oxide red (#9e2f24).
+   ========================================================= */
+
+.subpage.work-entry {
+  --we-paper: #f6f5f2;
+  --we-surface: #eeece6;
+  --we-ink: #161615;
+  --we-ink-secondary: #43423f;
+  --we-ink-muted: #5d5c58;
+  --we-rule: rgba(22, 22, 21, 0.14);
+  --we-rule-strong: rgba(22, 22, 21, 0.82);
+  --we-accent: #9e2f24;
+  --we-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --we-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --we-rail: 280px;
+  --we-gap: 56px;
+  --we-subcol: 72px;
+  --we-subgap: 16px;
+
+  background: var(--we-paper);
+  color: var(--we-ink);
+  font-family: var(--we-sans);
+  padding-top: 72px;
+  padding-bottom: clamp(64px, 7vw, 88px);
+}
+
+/* Override any legacy .entry-detail* sizing if attached */
+.subpage.work-entry > .entry-detail__body,
+.subpage.work-entry > .we-report {
+  width: 100%;
+  max-width: var(--sp-max);
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------
+   RUNNING HEADER (<SubpageNav>)
+   Rests directly above the 2px primary report rule so there
+   are no redundant double hairlines at the top of the sheet.
+   --------------------------------------------------------- */
+.subpage.work-entry .subpage__nav {
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  border-bottom: none;
+}
+
+.subpage.work-entry .subpage__back {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--we-ink-secondary);
+}
+
+.subpage.work-entry .subpage__back:hover {
+  color: var(--we-ink);
+}
+
+.subpage.work-entry .subpage__folio {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--we-ink-muted);
+}
+
+/* ---------------------------------------------------------
+   REPORT SHEET & COVER HEADER
+   --------------------------------------------------------- */
+.we-sheet {
+  border-top: 2px solid var(--we-accent);
+  padding-top: 32px;
+}
+
+.we-grid {
+  display: grid;
+  grid-template-columns: var(--we-rail) minmax(0, 1fr);
+  column-gap: var(--we-gap);
+  align-items: start;
+}
+
+/* Left rail: monumental index number + archival dossier */
+.we-cover__rail {
+  display: flex;
+  flex-direction: column;
+}
+
+.we-index-figure {
+  margin-top: -4px;
+  font-family: var(--we-mono);
+  font-size: clamp(72px, 7.6vw, 108px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--we-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.we-cover__dossier {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--we-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.we-dossier__row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+}
+
+.we-dossier__term {
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--we-ink-muted);
+}
+
+.we-dossier__value {
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--we-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Right column: classification, title, result line */
+.we-cover__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.we-classification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--we-ink-muted);
+}
+
+.we-classification__slug {
+  color: var(--we-ink-secondary);
+}
+
+.we-classification--mobile {
+  display: none;
+}
+
+.we-title {
+  max-width: 22ch;
+  font-family: var(--we-sans);
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--we-ink);
+  text-wrap: balance;
+}
+
+.we-result {
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--we-rule-strong);
+  border-bottom: 1px solid var(--we-rule);
+  display: grid;
+  grid-template-columns: var(--we-subcol) minmax(0, 1fr);
+  column-gap: var(--we-subgap);
+  align-items: baseline;
+}
+
+.we-result__label {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--we-accent);
+}
+
+.we-result__value {
+  font-family: var(--we-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--we-ink);
+  max-width: 56ch;
+}
+
+/* ---------------------------------------------------------
+   REPORT SECTIONS (01 Abstract, 02 Findings, 03 References)
+   --------------------------------------------------------- */
+.we-band {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--we-rule);
+}
+
+.we-rail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.we-rail-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--we-ink);
+}
+
+.we-rail-num {
+  color: var(--we-ink-muted);
+  font-weight: 400;
+}
+
+.we-rail-meta {
+  padding-left: 28px;
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--we-ink-muted);
+}
+
+.we-band__content {
+  min-width: 0;
+}
+
+/* 01 Abstract + Keywords */
+.we-abstract {
+  max-width: 58ch;
+  font-family: var(--we-sans);
+  font-size: clamp(17px, 1.45vw, 19px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--we-ink);
+}
+
+.we-keywords {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--we-rule);
+  display: grid;
+  grid-template-columns: var(--we-subcol) minmax(0, 1fr);
+  column-gap: var(--we-subgap);
+  align-items: baseline;
+}
+
+.we-keywords__label {
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--we-ink-muted);
+}
+
+.we-keywords__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--we-ink-secondary);
+}
+
+.we-keywords__item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Trailing separator avoids orphan slashes at the start of wrapped lines */
+.we-keywords__item:not(:last-child)::after {
+  content: '/';
+  margin-left: 10px;
+  color: rgba(22, 22, 21, 0.28);
+}
+
+/* 02 Findings */
+.we-findings {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.we-finding {
+  display: grid;
+  grid-template-columns: var(--we-subcol) minmax(0, 1fr);
+  column-gap: var(--we-subgap);
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--we-rule);
+}
+
+.we-finding:first-child {
+  padding-top: 0;
+}
+
+.we-finding:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.we-finding__num {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--we-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.we-finding__text {
+  max-width: 60ch;
+  font-family: var(--we-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--we-ink);
+}
+
+.we-finding__lead {
+  font-weight: 500;
+  color: var(--we-ink);
+}
+
+/* 03 References */
+.we-refs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.we-ref {
+  display: grid;
+  grid-template-columns: var(--we-subcol) minmax(0, 1fr);
+  column-gap: var(--we-subgap);
+  align-items: baseline;
+}
+
+.we-ref__num {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--we-accent);
+}
+
+.we-ref__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 2px;
+}
+
+.we-ref__title-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--we-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--we-ink);
+}
+
+.we-ref__label {
+  text-decoration: underline;
+  text-decoration-color: var(--we-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.we-ref__arrow {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--we-ink-muted);
+  transition: transform 160ms var(--ease), color 160ms var(--ease);
+}
+
+.we-ref__url {
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--we-ink-muted);
+  overflow-wrap: anywhere;
+  transition: color 160ms var(--ease);
+}
+
+.we-ref__link:hover .we-ref__label {
+  color: var(--we-accent);
+  text-decoration-color: var(--we-accent);
+}
+
+.we-ref__link:hover .we-ref__arrow {
+  color: var(--we-accent);
+  transform: translate(2px, -2px);
+}
+
+.we-ref__link:hover .we-ref__url {
+  color: var(--we-ink-secondary);
+}
+
+/* ---------------------------------------------------------
+   RECORD DIRECTORY (4-ENTRY ARCHIVAL INDEX)
+   Row titles snap to the exact same internal axis (88px) as
+   Result, Keywords, Findings, and References.
+   --------------------------------------------------------- */
+.we-directory {
+  margin-top: 60px;
+  padding-top: 28px;
+  border-top: 1px solid var(--we-rule-strong);
+}
+
+.we-index-list {
+  list-style: none;
+  border-top: 1px solid var(--we-rule);
+}
+
+.we-index-item {
+  border-bottom: 1px solid var(--we-rule);
+}
+
+.we-index-row {
+  display: grid;
+  grid-template-columns: calc(var(--we-subcol) - 12px) minmax(0, 1fr) auto;
+  column-gap: var(--we-subgap);
+  align-items: baseline;
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 2px;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+a.we-index-row {
+  color: var(--we-ink-secondary);
+}
+
+a.we-index-row:hover {
+  background-color: var(--we-surface);
+  color: var(--we-ink);
+}
+
+a.we-index-row:hover .we-index-row__num {
+  color: var(--we-accent);
+}
+
+.we-index-row.is-current {
+  background-color: var(--we-surface);
+  color: var(--we-ink);
+  box-shadow: inset 2px 0 0 var(--we-accent);
+}
+
+.we-index-row__num {
+  font-family: var(--we-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--we-ink-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 160ms var(--ease);
+}
+
+.we-index-row.is-current .we-index-row__num {
+  color: var(--we-accent);
+}
+
+.we-index-row__title {
+  font-family: var(--we-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: inherit;
+  min-width: 0;
+}
+
+.we-index-row.is-current .we-index-row__title {
+  font-weight: 500;
+}
+
+.we-index-row__year {
+  font-family: var(--we-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--we-ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   TABLET & COMPACT DESKTOP (<= 960px)
+   --------------------------------------------------------- */
+@media (max-width: 960px) {
+  .subpage.work-entry {
+    --we-rail: 212px;
+    --we-gap: 36px;
+    --we-subcol: 64px;
+    --we-subgap: 14px;
+  }
+
+  .we-dossier__row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE REPORT RECOMPOSITION (<= 720px)
+   Replaces the left margin rail with a compact print cover
+   strip + 2-column ledger so title and result sit above fold.
+   --------------------------------------------------------- */
+@media (max-width: 720px) {
+  .subpage.work-entry {
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+
+  .subpage.work-entry .subpage__nav {
+    margin-bottom: 10px;
+  }
+
+  .we-sheet {
+    padding-top: 20px;
+  }
+
+  .we-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  /* Recompose cover so giant numeral + slug pair cleanly across full width,
+     followed by title, result, and a 2-column horizontal dossier ledger */
+  .we-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .we-cover__rail {
+    display: contents;
+  }
+
+  .we-cover__main {
+    display: contents;
+  }
+
+  .we-cover__mobile-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: end;
+    order: 1;
+    width: 100%;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--we-rule);
+  }
+
+  .we-index-figure {
+    margin-top: 0;
+    font-size: 56px;
+    line-height: 0.85;
+  }
+
+  .we-classification--desktop {
+    display: none;
+  }
+
+  .we-classification--mobile {
+    display: flex;
+    margin-bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .we-title {
+    order: 2;
+    font-size: clamp(28px, 7.6vw, 36px);
+    max-width: none;
+  }
+
+  .we-result {
+    order: 3;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 0;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .we-result__label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .we-result__value {
+    font-size: 15px;
+  }
+
+  .we-cover__dossier {
+    order: 4;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-top: none;
+    border-bottom: 1px solid var(--we-rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+
+  .we-dossier__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  /* If a record has an odd number of dossier rows (e.g. includes Location),
+     let the final row span both columns cleanly without an empty half-cell. */
+  .we-dossier__row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Inline ruled section headers on mobile */
+  .we-band {
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+
+  .we-rail-head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .we-rail-meta {
+    padding-left: 0;
+  }
+
+  .we-abstract {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .we-keywords {
+    margin-top: 20px;
+    padding-top: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  .we-finding {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 16px 0;
+  }
+
+  .we-finding__text {
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  .we-ref {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .we-directory {
+    margin-top: 44px;
+    padding-top: 20px;
+  }
+
+  .we-index-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 12px 10px;
+  }
+
+  .we-index-row__year {
+    grid-column: 2;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+/* Desktop keeps .we-cover__mobile-bar transparent in layout via display: contents */
+@media (min-width: 721px) {
+  .we-cover__mobile-bar {
+    display: contents;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .we-ref__label,
+  .we-ref__arrow,
+  .we-ref__url,
+  .we-index-row,
+  .we-index-row__num {
+    transition: none;
+  }
+}

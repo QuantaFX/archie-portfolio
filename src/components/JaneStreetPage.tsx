@@ -19,42 +19,49 @@ const FOCUS_AREAS = [
   'Internal Tools',
 ] as const;
 
-const PLATES = [
+const PROGRAM_FACTS = [
+  { term: 'Program', value: 'SEE Program' },
+  { term: 'Track', value: 'SWE Track' },
+  { term: 'Selection', value: '1 of 20 across APAC' },
+  { term: 'Location', value: 'Hong Kong SAR, 2026' },
+] as const;
+
+const FIGURES = [
   {
     id: '4:78',
-    plate: 'Plate 1',
+    num: '01',
     src: janeStreet3Img,
     alt: 'Victoria Harbour waterfront panorama looking toward Hong Kong Island under a clear blue sky',
     caption: 'Afternoon view across Victoria Harbour',
-    orientation: 'landscape' as const,
+    note: 'Hong Kong Island waterfront',
   },
   {
     id: '4:29',
-    plate: 'Plate 2',
+    num: '02',
     src: janeStreet1Img,
     alt: 'Elevated walkways and high-rise towers in Central, Hong Kong seen from above',
-    caption: 'Elevated walkways and skyline in Central',
-    orientation: 'portrait' as const,
+    caption: 'Central, Hong Kong walkways and skyline',
+    note: 'Elevated walkways seen from above',
   },
   {
     id: '4:79',
-    plate: 'Plate 3',
+    num: '03',
     src: janeStreet4Img,
     alt: 'Curved glass skyscraper facade in Hong Kong photographed at dusk',
     caption: 'Curved glass tower in Hong Kong',
-    orientation: 'portrait' as const,
+    note: 'Photographed at dusk',
   },
   {
     id: '4:30',
-    plate: 'Plate 4',
+    num: '04',
     src: janeStreet2Img,
     alt: 'Jane Street SEE blue shirt, tote bag, red spiral notebook, playing cards, and insulated water bottle',
-    caption: 'SEE shirt, tote, notebook, and water bottle',
-    orientation: 'landscape' as const,
+    caption: 'SEE shirt, tote, notebook, playing cards, and water bottle',
+    note: 'Jane Street SEE program kit',
   },
-];
+] as const;
 
-const LIGHTBOX_ITEMS = PLATES.map(({ src, alt, caption }) => ({
+const LIGHTBOX_ITEMS = FIGURES.map(({ src, alt, caption }) => ({
   src,
   alt,
   caption,
@@ -80,112 +87,206 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, onBack]);
 
-  const renderPlate = (plateIndex: number, stepped = false) => {
-    const plate = PLATES[plateIndex];
-    // Plates 1 and 2 sit in the first screenful; 3 and 4 wait for scroll.
-    const isAboveFold = plateIndex < 2;
-    return (
-      <figure
-        className={`sp-plate${stepped ? ' jane-street__plate--stepped' : ''}`}
-        key={plate.id}
-      >
-        <button
-          type="button"
-          className={`sp-plate__frame sp-plate__frame--${plate.orientation}`}
-          data-node-id={plate.id}
-          aria-label={`View ${plate.plate}: ${plate.caption}`}
-          onClick={() => setActiveIndex(plateIndex)}
-        >
-          <img
-            src={plate.src}
-            alt={plate.alt}
-            loading={isAboveFold ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </button>
-        <figcaption className="sp-caption">
-          <span className="sp-caption__num">{plate.plate}</span>
-          <span className="sp-caption__text">{plate.caption}</span>
-        </figcaption>
-      </figure>
-    );
-  };
+  const heroFig = FIGURES[0];
+  const centralFig = FIGURES[1];
+  const towerFig = FIGURES[2];
+  const kitFig = FIGURES[3];
 
   return (
     <div className="subpage jane-street">
       <SubpageNav onBack={onBack} exhibit="jane-street" />
 
-      <article className="jane-street__spread">
-        <header className="sp-masthead">
-          <p className="sp-context">
-            <span>Program</span>
-            <span className="sp-context__date">Hong Kong SAR, 2026</span>
-          </p>
+      <article className="js-feature">
+        {/* Opening editorial header + full-bleed Victoria Harbour photograph */}
+        <header className="js-opener">
+          <div className="js-opener__bar">
+            <p className="js-dateline">
+              <span className="js-dateline__place">Hong Kong SAR</span>
+              <span className="js-dateline__sep" aria-hidden="true">
+                /
+              </span>
+              <span className="js-dateline__year">2026</span>
+            </p>
+            <p className="js-dateline__rubric">Program Dispatch · SWE Track</p>
+          </div>
 
-          <div className="sp-masthead__row">
-            <div>
-              <h1 className="sp-title">Jane Street SEE Program</h1>
-              <p className="sp-standfirst">
-                SWE Track, one of 20 students selected across APAC
-              </p>
-            </div>
-            <img
-              className="sp-emblem jane-street__imprint"
-              src={janeStreetLogoSvg}
-              alt="Jane Street"
-            />
+          <figure className="js-bleed">
+            <button
+              type="button"
+              className="js-photo js-photo--bleed"
+              data-node-id={heroFig.id}
+              aria-label={`Inspect figure ${heroFig.num}: ${heroFig.caption}`}
+              onClick={() => setActiveIndex(0)}
+            >
+              <img
+                src={heroFig.src}
+                alt={heroFig.alt}
+                loading="eager"
+                decoding="sync"
+              />
+            </button>
+            <figcaption className="js-bleed__caption">
+              <span className="js-fig-num">{heroFig.num}</span>
+              <span className="js-fig-text">{heroFig.caption}</span>
+              <span className="js-fig-hint" aria-hidden="true">
+                Click any photograph to inspect
+              </span>
+            </figcaption>
+          </figure>
+
+          <div className="js-titleblock">
+            <h1 className="js-headline">Jane Street SEE Program</h1>
+            <p className="js-deck">
+              One of 20 students selected across the APAC region for Jane
+              Street’s exploratory program in Hong Kong
+            </p>
           </div>
         </header>
 
+        {/* Feature body + magazine fact panel sidebar */}
         <section
-          className="jane-street__dossier"
+          className="js-editorial"
           aria-label="Program notes and areas of study"
         >
-          <p className="sp-lede">
-            I spent a week in Hong Kong as one of 20 students selected across
-            APAC for Jane Street’s SEE Program on the SWE track. Most days were
-            spent studying functional programming in OCaml and seeing how
-            engineering workflows fit together across quantitative trading,
-            AI/ML, and internal tools. Between sessions, I walked the elevated
-            walkways around Central and took a few photographs across Victoria
-            Harbour.
-          </p>
+          <div className="js-body">
+            <p className="js-prose js-prose--dropcap">
+              Attending Jane Street’s SEE Program in Hong Kong on the SWE track,
+              I studied functional programming in OCaml alongside engineering
+              workflows across quantitative trading, AI/ML, and internal tools.
+            </p>
+            <p className="js-prose">
+              These four photographs record Hong Kong alongside the program —
+              Victoria Harbour in afternoon light, Central’s walkways and
+              skyline, a curved glass tower at dusk, and the SEE program kit.
+            </p>
+            <div className="js-body__folio" aria-hidden="true">
+              <span className="js-body__rule" />
+              <span className="js-body__note">Figures 01–04 · Hong Kong SAR</span>
+            </div>
+          </div>
 
-          <div className="jane-street__index">
-            <h2 className="sp-term jane-street__index-label">Areas of study</h2>
-            <ol className="jane-street__topics">
-              {FOCUS_AREAS.map((area, index) => (
-                <li className="jane-street__topic" key={area}>
-                  <span className="sp-num" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <span className="sp-value">{area}</span>
-                </li>
+          <aside className="js-factbox" aria-labelledby="js-factbox-heading">
+            <div className="js-factbox__head">
+              <h2 id="js-factbox-heading" className="js-factbox__title">
+                Program notes
+              </h2>
+              <img
+                className="js-factbox__mark"
+                src={janeStreetLogoSvg}
+                alt="Jane Street"
+              />
+            </div>
+
+            <dl className="js-facts">
+              {PROGRAM_FACTS.map(({ term, value }) => (
+                <div className="js-facts__row" key={term}>
+                  <dt className="js-facts__term">{term}</dt>
+                  <dd className="js-facts__val">{value}</dd>
+                </div>
               ))}
-            </ol>
+            </dl>
+
+            <div className="js-study">
+              <h3 className="js-study__heading">Areas of study</h3>
+              <ol className="js-study__list">
+                {FOCUS_AREAS.map((area, idx) => (
+                  <li className="js-study__item" key={area}>
+                    <span className="js-study__num" aria-hidden="true">
+                      0{idx + 1}
+                    </span>
+                    <span className="js-study__name">{area}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </aside>
+        </section>
+
+        {/* Spread I: Asymmetric architectural diptych with marginal captions */}
+        <section
+          className="js-spread-section"
+          aria-labelledby="js-spread-city-heading"
+        >
+          <div className="js-spread-folio">
+            <h2 id="js-spread-city-heading" className="js-spread-folio__title">
+              Photographs
+            </h2>
+            <span className="js-spread-folio__meta">Figures 02–04</span>
+          </div>
+
+          <div className="js-diptych">
+            <figure className="js-entry js-entry--lead">
+              <figcaption className="js-margin-caption js-margin-caption--left">
+                <span className="js-fig-num">{centralFig.num}</span>
+                <p className="js-fig-title">{centralFig.caption}</p>
+                <p className="js-fig-sub">{centralFig.note}</p>
+              </figcaption>
+              <button
+                type="button"
+                className="js-photo js-photo--portrait"
+                data-node-id={centralFig.id}
+                aria-label={`Inspect figure ${centralFig.num}: ${centralFig.caption}`}
+                onClick={() => setActiveIndex(1)}
+              >
+                <img
+                  src={centralFig.src}
+                  alt={centralFig.alt}
+                  loading="eager"
+                  decoding="sync"
+                />
+              </button>
+            </figure>
+
+            <figure className="js-entry js-entry--offset">
+              <button
+                type="button"
+                className="js-photo js-photo--portrait"
+                data-node-id={towerFig.id}
+                aria-label={`Inspect figure ${towerFig.num}: ${towerFig.caption}`}
+                onClick={() => setActiveIndex(2)}
+              >
+                <img
+                  src={towerFig.src}
+                  alt={towerFig.alt}
+                  loading="eager"
+                  decoding="sync"
+                />
+              </button>
+              <figcaption className="js-margin-caption js-margin-caption--below">
+                <span className="js-fig-num">{towerFig.num}</span>
+                <p className="js-fig-title">{towerFig.caption}</p>
+                <p className="js-fig-sub">{towerFig.note}</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
+        {/* Spread II: Closing still-life spread */}
         <section
-          className="sp-section"
-          aria-labelledby="jane-street-plates-heading"
+          className="js-closing"
+          aria-label="Jane Street SEE program kit photograph"
         >
-          <div className="sp-section-head">
-            <h2 id="jane-street-plates-heading" className="sp-section-title">
-              Photographs
-            </h2>
-            <span className="sp-section-meta">Plates 1–4</span>
-          </div>
-
-          <div className="jane-street__row jane-street__row--opening">
-            {renderPlate(0)}
-            {renderPlate(1)}
-          </div>
-
-          <div className="jane-street__row jane-street__row--closing">
-            {renderPlate(2)}
-            {renderPlate(3, true)}
-          </div>
+          <figure className="js-closing__spread">
+            <figcaption className="js-closing__margin">
+              <span className="js-fig-num">{kitFig.num}</span>
+              <p className="js-fig-title">{kitFig.caption}</p>
+              <p className="js-fig-sub">{kitFig.note}</p>
+            </figcaption>
+            <button
+              type="button"
+              className="js-photo js-photo--landscape"
+              data-node-id={kitFig.id}
+              aria-label={`Inspect figure ${kitFig.num}: ${kitFig.caption}`}
+              onClick={() => setActiveIndex(3)}
+            >
+              <img
+                src={kitFig.src}
+                alt={kitFig.alt}
+                loading="eager"
+                decoding="sync"
+              />
+            </button>
+          </figure>
         </section>
       </article>
 
@@ -194,6 +295,7 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
         index={activeIndex}
         onClose={() => setActiveIndex(null)}
         onIndexChange={setActiveIndex}
+        label="Figure"
       />
     </div>
   );

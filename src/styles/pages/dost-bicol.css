@@ -1,65 +1,821 @@
 /* =========================================================
-   DOST BICOL RSTW — EXHIBIT BOOTH CONTACT SHEET (#/dost-bicol)
-   Masthead, ledger, plates and captions come from
-   styles/subpage.css. This file holds the lead plate and the
-   contact-sheet rows only.
+   DOST BICOL RSTW — REGIONAL NEWSPAPER / EVENT BULLETIN
+   Route: #/dost-bicol
+   Faces: Archivo Narrow (headlines, folios) + Libre Caslon Text (body, cutlines)
    ========================================================= */
 
-.dost-emblem {
-  width: 136px;
+.subpage.dost-page {
+  --dost-paper: #f3efe6;
+  --dost-paper-inset: #eae4d7;
+  --dost-paper-bright: #faf7f0;
+  --dost-ink: #161513;
+  --dost-ink-2: #3b3832;
+  --dost-ink-muted: #5c574e;
+  --dost-rule: rgba(22, 21, 19, 0.2);
+  --dost-rule-strong: #161513;
+  --dost-accent: #144a82;
+  --dost-max: 1160px;
+  --dost-gutter: clamp(16px, 4.5vw, 56px);
+  --dost-font-head: 'Archivo Narrow', 'Inter', sans-serif;
+  --dost-font-body: 'Libre Caslon Text', Georgia, serif;
+
+  background-color: var(--dost-paper);
+  color: var(--dost-ink);
+  padding: 68px var(--dost-gutter) clamp(64px, 7vw, 88px);
+  font-family: var(--dost-font-body);
 }
 
-.dost-ledger {
-  margin-top: 40px;
+.subpage.dost-page > :where(nav, article) {
+  max-width: var(--dost-max);
+  margin-inline: auto;
 }
 
-.dost-lede {
-  margin-top: 32px;
+/* Running navigation adapted into the top newspaper folio */
+.subpage.dost-page .subpage__nav {
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dost-rule);
 }
 
-/* Lead plate runs the full column */
-.dost-lead {
-  margin-top: 48px;
+.subpage.dost-page .subpage__back {
+  font-family: var(--dost-font-head);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dost-ink-2);
 }
 
-/* Contact sheet rows */
-.dost-sheet__row {
+.subpage.dost-page .subpage__back:hover {
+  color: var(--dost-accent);
+}
+
+.subpage.dost-page .subpage__folio {
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dost-ink-muted);
+}
+
+.subpage.dost-page a:focus-visible,
+.subpage.dost-page button:focus-visible {
+  outline: 2px solid var(--dost-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   MASTHEAD — DATELINE STRIP & BROADSHEET BANNER
+   ========================================================= */
+.dost-masthead {
+  border-top: 3px solid var(--dost-rule-strong);
+  padding-top: 3px;
+}
+
+.dost-dateline {
   display: grid;
-  gap: var(--sp-stack);
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--dost-rule-strong);
+  border-bottom: 1px solid var(--dost-rule-strong);
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dost-ink-2);
+}
+
+.dost-dateline__item--edition {
+  color: var(--dost-accent);
+  font-weight: 700;
+}
+
+.dost-dateline__item--center {
+  text-align: center;
+  color: var(--dost-ink);
+}
+
+.dost-dateline__item--date {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Double bottom rule under the banner via crisp border-bottom + pseudo */
+.dost-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  align-items: center;
+  gap: 24px 32px;
+  padding: 24px 0;
+  border-bottom: 3px solid var(--dost-rule-strong);
+}
+
+.dost-banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: var(--dost-rule-strong);
+}
+
+.dost-banner__main {
+  min-width: 0;
+}
+
+.dost-headline {
+  font-family: var(--dost-font-head);
+  font-size: clamp(36px, 5vw, 66px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  color: var(--dost-ink);
+  text-wrap: balance;
+}
+
+.dost-deck {
+  margin-top: 12px;
+  font-family: var(--dost-font-body);
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--dost-ink-2);
+  text-wrap: balance;
+}
+
+.dost-banner__ear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 28px;
+  border-left: 1px solid var(--dost-rule);
+}
+
+.dost-emblem {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   ABOVE THE FOLD — LEAD PHOTOGRAPH + COLUMNED DISPATCH
+   ========================================================= */
+.dost-front {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.dost-front__lead {
+  min-width: 0;
+  padding-right: 28px;
+  border-right: 1px solid var(--dost-rule);
+}
+
+.dost-front__story {
+  min-width: 0;
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dost-story-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--dost-rule-strong);
+}
+
+.dost-story-head__title {
+  font-family: var(--dost-font-head);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dost-ink);
+}
+
+.dost-story-head__role {
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dost-accent);
+  white-space: nowrap;
+}
+
+/* Classic two-column newspaper prose */
+.dost-columns {
+  margin-top: 20px;
+  column-count: 2;
+  column-gap: 24px;
+  column-rule: 1px solid var(--dost-rule);
+}
+
+.dost-copy {
+  font-family: var(--dost-font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--dost-ink);
+  hyphens: auto;
+}
+
+.dost-copy + .dost-copy {
+  text-indent: 1.25em;
+}
+
+.dost-dropcap {
+  float: left;
+  font-family: var(--dost-font-body);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 0.84;
+  padding: 4px 8px 0 1px;
+  color: var(--dost-ink);
+}
+
+/* Ruled newspaper fact box below the dispatch */
+.dost-record {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--dost-paper-inset);
+  border-top: 2px solid var(--dost-rule-strong);
+  border-bottom: 1px solid var(--dost-rule-strong);
+}
+
+.dost-record__heading {
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dost-ink);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dost-rule);
+}
+
+.dost-record__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dost-record__row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--dost-rule);
+}
+
+.dost-record__row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dost-record__term {
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dost-ink-muted);
+}
+
+.dost-record__value {
+  font-family: var(--dost-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--dost-ink);
+}
+
+/* Front-page directory anchoring the bottom of the right column */
+.dost-index {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.dost-index__label {
+  display: block;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dost-rule-strong);
+  font-family: var(--dost-font-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dost-ink-muted);
+}
+
+.dost-index__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 10px;
+}
+
+.dost-index__btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dost-ink-2);
+  transition: color 160ms var(--ease);
+}
+
+.dost-index__num {
+  font-weight: 700;
+  color: var(--dost-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dost-index__slug {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.dost-index__btn:hover {
+  color: var(--dost-ink);
+}
+
+.dost-index__btn:hover .dost-index__slug {
+  text-decoration-color: var(--dost-ink);
+}
+
+/* =========================================================
+   PHOTOGRAPHS, HALFTONE PROOFING & CUTLINES
+   ========================================================= */
+.dost-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.dost-frame-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-family: var(--dost-font-head);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.dost-frame-bar__num {
+  color: var(--dost-ink);
+  font-weight: 700;
+}
+
+.dost-frame-bar__slug {
+  color: var(--dost-ink-muted);
+}
+
+.dost-frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--dost-rule-strong);
+  border-radius: 0;
+  background: var(--dost-paper-inset);
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 180ms var(--ease);
+}
+
+.dost-frame--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.dost-frame--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.dost-frame__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dost-frame__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.68) contrast(1.06) sepia(0.08);
+  transition: filter 240ms var(--ease);
+}
+
+/* Subtle newsprint halftone dot screen; fades out cleanly on hover/focus or Full Color mode */
+.dost-frame__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgba(22, 21, 19, 0.24) 0.7px,
+    transparent 0.85px
+  );
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+  transition: opacity 240ms var(--ease);
+}
+
+.dost-frame:hover,
+.dost-frame:focus-visible {
+  border-color: var(--dost-accent);
+}
+
+.dost-frame:hover .dost-frame__media img,
+.dost-frame:focus-visible .dost-frame__media img,
+.subpage.dost-page[data-print-mode='color'] .dost-frame__media img {
+  filter: none;
+}
+
+.dost-frame:hover .dost-frame__media::after,
+.dost-frame:focus-visible .dost-frame__media::after,
+.subpage.dost-page[data-print-mode='color'] .dost-frame__media::after {
+  opacity: 0;
+}
+
+.dost-cutline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--dost-rule);
+}
+
+.dost-cutline__num {
+  font-family: var(--dost-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--dost-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dost-cutline__text {
+  font-family: var(--dost-font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--dost-ink-2);
+  transition: color 180ms var(--ease);
+}
+
+.dost-figure:hover .dost-cutline__text {
+  color: var(--dost-ink);
+}
+
+/* =========================================================
+   PRESS CONTACT SHEET — FRAMES 02–05
+   ========================================================= */
+.dost-contact {
+  margin-top: 44px;
+  padding-top: 3px;
+  border-top: 3px solid var(--dost-rule-strong);
+}
+
+.dost-contact__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--dost-rule-strong);
+  border-bottom: 1px solid var(--dost-rule);
+}
+
+.dost-contact__title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.dost-contact__title {
+  font-family: var(--dost-font-head);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dost-ink);
+}
+
+.dost-contact__meta {
+  font-family: var(--dost-font-body);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--dost-ink-muted);
+}
+
+/* Quiet press-proof toggle */
+.dost-print-toggle {
+  display: inline-flex;
+  border: 1px solid var(--dost-rule-strong);
+  background: var(--dost-paper-inset);
+}
+
+.dost-print-toggle__btn {
+  min-height: 32px;
+  padding: 0 12px;
+  font-family: var(--dost-font-head);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dost-ink-2);
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.dost-print-toggle__btn + .dost-print-toggle__btn {
+  border-left: 1px solid var(--dost-rule-strong);
+}
+
+.dost-print-toggle__btn:hover:not(.is-active) {
+  background: var(--dost-paper-bright);
+  color: var(--dost-ink);
+}
+
+.dost-print-toggle__btn.is-active {
+  background: var(--dost-ink);
+  color: var(--dost-paper-bright);
+}
+
+/* Contact sheet strips separated by broadsheet rules */
+.dost-strip {
+  display: grid;
   align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--dost-rule);
 }
 
-.dost-sheet__row + .dost-sheet__row {
-  margin-top: 40px;
+.dost-strip:last-child {
+  border-bottom: 2px solid var(--dost-rule-strong);
+  padding-bottom: 24px;
 }
 
-/* 16:9 split gives a 4:3 landscape and a 3:4 portrait the same height */
-.dost-sheet__row--paired {
-  grid-template-columns: 16fr 9fr;
+/* Exact 16:9 image-width split (accounting for 48px interior cell padding)
+   so 4:3 landscape and 3:4 portrait align to identical height */
+.dost-strip--paired {
+  grid-template-columns:
+    minmax(0, calc((100% - 48px) * 16 / 25 + 24px))
+    minmax(0, calc((100% - 48px) * 9 / 25 + 24px));
 }
 
-.dost-sheet__row--even {
+.dost-strip--even {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (max-width: 720px) {
-  .dost-sheet__row--paired,
-  .dost-sheet__row--even {
+.dost-strip__cell {
+  min-width: 0;
+}
+
+.dost-strip__cell:first-child {
+  padding-right: 24px;
+  border-right: 1px solid var(--dost-rule);
+}
+
+.dost-strip__cell:last-child {
+  padding-left: 24px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET & TABLOID MOBILE (375px–960px)
+   ========================================================= */
+@media (max-width: 960px) {
+  .dost-front {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
 
-  .dost-sheet__row + .dost-sheet__row {
-    margin-top: 32px;
+  .dost-front__lead {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .dost-front__story {
+    padding-left: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--dost-rule);
+  }
+
+  .dost-index {
+    display: none;
   }
 }
 
-@media (max-width: 600px) {
-  .dost-emblem {
-    width: 96px;
+@media (max-width: 680px) {
+  .subpage.dost-page {
+    padding-top: 60px;
   }
 
-  .dost-lead {
+  .dost-dateline {
+    grid-template-columns: auto 1fr;
+    font-size: 12px;
+  }
+
+  .dost-dateline__item--center {
+    display: none;
+  }
+
+  /* Compact tabloid masthead: headline alongside smaller emblem ear */
+  .dost-banner {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    align-items: start;
+    gap: 16px;
+    padding: 16px 0 20px;
+  }
+
+  .dost-headline {
+    font-size: clamp(30px, 8.2vw, 42px);
+    line-height: 0.98;
+  }
+
+  .dost-deck {
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+
+  .dost-banner__ear {
+    padding-left: 12px;
+  }
+
+  .dost-emblem {
+    width: 78px;
+  }
+
+  /* Edge-to-edge tabloid lead photograph */
+  .dost-front {
+    margin-top: 20px;
+    gap: 24px;
+  }
+
+  .dost-figure--lead .dost-frame {
+    width: calc(100% + var(--dost-gutter) * 2);
+    margin-inline: calc(var(--dost-gutter) * -1);
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Single readable prose column on small screens */
+  .dost-columns {
+    column-count: 1;
+    margin-top: 16px;
+  }
+
+  .dost-copy {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .dost-record {
+    margin-top: 20px;
+    padding: 14px 16px;
+  }
+
+  .dost-record__row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .dost-contact {
     margin-top: 40px;
+  }
+
+  .dost-contact__header {
+    padding: 12px 0;
+  }
+
+  .dost-contact__title {
+    font-size: 20px;
+  }
+
+  /* Rethought mobile contact sheet:
+     Frame 02 runs wide; Frame 03 portrait sits inset beside its cutline;
+     Frames 04 & 05 stay side-by-side as a 2-up contact strip */
+  .dost-strip--paired {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 0;
+  }
+
+  .dost-strip--paired .dost-strip__cell:first-child {
+    padding-right: 0;
+    padding-bottom: 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--dost-rule);
+  }
+
+  .dost-strip--paired .dost-strip__cell:last-child {
+    padding-left: 0;
+    padding-top: 20px;
+  }
+
+  /* Portrait inset layout so the 3:4 photo never stretches too tall on mobile */
+  .dost-figure--portrait-inset {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+
+  .dost-figure--portrait-inset .dost-frame-bar {
+    grid-column: 1 / -1;
+  }
+
+  .dost-figure--portrait-inset .dost-frame {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .dost-figure--portrait-inset .dost-cutline {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+    padding-top: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  /* Keep Frames 04 & 05 as a crisp 2-up contact strip on mobile */
+  .dost-strip--even {
+    padding: 20px 0 24px;
+  }
+
+  .dost-strip--even .dost-strip__cell:first-child {
+    padding-right: 12px;
+  }
+
+  .dost-strip--even .dost-strip__cell:last-child {
+    padding-left: 12px;
+  }
+
+  .dost-strip--even .dost-frame-bar {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .dost-strip--even .dost-cutline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .dost-strip--even .dost-cutline__text {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dost-frame,
+  .dost-frame__media img,
+  .dost-frame__media::after,
+  .dost-cutline__text,
+  .dost-print-toggle__btn,
+  .dost-index__btn,
+  .dost-index__slug {
+    transition: none;
   }
 }

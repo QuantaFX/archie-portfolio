@@ -1,94 +1,547 @@
 /* =========================================================
-   SCIENCE WITHOUT BORDERS — PLATE & WALL LABEL
+   SCIENCE WITHOUT BORDERS — A SINGLE GALLERY ROOM
    (#/science-without-borders)
-   Context line, title, specs, plates and captions come from
-   styles/subpage.css. This file holds the plate + wall-label
-   spread and the labelled bands below it.
+   One painted wall, one framed drawing, one wall label.
+   The wall ends at a skirting board and the page returns
+   to paper for the studio file, then the shared footer.
+   Type: EB Garamond throughout; the shared nav keeps Inter.
    ========================================================= */
 
-/* Finished artwork beside its wall label */
-.swb-exhibition {
+.subpage.swb-page {
+  --swb-wall: #2d3b38; /* deep sea-green slate, flat emulsion */
+  --swb-wall-shade: #243130;
+  --swb-wall-ink: #e3e8e3;
+  --swb-wall-muted: #b2beb9;
+  --swb-frame: #191816;
+  --swb-mat: #eeeae1;
+  --swb-card: #f3f0e8;
+  --swb-card-ink: #22211e;
+  --swb-card-soft: #4a4842;
+  --swb-sheet: #fbfaf6;
+  --swb-serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+
+  padding: 0;
+  background: var(--bg);
+  font-family: var(--swb-serif);
+}
+
+.swb-page cite {
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------
+   THE WALL
+   --------------------------------------------------------- */
+.swb-wall {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 1040px);
+  padding: var(--sp-top) var(--sp-gutter) 0;
+  background-color: var(--swb-wall);
+  color: var(--swb-wall-ink);
+}
+
+/* Track light: one warm pool falling on the work from above */
+.swb-wall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 46% 62% at 50% 34%,
+    rgba(255, 244, 214, 0.1) 0%,
+    rgba(255, 244, 214, 0.04) 55%,
+    rgba(255, 244, 214, 0) 100%
+  );
+  pointer-events: none;
+  animation: swbLightsUp 1.6s var(--ease) 0.2s both;
+}
+
+/* Skirting board where the wall meets the floor */
+.swb-wall::after {
+  content: '';
+  display: block;
+  height: 18px;
+  margin-inline: calc(var(--sp-gutter) * -1);
+  background: var(--swb-wall-shade);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Shared running header, re-inked for a dark wall */
+.swb-wall .subpage__nav {
+  width: 100%;
+  max-width: var(--sp-max);
+  margin: 0 auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  border-bottom-color: rgba(227, 232, 227, 0.16);
+}
+
+.swb-wall .subpage__back {
+  color: var(--swb-wall-ink);
+}
+
+.swb-wall .subpage__back:hover {
+  color: #ffffff;
+}
+
+.swb-wall .subpage__folio {
+  color: var(--swb-wall-muted);
+}
+
+.swb-wall a:focus-visible,
+.swb-wall button:focus-visible {
+  outline-color: var(--swb-wall-ink);
+}
+
+/* The room: the work hangs on the centre line, its label to the right */
+.swb-room {
+  flex: 1 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-  gap: 48px;
-  align-items: end;
+  --swb-hang-w: min(
+    100%,
+    clamp(320px, calc((min(100svh, 1040px) - 330px) * 1.18), 720px)
+  );
+  grid-template-columns: minmax(0, 1fr) var(--swb-hang-w) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 3.5vw, 56px);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-block: clamp(56px, 9vh, 120px) clamp(88px, 14vh, 180px);
 }
 
-.swb-plate__frame--hero {
-  aspect-ratio: 1500 / 1106;
+.swb-hang {
+  grid-column: 2;
+  width: 100%;
 }
 
+.swb-frame {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  background: var(--swb-frame);
+  border: 0;
+  border-radius: 0;
+  cursor: zoom-in;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 26px 38px -22px rgba(0, 0, 0, 0.75);
+}
+
+.swb-frame:focus-visible {
+  outline-offset: 8px;
+}
+
+.swb-frame__mat {
+  display: block;
+  padding: clamp(18px, 3vw, 42px);
+  background: var(--swb-mat);
+  /* the inside edge of the frame casts a hairline onto the mat */
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
+}
+
+.swb-frame__mat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* bevelled window cut into the mat */
+  box-shadow:
+    0 0 0 1px #d6d1c4,
+    0 0 0 3px #faf8f2;
+  animation: swbWorkLit 1.6s var(--ease) 0.2s both;
+}
+
+/* Wall label: a small printed card, pinned at the work's lower edge */
 .swb-label {
-  min-width: 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-strong);
+  grid-column: 3;
+  align-self: end;
+  justify-self: start;
+  width: 100%;
+  max-width: 236px;
+  padding: 18px 18px 16px;
+  background: var(--swb-card);
+  color: var(--swb-card-ink);
+  font-family: var(--swb-serif);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.swb-label__artist {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .swb-label__title {
+  margin-top: 2px;
+  font-family: var(--swb-serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.swb-label__medium {
   margin-top: 4px;
-  margin-bottom: 28px;
-  font-size: clamp(32px, 3.2vw, 44px);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--swb-card-soft);
+}
+
+.swb-label__text {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--swb-card-ink);
+}
+
+.swb-label__credit {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(34, 33, 30, 0.18);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--swb-card-soft);
+}
+
+.swb-label__honor {
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--swb-card-ink);
 }
 
 .swb-label__link {
-  margin-top: 24px;
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--swb-card-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(34, 33, 30, 0.4);
 }
 
-/* Bands: label in the left column, content on the right */
-.swb-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: 16px 48px;
-  align-items: start;
-  margin-top: var(--sp-section);
-  padding-top: 16px;
-  border-top: 1px solid var(--border-strong);
+.swb-label__link:hover {
+  text-decoration-color: currentColor;
 }
 
-.swb-band__body {
-  min-width: 0;
+.swb-wall .swb-label__link:focus-visible {
+  outline-color: var(--swb-card-ink);
+  outline-offset: 2px;
 }
 
-.swb-band cite {
-  font-style: normal;
+/* ---------------------------------------------------------
+   BACK OF HOUSE: THE STUDIO FILE
+   --------------------------------------------------------- */
+.swb-file {
+  padding: clamp(96px, 10vw, 140px) var(--sp-gutter) var(--sp-section);
+}
+
+.swb-file__sheet {
+  position: relative;
+  max-width: var(--sp-max);
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 64px);
+  background: var(--swb-sheet);
+  border: 1px solid var(--border-strong);
   color: var(--ink);
 }
 
-.swb-process {
-  max-width: 600px;
+/* Folder tab: the section heading, standing proud of the sheet */
+.swb-file__tab {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  padding: 7px 22px 5px;
+  background: var(--swb-sheet);
+  border: 1px solid var(--border-strong);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  font-family: var(--swb-serif);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
-.swb-colophon {
+/* cover the sheet's top border under the tab */
+.swb-file__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--swb-sheet);
+}
+
+.swb-file__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-bottom: 14px;
+  border-bottom: 3px double rgba(23, 23, 23, 0.32);
 }
 
-.swb-colophon__mark {
+.swb-file__ref {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+}
+
+.swb-file__meta {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.swb-file__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(36px, 4vw, 52px);
+}
+
+/* The progress print, held by four photo corners */
+.swb-print {
+  margin: 6px 0 0 6px;
+}
+
+.swb-print__mount {
+  position: relative;
   display: block;
-  width: 96px;
+  width: 100%;
+  padding: 10px;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.swb-print__mount img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-@media (max-width: 960px) {
-  .swb-exhibition {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
+.swb-print__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: #2b2a27;
+}
 
-  .swb-band {
-    grid-template-columns: minmax(0, 1fr);
+.swb-print__corner--tl {
+  top: -5px;
+  left: -5px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.swb-print__corner--tr {
+  top: -5px;
+  right: -5px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.swb-print__corner--bl {
+  bottom: -5px;
+  left: -5px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.swb-print__corner--br {
+  bottom: -5px;
+  right: -5px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.swb-print__caption {
+  margin-top: 14px;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.swb-notes {
+  max-width: 46ch;
+}
+
+.swb-notes__heading {
+  font-family: var(--swb-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.swb-notes p {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2a2a2a;
+}
+
+/* book setting: indent, no gap, after the first paragraph */
+.swb-notes p + p {
+  margin-top: 0;
+  text-indent: 1.5em;
+}
+
+.swb-credit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.swb-credit__mark {
+  flex: none;
+  display: block;
+  width: 68px;
+  height: auto;
+}
+
+.swb-credit .swb-credit__text {
+  margin-top: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.swb-credit__term {
+  display: block;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------
+   MOTION: the one moment — the room lights come up
+   --------------------------------------------------------- */
+@keyframes swbLightsUp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .swb-colophon {
-    flex-direction: column;
-    align-items: flex-start;
+@keyframes swbWorkLit {
+  from {
+    filter: brightness(0.6);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swb-wall::before,
+  .swb-frame__mat img {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET: label drops beneath the work, still to the right
+   --------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .swb-room {
+    grid-template-columns: min(100%, 680px);
+    justify-content: center;
+    row-gap: 32px;
   }
 
-  .swb-colophon__mark {
-    width: 80px;
+  .swb-hang {
+    grid-column: 1;
+  }
+
+  /* pinned under the frame's right edge */
+  .swb-label {
+    grid-column: 1;
+    justify-self: end;
+    max-width: 300px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PHONE: a narrow wall. The work fills it; the label is
+   pinned off-centre below; the file becomes a single sheet.
+   --------------------------------------------------------- */
+@media (max-width: 720px) {
+  .swb-wall {
+    min-height: 0;
+  }
+
+  .swb-room {
+    padding-block: 44px 72px;
+    row-gap: 28px;
+  }
+
+  .swb-hang {
+    width: 100%;
+  }
+
+  .swb-frame {
+    padding: 7px;
+  }
+
+  .swb-frame__mat {
+    padding: 14px;
+  }
+
+  .swb-label {
+    width: 84%;
+  }
+
+  .swb-file {
+    padding-top: 84px;
+    padding-inline: 12px;
+  }
+
+  .swb-file__sheet {
+    padding: 24px 20px 28px;
+  }
+
+  .swb-file__head {
+    flex-direction: column;
+  }
+
+  .swb-file__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 28px;
+  }
+
+  .swb-notes p {
+    font-size: 17px;
+  }
+
+  /* photo, then the note, then the credit last */
+  .swb-file__exhibit {
+    display: contents;
+  }
+
+  .swb-notes {
+    order: 1;
+  }
+
+  .swb-credit {
+    order: 2;
+    margin-top: 0;
   }
 }
