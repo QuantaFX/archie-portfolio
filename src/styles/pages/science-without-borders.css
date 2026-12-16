@@ -1,287 +1,63 @@
 /* =========================================================
-   SCIENCE WITHOUT BORDERS — EXHIBITION PLATE & WALL LABEL
+   SCIENCE WITHOUT BORDERS — PLATE & WALL LABEL
+   (#/science-without-borders)
+   Context line, title, specs, plates and captions come from
+   styles/subpage.css. This file holds the plate + wall-label
+   spread and the labelled bands below it.
    ========================================================= */
 
-.swb-page {
-  overflow-x: clip;
-}
-
-.swb-catalogue {
-  max-width: 1184px;
-  margin: 0 auto;
-}
-
-/* Main spread: full finished artwork plate + museum wall label */
+/* Finished artwork beside its wall label */
 .swb-exhibition {
   display: grid;
-  grid-template-columns: minmax(0, 1.95fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
   gap: 48px;
   align-items: end;
 }
 
-/* Plate frame (shared by Plate I and Plate II) */
-.swb-plate {
-  margin: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.swb-plate__trigger {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  background: #141412;
-  border: 1px solid rgba(23, 23, 23, 0.14);
-  border-radius: 2px;
-  overflow: hidden;
-  cursor: zoom-in;
-  transition:
-    border-color 160ms var(--ease),
-    transform 160ms var(--ease);
-}
-
-.swb-plate__trigger--hero {
+.swb-plate__frame--hero {
   aspect-ratio: 1500 / 1106;
 }
 
-.swb-plate__trigger--wip {
-  aspect-ratio: 4 / 3;
-  background: var(--surface-raised);
-}
-
-.swb-plate__trigger:hover {
-  border-color: rgba(23, 23, 23, 0.36);
-}
-
-.swb-plate__trigger:active {
-  transform: scale(0.995);
-}
-
-.swb-plate__trigger:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-
-.swb-plate__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 160ms var(--ease);
-}
-
-.swb-plate__trigger:hover .swb-plate__img {
-  opacity: 0.96;
-}
-
-.swb-plate__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.swb-plate__caption-main {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.swb-plate__num {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.swb-plate__title-inline {
-  font-style: italic;
-}
-
-.swb-plate__inspect {
-  font-size: 12px;
-  color: var(--ink-muted);
-  transition: color 160ms var(--ease);
-}
-
-.swb-plate:has(.swb-plate__trigger:hover) .swb-plate__inspect,
-.swb-plate:has(.swb-plate__trigger:focus-visible) .swb-plate__inspect {
-  color: var(--ink);
-}
-
-/* Museum wall label */
 .swb-label {
   min-width: 0;
-  border-top: 1px solid var(--ink);
-  padding-top: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-.swb-label__artist {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink-secondary);
-  margin-bottom: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
 }
 
 .swb-label__title {
-  font-size: clamp(28px, 3vw, 36px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 24px;
+  margin-top: 4px;
+  margin-bottom: 28px;
+  font-size: clamp(32px, 3.2vw, 44px);
 }
 
-.swb-label__title cite {
-  font-style: italic;
-}
-
-/* Structured catalogue specification rows */
-.swb-specs {
-  border-top: 1px solid var(--border-strong);
-  margin: 0;
-}
-
-.swb-specs__row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  align-items: baseline;
-}
-
-.swb-specs__row:last-child {
-  border-bottom-color: var(--border-strong);
-}
-
-.swb-specs__term {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--ink-muted);
-}
-
-.swb-specs__value {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.swb-label__action {
+.swb-label__link {
   margin-top: 24px;
 }
 
-.swb-ext-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sm);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--ink);
-  transition:
-    background-color 160ms var(--ease),
-    border-color 160ms var(--ease),
-    color 160ms var(--ease),
-    transform 160ms var(--ease);
-}
-
-.swb-ext-link:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.swb-ext-link:active {
-  transform: scale(0.98);
-}
-
-.swb-ext-link__icon {
-  flex-shrink: 0;
-  color: var(--ink-muted);
-  transition:
-    color 160ms var(--ease),
-    transform 160ms var(--ease);
-}
-
-.swb-ext-link:hover .swb-ext-link__icon {
-  color: var(--white);
-  transform: translate(2px, -2px);
-}
-
-/* Editorial catalogue bands below the main spread */
+/* Bands: label in the left column, content on the right */
 .swb-band {
-  margin-top: 72px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border-strong);
   display: grid;
-  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
-  gap: 24px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 16px 48px;
   align-items: start;
-}
-
-.swb-band--quiet {
-  margin-top: 64px;
-  border-top-color: var(--border);
-}
-
-.swb-band__heading {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink-muted);
+  margin-top: var(--sp-section);
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
 }
 
 .swb-band__body {
   min-width: 0;
 }
 
-/* First-person artist's note */
-.swb-note {
-  max-width: 58ch;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.swb-note p {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
-.swb-note cite {
-  font-style: italic;
+.swb-band cite {
+  font-style: normal;
   color: var(--ink);
 }
 
-/* Secondary studio process plate (intentionally smaller than Plate I) */
 .swb-process {
-  max-width: 560px;
+  max-width: 600px;
 }
 
-/* Institutional credit / colophon */
 .swb-colophon {
   display: flex;
   flex-wrap: wrap;
@@ -291,87 +67,28 @@
 
 .swb-colophon__mark {
   display: block;
-  width: 104px;
+  width: 96px;
   height: auto;
-  flex-shrink: 0;
 }
 
-.swb-colophon__text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.swb-colophon__org {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.swb-colophon__sub {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-}
-
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .swb-exhibition {
-    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
-    gap: 32px;
-  }
-}
-
-@media (max-width: 840px) {
+@media (max-width: 960px) {
   .swb-exhibition {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
   .swb-band {
-    margin-top: 56px;
-    padding-top: 24px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .swb-band--quiet {
-    margin-top: 48px;
   }
 }
 
-@media (max-width: 480px) {
-  .swb-specs__row {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 8px;
-  }
-
+@media (max-width: 600px) {
   .swb-colophon {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    align-items: flex-start;
   }
 
   .swb-colophon__mark {
-    width: 96px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .swb-plate__trigger,
-  .swb-plate__img,
-  .swb-plate__inspect,
-  .swb-ext-link,
-  .swb-ext-link__icon {
-    transition: none;
-  }
-
-  .swb-plate__trigger:active,
-  .swb-ext-link:active,
-  .swb-ext-link:hover .swb-ext-link__icon {
-    transform: none;
+    width: 80px;
   }
 }

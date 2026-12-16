@@ -1,6 +1,7 @@
 import '../styles/pages/jane-street.css';
 import { useEffect, useState } from 'react';
 import { Lightbox } from './Lightbox';
+import { SubpageNav } from './SubpageNav';
 import janeStreetLogoSvg from '../assets/jane-street-logo.svg';
 import janeStreet1Img from '../assets/jane-street-1.png';
 import janeStreet2Img from '../assets/jane-street-2.png';
@@ -79,36 +80,68 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, onBack]);
 
+  const renderPlate = (plateIndex: number, stepped = false) => {
+    const plate = PLATES[plateIndex];
+    // Plates 1 and 2 sit in the first screenful; 3 and 4 wait for scroll.
+    const isAboveFold = plateIndex < 2;
+    return (
+      <figure
+        className={`sp-plate${stepped ? ' jane-street__plate--stepped' : ''}`}
+        key={plate.id}
+      >
+        <button
+          type="button"
+          className={`sp-plate__frame sp-plate__frame--${plate.orientation}`}
+          data-node-id={plate.id}
+          aria-label={`View ${plate.plate}: ${plate.caption}`}
+          onClick={() => setActiveIndex(plateIndex)}
+        >
+          <img
+            src={plate.src}
+            alt={plate.alt}
+            loading={isAboveFold ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </button>
+        <figcaption className="sp-caption">
+          <span className="sp-caption__num">{plate.plate}</span>
+          <span className="sp-caption__text">{plate.caption}</span>
+        </figcaption>
+      </figure>
+    );
+  };
+
   return (
     <div className="subpage jane-street">
-      <nav className="subpage__nav">
-        <button type="button" className="subpage__back" onClick={onBack}>
-          ← Back to Journal
-        </button>
-      </nav>
+      <SubpageNav onBack={onBack} exhibit="jane-street" />
 
       <article className="jane-street__spread">
-        <header className="jane-street__header">
-          <div className="jane-street__colophon">
+        <header className="sp-masthead">
+          <p className="sp-context">
+            <span>Program</span>
+            <span className="sp-context__date">Hong Kong SAR, 2026</span>
+          </p>
+
+          <div className="sp-masthead__row">
+            <div>
+              <h1 className="sp-title">Jane Street SEE Program</h1>
+              <p className="sp-standfirst">
+                SWE Track, one of 20 students selected across APAC
+              </p>
+            </div>
             <img
-              className="jane-street__imprint"
+              className="sp-emblem jane-street__imprint"
               src={janeStreetLogoSvg}
               alt="Jane Street"
             />
-            <p className="jane-street__dateline">Hong Kong SAR, 2026</p>
           </div>
-
-          <h1 className="jane-street__title">Jane Street SEE Program</h1>
-          <p className="jane-street__subtitle">
-            SWE Track — 1 of 20 students across APAC
-          </p>
         </header>
 
         <section
           className="jane-street__dossier"
           aria-label="Program notes and areas of study"
         >
-          <p className="jane-street__essay">
+          <p className="sp-lede">
             I spent a week in Hong Kong as one of 20 students selected across
             APAC for Jane Street’s SEE Program on the SWE track. Most days were
             spent studying functional programming in OCaml and seeing how
@@ -119,14 +152,14 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
           </p>
 
           <div className="jane-street__index">
-            <h2 className="jane-street__index-label">Areas of study</h2>
+            <h2 className="sp-term jane-street__index-label">Areas of study</h2>
             <ol className="jane-street__topics">
               {FOCUS_AREAS.map((area, index) => (
                 <li className="jane-street__topic" key={area}>
-                  <span className="jane-street__topic-num" aria-hidden="true">
+                  <span className="sp-num" aria-hidden="true">
                     {index + 1}
                   </span>
-                  <span className="jane-street__topic-name">{area}</span>
+                  <span className="sp-value">{area}</span>
                 </li>
               ))}
             </ol>
@@ -134,88 +167,24 @@ export function JaneStreetPage({ onBack }: JaneStreetPageProps) {
         </section>
 
         <section
-          className="jane-street__plates"
-          aria-label="Photographs from Hong Kong"
+          className="sp-section"
+          aria-labelledby="jane-street-plates-heading"
         >
-          <div className="jane-street__plates-head">
-            <h2 className="jane-street__plates-title">Photographs</h2>
-            <span className="jane-street__plates-count">4 plates</span>
+          <div className="sp-section-head">
+            <h2 id="jane-street-plates-heading" className="sp-section-title">
+              Photographs
+            </h2>
+            <span className="sp-section-meta">Plates 1–4</span>
           </div>
 
           <div className="jane-street__row jane-street__row--opening">
-            {[PLATES[0], PLATES[1]].map((plate, offset) => {
-              const plateIndex = offset;
-              return (
-                <figure className="jane-street__plate" key={plate.id}>
-                  <button
-                    type="button"
-                    className="jane-street__plate-trigger"
-                    data-node-id={plate.id}
-                    aria-label={`View ${plate.plate}: ${plate.caption}`}
-                    onClick={() => setActiveIndex(plateIndex)}
-                  >
-                    <span
-                      className={`jane-street__frame jane-street__frame--${plate.orientation}`}
-                    >
-                      <img
-                        src={plate.src}
-                        alt={plate.alt}
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </span>
-                  </button>
-                  <figcaption className="jane-street__caption">
-                    <span className="jane-street__plate-num">{plate.plate}</span>
-                    <span className="jane-street__plate-text">
-                      {plate.caption}
-                    </span>
-                  </figcaption>
-                </figure>
-              );
-            })}
+            {renderPlate(0)}
+            {renderPlate(1)}
           </div>
 
           <div className="jane-street__row jane-street__row--closing">
-            {[PLATES[2], PLATES[3]].map((plate, offset) => {
-              const plateIndex = offset + 2;
-              const isStepped = offset === 1;
-              return (
-                <figure
-                  className={
-                    isStepped
-                      ? 'jane-street__plate jane-street__plate--stepped'
-                      : 'jane-street__plate'
-                  }
-                  key={plate.id}
-                >
-                  <button
-                    type="button"
-                    className="jane-street__plate-trigger"
-                    data-node-id={plate.id}
-                    aria-label={`View ${plate.plate}: ${plate.caption}`}
-                    onClick={() => setActiveIndex(plateIndex)}
-                  >
-                    <span
-                      className={`jane-street__frame jane-street__frame--${plate.orientation}`}
-                    >
-                      <img
-                        src={plate.src}
-                        alt={plate.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                  </button>
-                  <figcaption className="jane-street__caption">
-                    <span className="jane-street__plate-num">{plate.plate}</span>
-                    <span className="jane-street__plate-text">
-                      {plate.caption}
-                    </span>
-                  </figcaption>
-                </figure>
-              );
-            })}
+            {renderPlate(2)}
+            {renderPlate(3, true)}
           </div>
         </section>
       </article>

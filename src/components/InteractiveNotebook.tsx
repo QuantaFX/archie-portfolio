@@ -510,6 +510,7 @@ export function InteractiveNotebook() {
         index={zoomPage !== null ? zoomPage - 1 : null}
         onClose={() => setZoomPage(null)}
         onIndexChange={(idx) => setZoomPage(idx + 1)}
+        label="Page"
       />
     </div>
   );

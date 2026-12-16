@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import '../styles/pages/dost-bicol.css';
 import { Lightbox } from './Lightbox';
+import { SubpageNav } from './SubpageNav';
 import dostLogoImg from '../assets/dost-logo.png';
 import dost1Img from '../assets/dost-1.png';
 import dost2Img from '../assets/dost-2.png';
@@ -97,32 +98,35 @@ export function DostBicolPage({ onBack }: DostBicolPageProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, onBack]);
 
-  const leadPhoto = PHOTOS[0];
-
-  const renderPlate = (idx: number) => {
+  const renderPlate = (idx: number, isLead = false) => {
     const photo = PHOTOS[idx];
-    const plateNumber = String(idx + 1).padStart(2, '0');
+    const plateLabel = `Plate ${idx + 1}`;
 
     return (
-      <figure key={photo.id} className="dost-plate">
+      <figure
+        key={photo.id}
+        className={`sp-plate${isLead ? ' dost-plate--lead' : ''}`}
+      >
         <button
           type="button"
-          className={`dost-plate__frame dost-plate__frame--${photo.orientation}`}
+          className={`sp-plate__frame sp-plate__frame--${photo.orientation}`}
           data-node-id={photo.id}
           onClick={() => setActiveIndex(idx)}
-          aria-label={`Open Plate ${plateNumber}: ${photo.caption}`}
+          aria-label={`Open ${plateLabel}: ${photo.caption}`}
         >
           <img
             src={photo.src}
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
-            loading="lazy"
+            loading={isLead ? 'eager' : 'lazy'}
+            fetchPriority={isLead ? 'high' : undefined}
+            decoding="async"
           />
         </button>
-        <figcaption className="dost-plate__caption">
-          <span className="dost-plate__num">Plate {plateNumber}</span>
-          <span className="dost-plate__text">{photo.caption}</span>
+        <figcaption className="sp-caption">
+          <span className="sp-caption__num">{plateLabel}</span>
+          <span className="sp-caption__text">{photo.caption}</span>
         </figcaption>
       </figure>
     );
@@ -130,51 +134,48 @@ export function DostBicolPage({ onBack }: DostBicolPageProps) {
 
   return (
     <div className="subpage dost-page">
-      <nav className="subpage__nav">
-        <button type="button" className="subpage__back" onClick={onBack}>
-          ← Back to Journal
-        </button>
-      </nav>
+      <SubpageNav onBack={onBack} exhibit="dost-bicol" />
 
       <article className="dost-report">
-        <header className="dost-masthead">
-          <div className="dost-masthead__top">
-            <div className="dost-masthead__heading">
-              <p className="dost-eyebrow">Exhibit booth report</p>
-              <h1 className="dost-title">
-                DOST Bicol Regional Science, Technology, and Innovation Week
-              </h1>
-            </div>
-            <div className="dost-emblem">
-              <img
-                src={dostLogoImg}
-                alt="2024 Bicol RSTW emblem"
-                width={764}
-                height={532}
-              />
-            </div>
+        <header className="sp-masthead">
+          <p className="sp-context">
+            <span>Exhibition</span>
+            <span className="sp-context__date">Bicol Region, 2024</span>
+          </p>
+
+          <div className="sp-masthead__row">
+            <h1 className="sp-title">
+              DOST Bicol Regional Science, Technology, and Innovation Week
+            </h1>
+            <img
+              className="sp-emblem dost-emblem"
+              src={dostLogoImg}
+              alt="2024 Bicol RSTW emblem"
+              width={764}
+              height={532}
+            />
           </div>
 
-          <dl className="dost-specs" aria-label="Exhibition details">
-            <div className="dost-specs__item">
-              <dt>Event</dt>
-              <dd>DOST Bicol RSTW</dd>
+          <dl
+            className="sp-ledger dost-ledger"
+            style={{ '--sp-ledger-cols': 3 } as CSSProperties}
+            aria-label="Exhibition details"
+          >
+            <div className="sp-ledger__item">
+              <dt className="sp-term">Event</dt>
+              <dd className="sp-value">DOST Bicol RSTW</dd>
             </div>
-            <div className="dost-specs__item">
-              <dt>Role</dt>
-              <dd>Robotics Exhibitor</dd>
+            <div className="sp-ledger__item">
+              <dt className="sp-term">Role</dt>
+              <dd className="sp-value">Robotics Exhibitor</dd>
             </div>
-            <div className="dost-specs__item">
-              <dt>Focus</dt>
-              <dd>Hardware demo, STEM outreach</dd>
-            </div>
-            <div className="dost-specs__item">
-              <dt>Place and year</dt>
-              <dd>Bicol Region, 2024</dd>
+            <div className="sp-ledger__item">
+              <dt className="sp-term">Focus</dt>
+              <dd className="sp-value">Hardware demo, STEM outreach</dd>
             </div>
           </dl>
 
-          <p className="dost-statement">
+          <p className="sp-lede dost-lede">
             I was invited as a Robotics Exhibitor for the DOST Bicol Regional
             Science, Technology, and Innovation Week. At our booth we ran live
             demonstrations of our competition robots, walking students,
@@ -184,37 +185,15 @@ export function DostBicolPage({ onBack }: DostBicolPageProps) {
         </header>
 
         <section className="dost-lead" aria-label="Lead exhibition photograph">
-          <figure className="dost-plate dost-plate--lead">
-            <button
-              type="button"
-              className="dost-plate__frame dost-plate__frame--landscape"
-              data-node-id={leadPhoto.id}
-              onClick={() => setActiveIndex(0)}
-              aria-label={`Open Plate 01: ${leadPhoto.caption}`}
-            >
-              <img
-                src={leadPhoto.src}
-                alt={leadPhoto.alt}
-                width={leadPhoto.width}
-                height={leadPhoto.height}
-                loading="eager"
-                fetchPriority="high"
-              />
-            </button>
-            <figcaption className="dost-plate__caption dost-plate__caption--lead">
-              <span className="dost-plate__num">Plate 01</span>
-              <span className="dost-plate__text">{leadPhoto.caption}</span>
-              <span className="dost-plate__index" aria-hidden="true">
-                01 / 05
-              </span>
-            </figcaption>
-          </figure>
+          {renderPlate(0, true)}
         </section>
 
-        <section className="dost-sheet" aria-label="Exhibition contact sheet">
-          <div className="dost-sheet__bar">
-            <h2 className="dost-sheet__heading">Contact sheet</h2>
-            <span className="dost-sheet__count">Plates 02–05</span>
+        <section className="sp-section" aria-labelledby="dost-sheet-heading">
+          <div className="sp-section-head">
+            <h2 id="dost-sheet-heading" className="sp-section-title">
+              Contact sheet
+            </h2>
+            <span className="sp-section-meta">Plates 2–5</span>
           </div>
 
           <div className="dost-sheet__row dost-sheet__row--paired">

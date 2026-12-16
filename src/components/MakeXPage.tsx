@@ -8,14 +8,16 @@ import makex4Img from '../assets/makex-4.png';
 import makex5Img from '../assets/makex-5.png';
 import { InteractiveNotebook } from './InteractiveNotebook';
 import { Lightbox } from './Lightbox';
+import { SubpageNav } from './SubpageNav';
 
 interface MakeXPageProps {
   onBack: () => void;
 }
 
 const SPECS = [
+  { key: 'Challenge', value: 'MakeX Challenge: Energy Innovator' },
   { key: 'Team', value: 'Team D’Artagnan (4 members, PSHS-BRC)' },
-  { key: 'Team ID', value: 'X23500001', mono: true },
+  { key: 'Team ID', value: 'X23500001' },
   { key: 'Season', value: '2023' },
   { key: 'Placement', value: 'Philippine National Champion' },
   { key: 'Finals', value: 'World Finals, China' },
@@ -85,53 +87,43 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
 
   return (
     <div className="subpage makex-page">
-      <nav className="subpage__nav">
-        <button type="button" className="subpage__back" onClick={onBack}>
-          ← Back to Journal
-        </button>
-      </nav>
+      <SubpageNav onBack={onBack} exhibit="makex" />
 
       <main className="makex-dossier">
-        <header className="makex-header">
-          <div className="makex-catalogue">
-            <span className="makex-catalogue__program">
-              MakeX Challenge: Energy Innovator
-            </span>
-            <span className="makex-catalogue__meta">
-              <span className="makex-catalogue__id">X23500001</span>
-              <span className="makex-catalogue__year">2023</span>
-            </span>
-          </div>
+        <header className="sp-masthead">
+          <p className="sp-context">
+            <span>Competition</span>
+            <span className="sp-context__date">China, 2023</span>
+          </p>
 
-          <div className="makex-masthead">
-            <div className="makex-lead">
-              <img
-                className="makex-emblem"
-                src={makexLogoImg}
-                alt="MakeX Challenge Energy Innovator emblem"
-              />
-              <h1 className="makex-title">MakeX World Robotics Competition</h1>
-              <p className="makex-result">
-                Philippine National Champion → World Finals, China
-              </p>
-              <p className="makex-summary">
-                I captained our four-person robotics team, Team D’Artagnan
-                (X23500001), to win the Philippine National Championship and
-                represent the Philippines at the World Finals in China. I wrote
-                the C++ and Embedded C control firmware for closed-loop PID
-                navigation, sensor fusion, and autonomous match routines.
+          <div className="sp-masthead__row">
+            <div>
+              <h1 className="sp-title">MakeX World Robotics Competition</h1>
+              <p className="sp-standfirst">
+                Philippine National Champion, then the World Finals in China
               </p>
             </div>
+            <img
+              className="sp-emblem makex-emblem"
+              src={makexLogoImg}
+              alt="MakeX Challenge Energy Innovator emblem"
+            />
+          </div>
 
-            <dl className="makex-specs" aria-label="Technical specifications">
+          <div className="makex-brief">
+            <p className="sp-lede">
+              I captained our four-person robotics team, Team D’Artagnan
+              (X23500001), to win the Philippine National Championship and
+              represent the Philippines at the World Finals in China. I wrote
+              the C++ and Embedded C control firmware for closed-loop PID
+              navigation, sensor fusion, and autonomous match routines.
+            </p>
+
+            <dl className="sp-specs" aria-label="Technical specifications">
               {SPECS.map((spec) => (
-                <div className="makex-spec-row" key={spec.key}>
-                  <dt className="makex-spec-key">{spec.key}</dt>
-                  <dd
-                    className={`makex-spec-val${spec.mono ? ' makex-mono' : ''}`}
-                  >
-                    {spec.value}
-                  </dd>
+                <div className="sp-specs__row" key={spec.key}>
+                  <dt className="sp-term">{spec.key}</dt>
+                  <dd className="sp-value">{spec.value}</dd>
                 </div>
               ))}
             </dl>
@@ -139,50 +131,52 @@ export function MakeXPage({ onBack }: MakeXPageProps) {
         </header>
 
         <section
-          className="makex-notebook-section"
+          className="sp-section"
           aria-labelledby="makex-notebook-heading"
         >
-          <div className="makex-section-head">
-            <h2 id="makex-notebook-heading" className="makex-section-title">
+          <div className="sp-section-head">
+            <h2 id="makex-notebook-heading" className="sp-section-title">
               Engineering notebook
             </h2>
-            <p className="makex-section-meta">24 pages, Team D’Artagnan</p>
+            <p className="sp-section-meta">24 pages, Team D’Artagnan</p>
           </div>
 
           <InteractiveNotebook />
         </section>
 
-        <section
-          className="makex-figures"
-          aria-labelledby="makex-figures-heading"
-        >
-          <div className="makex-section-head">
-            <h2 id="makex-figures-heading" className="makex-section-title">
-              Field documentation
+        <section className="sp-section" aria-labelledby="makex-figures-heading">
+          <div className="sp-section-head">
+            <h2 id="makex-figures-heading" className="sp-section-title">
+              Field photographs
             </h2>
-            <p className="makex-section-meta">Figures 01–05</p>
+            <p className="sp-section-meta">Plates 1–5</p>
           </div>
 
           <div className="makex-plate-grid">
             {PHOTOS.map((photo, idx) => {
-              const figNum = `Fig. ${String(idx + 1).padStart(2, '0')}`;
+              const plateLabel = `Plate ${idx + 1}`;
               return (
                 <figure
                   key={photo.id}
-                  className={`makex-plate ${photo.className}`}
+                  className={`sp-plate makex-plate ${photo.className}`}
                   data-node-id={photo.id}
                 >
                   <button
                     type="button"
-                    className="makex-plate__trigger"
+                    className="sp-plate__frame"
                     onClick={() => setActiveIndex(idx)}
-                    aria-label={`Inspect ${figNum}: ${photo.caption}`}
+                    aria-label={`Open ${plateLabel}: ${photo.caption}`}
                   >
-                    <img src={photo.src} alt={photo.alt} />
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </button>
-                  <figcaption className="makex-plate__caption">
-                    <span className="makex-plate__num">{figNum}</span>
-                    <span className="makex-plate__text">{photo.caption}</span>
+                  <figcaption className="sp-caption">
+                    <span className="sp-caption__num">{plateLabel}</span>
+                    <span className="sp-caption__text">{photo.caption}</span>
                   </figcaption>
                 </figure>
               );

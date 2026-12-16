@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import upsolveLogoImg from '../assets/upsolve-logo.png';
 import '../styles/pages/upsolve.css';
+import { SubpageNav } from './SubpageNav';
 
 interface UpsolvePageProps {
   onBack: () => void;
@@ -15,7 +16,6 @@ const LEDGER_ITEMS = [
 
 const PROJECTS = [
   {
-    number: '01',
     name: 'UPsolve Learn',
     kind: 'Interactive study tool, club flagship',
     domain: 'learn.upsolve.study',
@@ -24,7 +24,6 @@ const PROJECTS = [
     repoUrl: 'https://github.com/upsolve-org/learn.upsolve.study',
   },
   {
-    number: '02',
     name: 'Competitive Programming Course',
     kind: 'CP curriculum, algorithms & ICPC prep',
     domain: 'comprog.upsolve.study',
@@ -36,25 +35,21 @@ const PROJECTS = [
 
 const ARENAS = [
   {
-    number: '01',
     track: 'Build & code',
     title: 'Hackathons',
     desc: '24 to 48 hour sprints where we build working prototypes, AI tools, and full-stack apps from scratch.',
   },
   {
-    number: '02',
     track: 'Pitch & break',
     title: 'Pitching Competitions',
     desc: 'Turning technical builds into clear product stories and startup pitches that hold up under Q&A.',
   },
   {
-    number: '03',
     track: 'Build & code',
     title: 'Competitive Programming',
     desc: 'ICPC-style algorithmic problem solving covering data structures, graphs, dynamic programming, and speed.',
   },
   {
-    number: '04',
     track: 'Pitch & break',
     title: 'Capture The Flag (CTF)',
     desc: 'Security challenges across web exploitation, binary pwn, cryptography, and reverse engineering.',
@@ -78,81 +73,74 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
 
   return (
     <div className="subpage upsolve-page">
-      <nav className="subpage__nav">
-        <button type="button" className="subpage__back" onClick={onBack}>
-          ← Back to Journal
-        </button>
-      </nav>
+      <SubpageNav onBack={onBack} exhibit="upsolve" />
 
       <main className="upsolve-sheet">
-        <header className="upsolve-masthead">
-          <div className="upsolve-folio">
-            <span>Organisation report</span>
-            <span>Exhibit 01</span>
+        <header className="sp-masthead">
+          <p className="sp-context">
+            <span>Organisation</span>
+            <span className="sp-context__date">
+              University of the Philippines
+            </span>
+          </p>
+
+          <div className="sp-masthead__row">
+            <div>
+              <h1 className="sp-title">UPsolve</h1>
+              <p className="sp-standfirst">
+                A student organisation I founded for coding, security, and
+                startup competitions
+              </p>
+            </div>
+            <img
+              className="sp-emblem upsolve-emblem"
+              src={upsolveLogoImg}
+              alt="UPsolve emblem"
+            />
           </div>
 
-          <div className="upsolve-masthead__body">
-            <div className="upsolve-masthead__identity">
-              <h1 className="upsolve-title">UPsolve</h1>
-              <p className="upsolve-founding">
-                Founded at the University of the Philippines
-              </p>
-              <p className="upsolve-statement">
-                I started UPsolve so students at the University of the
-                Philippines would have a home for teaming up, shipping projects,
-                and entering contests across coding, security, and startups. Our
-                study tools and competitive programming material stay open on
-                the web for anyone training with us.
-              </p>
-              <div className="upsolve-masthead__actions">
-                <a
-                  className="upsolve-cta"
-                  href="https://www.upsolve.study/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-node-id="4:69"
-                >
-                  <span>Visit upsolve.study</span>
-                  <span className="upsolve-cta__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className="upsolve-masthead__emblem">
-              <img src={upsolveLogoImg} alt="UPsolve emblem" />
-            </div>
-          </div>
-
-          <dl className="upsolve-ledger" aria-label="UPsolve summary">
+          <dl className="sp-ledger upsolve-ledger" aria-label="UPsolve summary">
             {LEDGER_ITEMS.map((item) => (
-              <div key={item.label} className="upsolve-ledger__item">
-                <dt className="upsolve-ledger__label">{item.label}</dt>
-                <dd className="upsolve-ledger__value">{item.value}</dd>
+              <div key={item.label} className="sp-ledger__item">
+                <dt className="sp-term">{item.label}</dt>
+                <dd className="sp-value">{item.value}</dd>
               </div>
             ))}
           </dl>
+
+          <div className="upsolve-intro">
+            <p className="sp-lede">
+              I started UPsolve so students at the University of the
+              Philippines would have a home for teaming up, shipping projects,
+              and entering contests across coding, security, and startups. Our
+              study tools and competitive programming material stay open on the
+              web for anyone training with us.
+            </p>
+            <a
+              className="sp-link"
+              href="https://www.upsolve.study/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-node-id="4:69"
+            >
+              <span>Visit upsolve.study</span>
+              <span className="sp-link__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
         </header>
 
         <section
-          className="upsolve-section"
+          className="sp-section"
           aria-labelledby="upsolve-projects-heading"
         >
-          <div className="upsolve-section__head">
-            <div className="upsolve-section__heading">
-              <span className="upsolve-section__num" aria-hidden="true">
-                01
-              </span>
-              <h2
-                id="upsolve-projects-heading"
-                className="upsolve-section__title"
-              >
-                Built by UPsolve
-              </h2>
-            </div>
-            <span className="upsolve-section__meta">
-              Open infrastructure, {PROJECTS.length} entries
+          <div className="sp-section-head">
+            <h2 id="upsolve-projects-heading" className="sp-section-title">
+              Built by UPsolve
+            </h2>
+            <span className="sp-section-meta">
+              {PROJECTS.length} open projects
             </span>
           </div>
 
@@ -164,10 +152,10 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
           </div>
 
           <ol className="upsolve-index__list">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, i) => (
               <li key={project.name} className="upsolve-index__row">
-                <span className="upsolve-index__num" aria-hidden="true">
-                  {project.number}
+                <span className="sp-num upsolve-index__num" aria-hidden="true">
+                  {i + 1}
                 </span>
                 <div className="upsolve-index__identity">
                   <h3 className="upsolve-index__name">{project.name}</h3>
@@ -176,24 +164,24 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
                 <p className="upsolve-index__desc">{project.desc}</p>
                 <div className="upsolve-index__links">
                   <a
-                    className="upsolve-index__link"
+                    className="sp-link"
                     href={project.primaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <span>{project.domain}</span>
-                    <span className="upsolve-link-arrow" aria-hidden="true">
+                    <span className="sp-link__arrow" aria-hidden="true">
                       ↗
                     </span>
                   </a>
                   <a
-                    className="upsolve-index__repo"
+                    className="sp-link sp-link--quiet"
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <span>GitHub</span>
-                    <span className="upsolve-link-arrow" aria-hidden="true">
+                    <span className="sp-link__arrow" aria-hidden="true">
                       ↗
                     </span>
                   </a>
@@ -203,32 +191,19 @@ export function UpsolvePage({ onBack }: UpsolvePageProps) {
           </ol>
         </section>
 
-        <section
-          className="upsolve-section"
-          aria-labelledby="upsolve-arenas-heading"
-        >
-          <div className="upsolve-section__head">
-            <div className="upsolve-section__heading">
-              <span className="upsolve-section__num" aria-hidden="true">
-                02
-              </span>
-              <h2
-                id="upsolve-arenas-heading"
-                className="upsolve-section__title"
-              >
-                Four arenas
-              </h2>
-            </div>
-            <span className="upsolve-section__meta">
-              How we compete, {ARENAS.length} disciplines
-            </span>
+        <section className="sp-section" aria-labelledby="upsolve-arenas-heading">
+          <div className="sp-section-head">
+            <h2 id="upsolve-arenas-heading" className="sp-section-title">
+              Four arenas
+            </h2>
+            <span className="sp-section-meta">How we compete</span>
           </div>
 
           <ol className="upsolve-arenas-grid">
-            {ARENAS.map((arena) => (
-              <li key={arena.number} className="upsolve-arena">
-                <span className="upsolve-arena__num" aria-hidden="true">
-                  {arena.number}
+            {ARENAS.map((arena, i) => (
+              <li key={arena.title} className="upsolve-arena">
+                <span className="sp-num upsolve-arena__num" aria-hidden="true">
+                  {i + 1}
                 </span>
                 <div className="upsolve-arena__body">
                   <div className="upsolve-arena__top">

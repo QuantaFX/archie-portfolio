@@ -11,6 +11,8 @@ export interface LightboxProps {
   index: number | null;
   onClose: () => void;
   onIndexChange: (i: number) => void;
+  /** Word used before the number, e.g. "Plate" for photographs, "Page" for the notebook. */
+  label?: string;
 }
 
 export function Lightbox({
@@ -18,6 +20,7 @@ export function Lightbox({
   index,
   onClose,
   onIndexChange,
+  label = 'Plate',
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -92,9 +95,10 @@ export function Lightbox({
   const current = items[index];
   const plateNumber = index + 1;
   const total = items.length;
+  const numberText = `${label} ${plateNumber} of ${total}`;
   const captionText = current.caption
-    ? `Plate ${plateNumber} of ${total} — ${current.caption}`
-    : `Plate ${plateNumber} of ${total}`;
+    ? `${numberText}: ${current.caption}`
+    : numberText;
 
   const handlePrev = () => {
     onIndexChange((index - 1 + total) % total);
@@ -125,7 +129,7 @@ export function Lightbox({
           type="button"
           className="lightbox__control lightbox__close"
           onClick={onClose}
-          aria-label="Close plate viewer"
+          aria-label={`Close ${label.toLowerCase()} viewer`}
         >
           Close
         </button>
@@ -141,14 +145,17 @@ export function Lightbox({
       </figure>
 
       <div className="lightbox__bar lightbox__bar--bottom">
-        <p className="lightbox__caption">{captionText}</p>
+        <p className="lightbox__caption">
+          <span className="lightbox__caption-num">{numberText}</span>
+          {current.caption && <span>{current.caption}</span>}
+        </p>
         {total > 1 && (
-          <div className="lightbox__controls" aria-label="Plate navigation">
+          <div className="lightbox__controls" aria-label={`${label} navigation`}>
             <button
               type="button"
               className="lightbox__control"
               onClick={handlePrev}
-              aria-label="Previous plate"
+              aria-label={`Previous ${label.toLowerCase()}`}
             >
               Previous
             </button>
@@ -156,7 +163,7 @@ export function Lightbox({
               type="button"
               className="lightbox__control"
               onClick={handleNext}
-              aria-label="Next plate"
+              aria-label={`Next ${label.toLowerCase()}`}
             >
               Next
             </button>

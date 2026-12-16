@@ -20,7 +20,7 @@ export const PROFILE = {
   linkedinLabel: 'LinkedIn',
   linkedinUrl: 'https://www.linkedin.com/in/archie-junio-9a7609388/',
   website: 'archiejunio.me',
-  education: 'BS Computer Science · UP Baguio ’28',
+  education: 'BS Computer Science, UP Baguio ’28',
   scholarships: 'DOST-SEI Merit & Aboitiz Future Leaders Scholar',
 };
 
@@ -30,7 +30,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     category: 'AI / Reinforcement Learning',
     year: '2026',
     title: 'Decentralized MARL Traffic Control System',
-    subtitle: 'Top 10 / 400 PLDT Innolab · Top 40 / 240+ ASEAN AI',
+    subtitle: 'Top 10 of 400 at PLDT Innolab, Top 40 of 240+ at ASEAN AI',
     summary:
       'A multi-agent reinforcement learning setup that coordinates traffic light timings across connected intersections in real time.',
     highlights: [
@@ -46,7 +46,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     category: 'Computer Vision',
     year: '2024',
     title: 'Automated Highway Traffic Management System',
-    subtitle: 'DOST imake.wemake Top 20 Finalist · 9,700+ Roboflow Views',
+    subtitle: 'DOST imake.wemake Top 20 Finalist, 9,700+ Roboflow views',
     summary:
       'A computer vision vehicle detection pipeline built for highway traffic monitoring in the Philippines.',
     highlights: [
@@ -59,11 +59,11 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   },
   {
     slug: 'norde-international',
-    category: 'Experience · Internship',
+    category: 'Experience / Internship',
     year: '2023',
     location: 'Manila, Philippines',
-    title: 'Norde International (Robotics & CAD Intern)',
-    subtitle: '4-Axis Industrial Robotic Arm · Fusion 360 Prototyping',
+    title: 'Norde International, Robotics & CAD Intern',
+    subtitle: '4-axis industrial robotic arm and Fusion 360 prototyping',
     summary:
       'Summer internship programming industrial robotic sorting routines and designing 3D-printed end-effectors.',
     highlights: [
@@ -77,7 +77,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     category: 'Honors & Competitive Programming',
     year: '2023 – 2026',
     title: 'Competitive Programming & International Awards',
-    subtitle: 'Algolympics 7th · ICPC Manila · APIO · NOI.PH · Belt & Road',
+    subtitle: 'Algolympics 7th, ICPC Asia-Manila, APIO, NOI.PH, Belt & Road',
     summary:
       'National and Asia-Pacific programming contests alongside international STEM maker awards.',
     highlights: [

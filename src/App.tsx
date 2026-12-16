@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import './styles/subpage.css';
 import { HorizontalJournal } from './components/HorizontalJournal';
 import { UpsolvePage } from './components/UpsolvePage';
 import { JaneStreetPage } from './components/JaneStreetPage';

@@ -58,6 +58,11 @@ export function HorizontalJournal({
 }: HorizontalJournalProps) {
   const [isVertical, setIsVertical] = useState<boolean>(checkIsVertical);
   const [isDragging, setIsDragging] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -97,8 +102,16 @@ export function HorizontalJournal({
       const next = checkIsVertical();
       setIsVertical((prev) => (prev !== next ? next : prev));
     };
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
     window.addEventListener('resize', handleAspectResize);
-    return () => window.removeEventListener('resize', handleAspectResize);
+    mql.addEventListener('change', handleMotionChange);
+    return () => {
+      window.removeEventListener('resize', handleAspectResize);
+      mql.removeEventListener('change', handleMotionChange);
+    };
   }, []);
 
   const resetParallaxTransforms = () => {
@@ -125,15 +138,18 @@ export function HorizontalJournal({
     }
   };
 
-  // Smoothly scroll back to start when clicking the top-left ARCHIE JUNIO logo
+  // Smoothly scroll back to start when clicking the top-left Archie Junio tab
   useEffect(() => {
     if (scrollHomeNonce === 0) return;
     if (isVertical) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     } else {
       targetXRef.current = 0;
     }
-  }, [scrollHomeNonce, isVertical]);
+  }, [scrollHomeNonce, isVertical, prefersReducedMotion]);
 
   // =========================================================
   // LANDSCAPE MODE: Smooth Right-to-Left Horizontal Scroll + Parallax
@@ -143,10 +159,6 @@ export function HorizontalJournal({
 
     document.body.classList.add('is-horizontal');
     document.body.classList.remove('is-vertical', 'is-subpage');
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
 
     const computeBounds = (useSavedProgress = false) => {
       const trackWidth = trackRef.current?.scrollWidth ?? window.innerWidth;
@@ -183,14 +195,16 @@ export function HorizontalJournal({
     const tick = (now: number) => {
       const dt = clamp((now - lastTime) / 1000, 0.001, 0.08);
       lastTime = now;
-      const smoothAlpha = 1 - Math.exp(-8.5 * dt);
+      const smoothAlpha = prefersReducedMotion
+        ? 1
+        : 1 - Math.exp(-8.5 * dt);
       const mouseAlpha = 1 - Math.exp(-5.5 * dt);
 
       const diff = targetXRef.current - currentXRef.current;
-      if (Math.abs(diff) > 0.25) {
-        currentXRef.current += diff * smoothAlpha;
-      } else {
+      if (prefersReducedMotion || Math.abs(diff) <= 0.25) {
         currentXRef.current = targetXRef.current;
+      } else {
+        currentXRef.current += diff * smoothAlpha;
       }
 
       mouseCurrentRef.current.x +=
@@ -404,7 +418,7 @@ export function HorizontalJournal({
       window.removeEventListener('resize', handleResize);
       resetParallaxTransforms();
     };
-  }, [isVertical, onProgressChange, onPastHeroChange]);
+  }, [isVertical, prefersReducedMotion, onProgressChange, onPastHeroChange]);
 
   // =========================================================
   // PORTRAIT / MOBILE MODE: Top-Down Vertical Scroll + Parallax
@@ -415,10 +429,6 @@ export function HorizontalJournal({
     document.body.classList.remove('is-horizontal', 'is-subpage');
     document.body.classList.add('is-vertical');
     resetParallaxTransforms();
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
 
     const maxY = Math.max(
       0,
@@ -525,7 +535,7 @@ export function HorizontalJournal({
       window.removeEventListener('resize', handleScroll);
       resetParallaxTransforms();
     };
-  }, [isVertical, onProgressChange, onPastHeroChange]);
+  }, [isVertical, prefersReducedMotion, onProgressChange, onPastHeroChange]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isVertical || e.button !== 0) return;
@@ -572,7 +582,9 @@ export function HorizontalJournal({
   const handleScrollCueClick = (e: React.MouseEvent) => {
     guardDragClick(e);
     if (isVertical) {
-      galleryRef.current?.scrollIntoView({ behavior: 'smooth' });
+      galleryRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     } else {
       targetXRef.current = clamp(window.innerWidth, 0, maxScrollRef.current);
     }
@@ -581,7 +593,10 @@ export function HorizontalJournal({
   const handleBackToStart = (e: React.MouseEvent) => {
     guardDragClick(e);
     if (isVertical) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     } else {
       targetXRef.current = 0;
     }
@@ -604,16 +619,16 @@ export function HorizontalJournal({
             className="hero-title parallax-layer"
             data-node-id="1:3"
           >
-            <span>ARCHIE</span>
-            <span>JUNIO</span>
+            <span>Archie</span>
+            <span>Junio</span>
           </h1>
 
           <div ref={heroBioRef} className="hero-bio-group parallax-layer">
             <p className="hero-bio-primary" data-node-id="4:16">
-              I like robotics, competitive programming, and creating art
+              I like robotics, competitive programming, and drawing
             </p>
             <p className="hero-bio-secondary" data-node-id="4:18">
-              Based in Philippines, this is my journal
+              Based in the Philippines — this is my journal
             </p>
           </div>
         </header>
@@ -641,8 +656,10 @@ export function HorizontalJournal({
               : 'Scroll right to explore exhibits'
           }
         >
-          <span>SCROLL</span>
-          <span className="scroll-cue__arrow">{isVertical ? '↓' : '→'}</span>
+          <span>Scroll</span>
+          <span className="scroll-cue__arrow" aria-hidden="true">
+            {isVertical ? '↓' : '→'}
+          </span>
         </button>
       </section>
 
@@ -663,23 +680,21 @@ export function HorizontalJournal({
               alt="UPsolve emblem"
               draggable={false}
             />
-            <span className="exhibit-upsolve__badge">
-              <span className="exhibit-upsolve__badge-underline">
-                UPsolve: Build. Compete. Pitch. Solve.
-              </span>{' '}
-              →
-            </span>
           </div>
 
           <div className="exhibit-caption">
+            <div className="exhibit-caption__meta">
+              <span className="exhibit-caption__num">01</span>
+              <span className="exhibit-caption__place">UP Baguio</span>
+            </div>
             <p className="exhibit-caption__title" data-node-id="4:39">
-              Founder of UPsolve
+              <span>UPsolve</span>
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:65">
-              The Collective That Competes &amp; Ships
+              Founder, student engineering collective
             </p>
           </div>
         </button>
@@ -711,19 +726,21 @@ export function HorizontalJournal({
                 <img src={janeStreet3Img} alt="" draggable={false} />
               </div>
             </div>
-
-            <span className="exhibit-badge">Open Photo Journal (4) →</span>
           </div>
 
-          <div className="exhibit-janestreet__caption">
+          <div className="exhibit-caption exhibit-janestreet__caption">
+            <div className="exhibit-caption__meta">
+              <span className="exhibit-caption__num">02</span>
+              <span className="exhibit-caption__place">Hong Kong SAR, 2026</span>
+            </div>
             <p className="exhibit-caption__title" data-node-id="4:73">
-              Jane Street SEE ’26 (SWE Track)
+              <span>Jane Street SEE Program</span>
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="4:74">
-              1 of 20 across APAC · Hong Kong SAR
+              SWE Track, 1 of 20 across APAC — 4 photographs
             </p>
           </div>
         </button>
@@ -768,19 +785,21 @@ export function HorizontalJournal({
                 <img src={dost3Img} alt="" draggable={false} />
               </div>
             </div>
-
-            <span className="exhibit-badge">Open Robotics Gallery (5) →</span>
           </div>
 
           <div className="exhibit-caption exhibit-dost__caption">
+            <div className="exhibit-caption__meta">
+              <span className="exhibit-caption__num">03</span>
+              <span className="exhibit-caption__place">Bicol, 2024</span>
+            </div>
             <p className="exhibit-caption__title" data-node-id="16:116">
-              DOST Bicol RSTW ’24
+              <span>DOST Bicol RSTW</span>
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="16:117">
-              Robotics Exhibitor
+              Robotics exhibitor — 5 photographs
             </p>
           </div>
         </button>
@@ -812,21 +831,21 @@ export function HorizontalJournal({
                 <img src={makex3Img} alt="" draggable={false} />
               </div>
             </div>
-
-            <span className="exhibit-badge">
-              Interactive Notebook (24p) &amp; Photos →
-            </span>
           </div>
 
           <div className="exhibit-caption exhibit-makex__caption">
+            <div className="exhibit-caption__meta">
+              <span className="exhibit-caption__num">04</span>
+              <span className="exhibit-caption__place">World Finals, 2023</span>
+            </div>
             <p className="exhibit-caption__title" data-node-id="14:97">
-              MakeX World Robotics Competition ’23
+              <span>MakeX World Robotics Competition</span>
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="14:98">
-              Philippine Team · National Champion
+              Philippine Team, National Champion — 24-page notebook &amp; photos
             </p>
           </div>
         </button>
@@ -855,21 +874,21 @@ export function HorizontalJournal({
                 <img src={swbWipImg} alt="" draggable={false} />
               </div>
             </div>
-
-            <span className="exhibit-badge">
-              View Artwork &amp; Finalist Feature →
-            </span>
           </div>
 
           <div className="exhibit-caption exhibit-swb__caption">
+            <div className="exhibit-caption__meta">
+              <span className="exhibit-caption__num">05</span>
+              <span className="exhibit-caption__place">2023</span>
+            </div>
             <p className="exhibit-caption__title" data-node-id="16:133">
-              Science Without Borders Challenge ’23
+              <span>Science Without Borders Challenge</span>
               <span className="exhibit-caption__ext" aria-hidden="true">
                 →
               </span>
             </p>
             <p className="exhibit-caption__sub" data-node-id="16:134">
-              Top 15 Finalist out of 1200
+              Top 15 Finalist out of 1,200+ — artwork &amp; process
             </p>
           </div>
         </button>
@@ -929,33 +948,48 @@ export function HorizontalJournal({
             className="archive-panel"
             aria-label="Selected works, experience, and honors"
           >
-            <p className="archive-panel__eyebrow">More works &amp; honors</p>
+            <div className="archive-panel__header">
+              <h2 className="archive-panel__eyebrow">
+                Selected works &amp; honors
+              </h2>
+              <span className="archive-panel__count">
+                {String(JOURNAL_ENTRIES.length).padStart(2, '0')} entries
+              </span>
+            </div>
 
             <div className="archive-list">
-              {JOURNAL_ENTRIES.map((entry) => (
-                <button
-                  key={entry.slug}
-                  type="button"
-                  className="archive-row"
-                  onClick={(e) => {
-                    guardDragClick(e);
-                    if (!dragStateRef.current.moved) {
-                      onOpenEntry(entry.slug);
-                    }
-                  }}
-                >
-                  <div className="archive-row__main">
-                    <span className="archive-row__title">{entry.title}</span>
-                    <span className="archive-row__sub">{entry.subtitle}</span>
-                  </div>
-                  <div className="archive-row__meta">
-                    <span className="archive-row__year">{entry.year}</span>
-                    <span className="archive-row__arrow" aria-hidden="true">
-                      →
+              {JOURNAL_ENTRIES.map((entry, idx) => {
+                const yearPlace = entry.location
+                  ? `${entry.year}, ${entry.location.split(',')[0]}`
+                  : entry.year;
+                return (
+                  <button
+                    key={entry.slug}
+                    type="button"
+                    className="archive-row"
+                    onClick={(e) => {
+                      guardDragClick(e);
+                      if (!dragStateRef.current.moved) {
+                        onOpenEntry(entry.slug);
+                      }
+                    }}
+                  >
+                    <span className="archive-row__num" aria-hidden="true">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                  </div>
-                </button>
-              ))}
+                    <div className="archive-row__main">
+                      <span className="archive-row__title">{entry.title}</span>
+                      <span className="archive-row__sub">{entry.subtitle}</span>
+                    </div>
+                    <div className="archive-row__meta">
+                      <span className="archive-row__year">{yearPlace}</span>
+                      <span className="archive-row__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -971,10 +1005,10 @@ export function HorizontalJournal({
 
               <div className="about-panel__right">
                 <div className="about-panel__intro">
-                  <p className="about-panel__eyebrow">About me</p>
+                  <p className="about-panel__eyebrow">About</p>
                   <h2 className="about-panel__headline">
-                    Building software, robots, and art. Mostly just making fun
-                    things.
+                    Code, robots, and pencil drawings — mostly things I wanted
+                    to see exist
                   </h2>
                 </div>
 
@@ -985,9 +1019,9 @@ export function HorizontalJournal({
                   <div className="corner-video-frame">
                     <video
                       src="/timelapse/timelapse-1.mp4"
-                      autoPlay
+                      autoPlay={!prefersReducedMotion}
                       muted
-                      loop
+                      loop={!prefersReducedMotion}
                       playsInline
                       disablePictureInPicture
                       controlsList="nodownload nofullscreen noremoteplayback"
@@ -997,9 +1031,9 @@ export function HorizontalJournal({
                   <div className="corner-video-frame">
                     <video
                       src="/timelapse/timelapse-2.mp4"
-                      autoPlay
+                      autoPlay={!prefersReducedMotion}
                       muted
-                      loop
+                      loop={!prefersReducedMotion}
                       playsInline
                       disablePictureInPicture
                       controlsList="nodownload nofullscreen noremoteplayback"
@@ -1012,36 +1046,36 @@ export function HorizontalJournal({
 
             <div className="about-card">
               <div className="about-card__col">
-                <h3>Who this</h3>
+                <h3>Background</h3>
                 <p>
-                  Hey, I’m Archie Junio. I study Computer Science at the
-                  University of the Philippines Baguio as a DOST-SEI Merit and
-                  Aboitiz Future Leaders Scholar.
+                  I’m Archie Junio, a Computer Science student at the University
+                  of the Philippines Baguio, supported by the DOST-SEI Merit and
+                  Aboitiz Future Leaders scholarships.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>What I build</h3>
+                <h3>What I work on</h3>
                 <p>
-                  I like building robots, solving competitive programming
-                  problems, writing OCaml and Python, and drawing portraits on
-                  the side.
+                  Most of my time goes into robotics, competitive programming,
+                  and software in OCaml and Python, with pencil portraits on the
+                  desk whenever I want a slower pace.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>Off the clock</h3>
+                <h3>Outside of work</h3>
                 <p>
-                  I love playing games, especially MOBAs and FPS games. I also
-                  love running to clear my head between builds, contests, and
-                  late-night sketches.
+                  Between contests, builds, and late-night sketches, I play
+                  MOBAs and FPS games and go for runs to clear my head.
                 </p>
               </div>
 
               <div className="about-card__col">
-                <h3>Say hi</h3>
+                <h3>Contact</h3>
                 <p>
-                  Always down to talk code, games, or cool projects. Find me on{' '}
+                  Always happy to talk about code, games, or something you’re
+                  building. Reach me on{' '}
                   <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"
@@ -1059,7 +1093,7 @@ export function HorizontalJournal({
                   >
                     GitHub
                   </a>
-                  , or{' '}
+                  , or by{' '}
                   <a href={`mailto:${PROFILE.email}`} onClick={guardDragClick}>
                     email
                   </a>
@@ -1089,9 +1123,7 @@ export function HorizontalJournal({
               data-node-id="13:92"
               onClick={handleBackToStart}
             >
-              {isVertical
-                ? '↑ BRING ME BACK TO THE START'
-                : '← BRING ME BACK TO THE START'}
+              {isVertical ? '↑ Back to the start' : '← Back to the start'}
             </button>
           </div>
         </section>

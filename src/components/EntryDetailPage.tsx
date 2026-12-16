@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { JOURNAL_ENTRIES, type JournalEntry } from '../data/journalData';
+import { SubpageNav } from './SubpageNav';
 
 interface EntryDetailPageProps {
   entry: JournalEntry;
@@ -22,45 +23,39 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
   }, [onBack]);
 
   const entryIndex = JOURNAL_ENTRIES.findIndex((item) => item.slug === entry.slug);
-  const entryNo =
-    entryIndex >= 0 ? String(entryIndex + 1).padStart(2, '0') : null;
-  const totalEntries = String(JOURNAL_ENTRIES.length).padStart(2, '0');
   const categoryLabel = entry.category.replace(' · ', ' / ');
   const yearPlace = entry.location
-    ? `${entry.year}, ${entry.location}`
+    ? `${entry.location}, ${entry.year}`
     : entry.year;
 
   return (
-    <div className="subpage">
-      <nav className="subpage__nav" aria-label="Breadcrumb">
-        <button type="button" className="subpage__back" onClick={onBack}>
-          <span aria-hidden="true">←</span>
-          <span>Journal</span>
-        </button>
-        {entryNo && (
-          <span className="subpage__folio">
-            Catalogue {entryNo} / {totalEntries}
-          </span>
-        )}
-      </nav>
+    <div className="subpage entry-detail">
+      <SubpageNav
+        onBack={onBack}
+        work={{ index: entryIndex + 1, total: JOURNAL_ENTRIES.length }}
+      />
 
-      <article className="entry-detail">
-        <header className="entry-detail__header">
-          <h1 className="entry-detail__title">{entry.title}</h1>
-          <div className="entry-detail__dateline">
-            <span className="entry-detail__year-place">{yearPlace}</span>
-            <span className="entry-detail__category">{categoryLabel}</span>
-          </div>
-          <p className="entry-detail__summary">{entry.summary}</p>
+      <article className="entry-detail__body">
+        <header className="sp-masthead">
+          <p className="sp-context">
+            <span>{categoryLabel}</span>
+            <span className="sp-context__date">{yearPlace}</span>
+          </p>
+          <h1 className="sp-title">{entry.title}</h1>
+          <p className="sp-standfirst">{entry.summary}</p>
         </header>
 
-        <section className="entry-detail__section" aria-label="Highlights">
-          <h2 className="entry-detail__section-label">Notes</h2>
+        <section className="sp-section" aria-labelledby="entry-notes-heading">
+          <div className="sp-section-head">
+            <h2 id="entry-notes-heading" className="sp-section-title">
+              Notes
+            </h2>
+          </div>
           <ol className="entry-detail__highlights">
             {entry.highlights.map((item, i) => (
               <li key={item} className="entry-detail__highlight-item">
-                <span className="entry-detail__highlight-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="sp-num" aria-hidden="true">
+                  {i + 1}
                 </span>
                 <span>{item}</span>
               </li>
@@ -68,25 +63,26 @@ export function EntryDetailPage({ entry, onBack }: EntryDetailPageProps) {
           </ol>
         </section>
 
-        <dl className="entry-detail__specs">
-          <div className="entry-detail__spec-row">
-            <dt className="entry-detail__spec-term">Tools &amp; focus</dt>
-            <dd className="entry-detail__spec-value">
-              {entry.stack.join(', ')}
-            </dd>
+        <dl className="sp-specs entry-detail__specs">
+          <div className="sp-specs__row">
+            <dt className="sp-term">Tools &amp; focus</dt>
+            <dd className="sp-value">{entry.stack.join(', ')}</dd>
           </div>
 
           {entry.linkUrl && entry.linkLabel && (
-            <div className="entry-detail__spec-row">
-              <dt className="entry-detail__spec-term">Link</dt>
-              <dd className="entry-detail__spec-value">
+            <div className="sp-specs__row">
+              <dt className="sp-term">Link</dt>
+              <dd className="sp-value">
                 <a
-                  className="entry-detail__link"
+                  className="sp-link"
                   href={entry.linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {entry.linkLabel}
+                  <span>{entry.linkLabel.replace(/\s*↗$/, '')}</span>
+                  <span className="sp-link__arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
               </dd>
             </div>
